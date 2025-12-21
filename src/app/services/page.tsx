@@ -1,0 +1,68 @@
+import Link from 'next/link';
+import { services } from '@/lib/content';
+import ServiceCard from '@/components/ServiceCard';
+import CTASection from '@/components/CTASection';
+import { ArrowLeft } from 'lucide-react';
+
+export const metadata = {
+    title: 'Services | Sinbadnet',
+    description: 'Comprehensive game publishing services for the localized MENA market.',
+};
+
+export default function ServicesPage() {
+    return (
+        <>
+            <section className="bg-neutral-900 text-white pt-24 pb-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-3xl">
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Services</h1>
+                        <p className="text-xl text-neutral-400 leading-relaxed">
+                            We provide a full-stack publishing support system. Choose individual services to plug into your pipeline, or partner with us for a full go-to-market strategy.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-20 bg-neutral-50 min-h-screen">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {services.map((service) => (
+                            <ServiceCard
+                                key={service.slug}
+                                slug={service.slug}
+                                title={service.title}
+                                description={service.shortDescription}
+                                iconName={service.icon}
+                                bullets={service.bullets}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="mt-20 border-t border-neutral-200 pt-12">
+                        <h2 className="text-2xl font-bold mb-8">Engagement Models</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div className="bg-white p-6 rounded-lg border border-neutral-200">
+                                <h3 className="font-bold text-lg mb-2">Project-Based</h3>
+                                <p className="text-neutral-600 text-sm">Best for LQA passes, asset production, or specific launch campaigns. Defined scope and deliverables.</p>
+                            </div>
+                            <div className="bg-white p-6 rounded-lg border border-neutral-200">
+                                <h3 className="font-bold text-lg mb-2">Retainer</h3>
+                                <p className="text-neutral-600 text-sm">Ideal for Community Management and ongoing Live-Ops marketing. Monthly dedicated hours.</p>
+                            </div>
+                            <div className="bg-white p-6 rounded-lg border border-neutral-200">
+                                <h3 className="font-bold text-lg mb-2">Embedded Team</h3>
+                                <p className="text-neutral-600 text-sm">We build a dedicated remote team that integrates directly into your Slack and workflows.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <CTASection
+                title="Need a custom tailored plan?"
+                subtitle="We can mix and match services to fit your budget and timeline."
+                primaryBtnText="Contact Us"
+            />
+        </>
+    );
+}

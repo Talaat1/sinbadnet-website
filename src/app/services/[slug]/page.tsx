@@ -1,0 +1,123 @@
+import { notFound } from 'next/navigation';
+import { serviceDetails } from '@/lib/serviceDetails';
+import CTASection from '@/components/CTASection';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Metadata } from 'next';
+
+interface Props {
+    params: { slug: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const service = serviceDetails[params.slug];
+    if (!service) return { title: 'Service Not Found' };
+
+    return {
+        title: `${service.title} | Sinbadnet`,
+        description: service.subtitle,
+    };
+}
+
+export function generateStaticParams() {
+    return Object.keys(serviceDetails).map((slug) => ({
+        slug,
+    }));
+}
+
+export default function ServiceDetailPage({ params }: Props) {
+    const service = serviceDetails[params.slug];
+
+    if (!service) {
+        notFound();
+    }
+
+    return (
+        <>
+            {/* Hero */}
+            <section className="bg-neutral-900 text-white pt-24 pb-20">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-4xl">
+                        <Link href="/services" className="text-primary-400 text-sm font-semibold mb-6 inline-block hover:text-white transition-colors">
+                            &larr; Back to Services
+                        </Link>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">{service.title}</h1>
+                        <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed font-light">
+                            {service.subtitle}
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* Main Content */}
+            <section className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                        {/* Left Column: What We Do & Deliverables */}
+                        <div className="lg:col-span-8">
+                            <h2 className="text-2xl font-bold text-neutral-900 mb-6">What We Do</h2>
+                            <p className="text-lg text-neutral-600 mb-12 leading-relaxed">
+                                {service.focus}
+                            </p>
+
+                            <div className="bg-neutral-50 rounded-xl p-8 mb-12 border border-neutral-100">
+                                <h3 className="text-xl font-bold text-neutral-900 mb-6">Key Deliverables</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {service.deliverables.map((item, idx) => (
+                                        <div key={idx} className="flex items-start">
+                                            <CheckCircle2 className="text-primary-600 mt-1 mr-3 flex-shrink-0" size={20} />
+                                            <span className="text-neutral-700 font-medium">{item}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <h2 className="text-2xl font-bold text-neutral-900 mb-8">How We Work</h2>
+                            <div className="space-y-8">
+                                {service.process.map((step, idx) => (
+                                    <div key={idx} className="flex">
+                                        <div className="flex-shrink-0 mr-6">
+                                            <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-sm">
+                                                {idx + 1}
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h4 className="text-lg font-bold text-neutral-900 mb-2">{step.title}</h4>
+                                            <p className="text-neutral-600">{step.desc}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Right Column: Why it Matters (Sticky) */}
+                        <div className="lg:col-span-4">
+                            <div className="sticky top-24 bg-neutral-900 text-white rounded-xl p-8 shadow-xl">
+                                <h3 className="text-xl font-bold mb-6 text-primary-400">Why It Matters</h3>
+                                <ul className="space-y-6">
+                                    {service.outcomes.map((outcome, idx) => (
+                                        <li key={idx} className="flex items-start">
+                                            <ArrowRight className="text-primary-500 mt-1 mr-3 flex-shrink-0" size={18} />
+                                            <span className="text-neutral-200 text-sm leading-relaxed">{outcome}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <div className="mt-10 pt-8 border-t border-neutral-700">
+                                    <Link
+                                        href="/contact"
+                                        className="block w-full text-center px-6 py-3 bg-white text-neutral-900 font-bold rounded-lg hover:bg-neutral-100 transition-colors"
+                                    >
+                                        Get Started
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <CTASection />
+        </>
+    );
+}
