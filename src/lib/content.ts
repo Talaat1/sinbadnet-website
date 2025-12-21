@@ -53,6 +53,7 @@ export const caseStudies = [
         challenge: 'A global publisher needed to break into the GCC market but faced high CPIs and low retention due to poor localization.',
         role: 'Full Localization & Influencer Marketing',
         outcome: 'Achieved 40% lower CPI and #1 Top Grossing spot in UAE within 2 weeks of launch.',
+        image: '/case-rpg.png',
     },
     {
         slug: 'fps-community-ops',
@@ -61,6 +62,7 @@ export const caseStudies = [
         challenge: 'Toxic community sentiment was driving churn for a major FPS title in the region.',
         role: 'Community Management & Crisis Ops',
         outcome: 'Reduced negative sentiment by 60% and grew Discord membership by 15k active users.',
+        image: '/case-shooter.png',
     },
     {
         slug: 'strategy-lqa',
@@ -69,6 +71,7 @@ export const caseStudies = [
         challenge: 'Reviewers flagged religious insensitivities in the initial translation, risking a ban.',
         role: 'LQA & Cultural Consultation',
         outcome: 'Clean launch with no regulatory issues and 4.8/5 store rating for localization quality.',
+        image: '/case-strategy.png',
     },
 ];
 

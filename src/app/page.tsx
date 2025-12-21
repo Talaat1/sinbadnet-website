@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { services, caseStudies } from '@/lib/content';
 import ServiceCard from '@/components/ServiceCard';
 import CaseStudyCard from '@/components/CaseStudyCard';
@@ -11,13 +12,26 @@ export default function Home() {
     return (
         <>
             {/* Hero Section */}
-            <section className="relative bg-white pt-20 pb-32 overflow-hidden">
+            <section className="relative bg-neutral-900 pt-32 pb-40 overflow-hidden min-h-[800px] flex items-center">
+
+                {/* Background Image */}
+                <div className="absolute inset-0 z-0">
+                    <Image
+                        src="/hero-bg.png"
+                        alt="Background"
+                        fill
+                        className="object-cover opacity-30"
+                        priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/10 via-neutral-900/60 to-neutral-900/90" />
+                </div>
+
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="max-w-3xl">
-                        <h1 className="text-5xl md:text-6xl font-extrabold text-neutral-900 tracking-tight leading-[1.1] mb-6">
-                            We help game publishers <span className="text-primary-600">win in MENA.</span>
+                        <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-8 drop-shadow-lg">
+                            We help game publishers <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-200">win in MENA.</span>
                         </h1>
-                        <p className="text-xl text-neutral-600 mb-10 max-w-2xl leading-relaxed">
+                        <p className="text-xl md:text-2xl text-neutral-200 mb-10 max-w-2xl leading-relaxed drop-shadow-md">
                             Your boots on the ground for Arabic localization, influencer marketing, community management, and QA. We bridge the gap between global games and Arab players.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">

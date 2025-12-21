@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
 interface CaseStudyCardProps {
@@ -8,16 +9,28 @@ interface CaseStudyCardProps {
     challenge: string;
     outcome: string;
     role: string;
+    image?: string;
 }
 
-export default function CaseStudyCard({ slug, title, category, challenge, outcome, role }: CaseStudyCardProps) {
+export default function CaseStudyCard({ slug, title, category, challenge, outcome, role, image }: CaseStudyCardProps) {
     return (
         <Link
             href="/case-studies"
             className="bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all flex flex-col h-full block group"
         >
-            <div className="bg-neutral-900 h-48 p-8 flex items-center justify-center text-center">
-                <span className="text-neutral-500 font-medium text-sm uppercase tracking-wider">Case Study Placeholder Image</span>
+            <div className="relative h-48 w-full bg-neutral-900">
+                {image ? (
+                    <Image
+                        src={image}
+                        alt={title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                ) : (
+                    <div className="h-full w-full flex items-center justify-center text-center p-8">
+                        <span className="text-neutral-500 font-medium text-sm uppercase tracking-wider">Case Study Placeholder</span>
+                    </div>
+                )}
             </div>
 
             <div className="p-8 flex flex-col flex-grow">
