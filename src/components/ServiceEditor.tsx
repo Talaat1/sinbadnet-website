@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Service } from '@/lib/firestore';
+import { Service } from '@/lib/types';
 import { X, Save, Plus, Trash2 } from 'lucide-react';
 
 interface ServiceEditorProps {

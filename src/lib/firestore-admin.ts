@@ -1,5 +1,5 @@
 import { adminDb } from './admin';
-import { Service, CaseStudy } from './firestore';
+import { Service, CaseStudy } from './types';
 
 // Helper to sanitize Firestore timestamps for generic objects
 function mapDoc<T>(doc: any): T {

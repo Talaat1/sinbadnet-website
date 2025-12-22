@@ -16,9 +16,11 @@ import {
     createCaseStudy,
     updateCaseStudy,
     deleteCaseStudy,
+} from '@/lib/firestore';
+import {
     Service,
     CaseStudy
-} from '@/lib/firestore';
+} from '@/lib/types';
 import {
     LayoutDashboard,
     FileText,
