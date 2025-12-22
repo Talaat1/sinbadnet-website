@@ -45,6 +45,9 @@ if (!admin.apps.length) {
             }
         } else {
             console.error('Firebase Admin: Missing Environment Variables in Production!');
+            if (!process.env.FIREBASE_PRIVATE_KEY) console.error(' -> Missing: FIREBASE_PRIVATE_KEY');
+            if (!process.env.FIREBASE_CLIENT_EMAIL) console.error(' -> Missing: FIREBASE_CLIENT_EMAIL');
+            if (!process.env.FIREBASE_PROJECT_ID) console.error(' -> Missing: FIREBASE_PROJECT_ID');
         }
     }
 }
