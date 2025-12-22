@@ -22,23 +22,29 @@ if (!admin.apps.length) {
             console.error('Firebase Admin initialization failed using Env Vars:', error);
             // In production, we must throw to avoid silent failures leading to 'no app' errors later
             if (process.env.NODE_ENV === 'production') {
-                throw error;
+                throw error; // Fail hard in prod if keys are bad
             }
         }
     } else {
         // Fallback to local file (Development only)
-        try {
-            // Check if file exists roughly (require will throw if not) or just try requiring
-            // We use require to avoid TS restrictions on JSON imports
-            const serviceAccount = require('../../firebase-service-account.json');
+        // Wrapped in check to help tree-shaking/dead code elimination
+        if (process.env.NODE_ENV !== 'production') {
+            try {
+                console.log('Attempting to load local service account...');
+                // We use a variable to prevent Webpack from trying to bundle this file statically
+                // which causes "Module not found" on Vercel where the file doesn't exist.
+                const keyPath = '../../firebase-service-account.json';
+                const serviceAccount = require(`${keyPath}`);
 
-            admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount)
-            });
-            console.log('Firebase Admin initialized via Local File');
-        } catch (error) {
-            console.error('Firebase Admin initialization failed. Missing Env Vars and missing local file.');
-            // This will likely cause a crash downstream, but logging it clearly helps.
+                admin.initializeApp({
+                    credential: admin.credential.cert(serviceAccount)
+                });
+                console.log('Firebase Admin initialized via Local File');
+            } catch (error) {
+                console.warn('Firebase Admin: Local file not found or invalid. Ensure you have env vars set or the file exists locally.');
+            }
+        } else {
+            console.error('Firebase Admin: Missing Environment Variables in Production!');
         }
     }
 }
