@@ -3,6 +3,7 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { Mail, MapPin, Phone, Loader2 } from 'lucide-react';
 import { getSiteSettings, SiteSettings } from '@/lib/siteSettings';
+import { useForm } from '@formspree/react';
 
 export default function ContactPage() {
     const [settings, setSettings] = useState<SiteSettings | null>(null);
@@ -18,18 +19,14 @@ export default function ContactPage() {
         loadData();
     }, []);
 
-    const handleSubmit = (e: FormEvent) => {
-        e.preventDefault();
-        setSubmitted(true);
-    };
+    // FORMSPREE INTEGRATION
+    const [state, handleSubmit] = useForm("xlgrpovo");
 
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-neutral-900 flex items-center justify-center">
-                <Loader2 className="animate-spin text-primary-500" size={48} />
-            </div>
-        );
-    }
+    useEffect(() => {
+        if (state.succeeded) {
+            setSubmitted(true);
+        }
+    }, [state.succeeded]);
 
     return (
         <>
@@ -76,6 +73,7 @@ export default function ContactPage() {
                                             <input
                                                 type="text"
                                                 id="name"
+                                                name="name"
                                                 required
                                                 className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
                                                 placeholder="John Doe"
@@ -86,6 +84,7 @@ export default function ContactPage() {
                                             <input
                                                 type="text"
                                                 id="company"
+                                                name="company"
                                                 required
                                                 className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
                                                 placeholder="Studio Name"
@@ -98,6 +97,7 @@ export default function ContactPage() {
                                         <input
                                             type="email"
                                             id="email"
+                                            name="email"
                                             required
                                             className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
                                             placeholder="john@studio.com"
@@ -108,6 +108,7 @@ export default function ContactPage() {
                                         <label htmlFor="services" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Interested Services</label>
                                         <select
                                             id="services"
+                                            name="services"
                                             className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
                                         >
                                             <option>Select a service...</option>
@@ -124,6 +125,7 @@ export default function ContactPage() {
                                         <label htmlFor="message" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Project Details</label>
                                         <textarea
                                             id="message"
+                                            name="message"
                                             rows={5}
                                             required
                                             className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
@@ -133,9 +135,10 @@ export default function ContactPage() {
 
                                     <button
                                         type="submit"
-                                        className="w-full py-5 bg-neutral-900 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-xl hover:scale-[1.01] active:scale-[0.99]"
+                                        disabled={state.submitting}
+                                        className="w-full py-5 bg-neutral-900 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-xl hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
-                                        Request A Proposal
+                                        {state.submitting ? 'Sending...' : 'Request A Proposal'}
                                     </button>
                                 </form>
                             )}
