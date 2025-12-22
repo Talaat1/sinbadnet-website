@@ -1,5 +1,6 @@
-// Run this script once to verify the admin email
-// Usage: node scripts/verify-admin-email.js
+// Run this script to verify any admin email
+// Usage: node scripts/verify-admin-email.js [email]
+// Example: node scripts/verify-admin-email.js admin@example.com
 
 const admin = require('firebase-admin');
 
@@ -11,7 +12,13 @@ if (!admin.apps.length) {
     });
 }
 
-const adminEmail = 'mat@sinbadnet.com';
+// Get email from command line argument, or use default
+const adminEmail = process.argv[2] || 'mat@sinbadnet.com';
+
+if (!adminEmail.includes('@')) {
+    console.error('❌ Invalid email address provided');
+    process.exit(1);
+}
 
 async function verifyAdminEmail() {
     try {
