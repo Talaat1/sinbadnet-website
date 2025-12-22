@@ -79,5 +79,6 @@ export const navigation = [
     { name: 'Services', href: '/services' },
     { name: 'Case Studies', href: '/case-studies' },
     { name: 'About', href: '/about' },
+    { name: 'Company Profile', href: '/SBN_Company_Profile_2026.pdf', target: '_blank' },
     { name: 'Contact', href: '/contact' },
 ];

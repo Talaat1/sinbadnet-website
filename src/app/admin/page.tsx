@@ -1,0 +1,415 @@
+// Admin Dashboard - Full Content Management System
+'use client';
+
+import { useState, useEffect } from 'react';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import { useAuth } from '@/contexts/AuthContext';
+import ServiceEditor from '@/components/ServiceEditor';
+import CaseStudyEditor from '@/components/CaseStudyEditor';
+import SiteSettingsEditor from '@/components/SiteSettingsEditor';
+import {
+    getServices,
+    getCaseStudies,
+    createService,
+    updateService,
+    deleteService,
+    createCaseStudy,
+    updateCaseStudy,
+    deleteCaseStudy,
+    Service,
+    CaseStudy
+} from '@/lib/firestore';
+import {
+    LayoutDashboard,
+    FileText,
+    Settings,
+    LogOut,
+    ExternalLink,
+    Plus,
+    Edit,
+    Trash2,
+    Search,
+    Briefcase,
+    Loader2,
+    Palette
+} from 'lucide-react';
+
+type TabType = 'dashboard' | 'services' | 'case-studies' | 'site-settings' | 'settings';
+
+export default function AdminDashboard() {
+    const { user, signOut } = useAuth();
+    const [activeTab, setActiveTab] = useState<TabType>('dashboard');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [loading, setLoading] = useState(true);
+
+    // Content state
+    const [services, setServices] = useState<Service[]>([]);
+    const [caseStudies, setCaseStudies] = useState<CaseStudy[]>([]);
+
+    // Modal state
+    const [editingService, setEditingService] = useState<Partial<Service> | null>(null);
+    const [editingCaseStudy, setEditingCaseStudy] = useState<Partial<CaseStudy> | null>(null);
+
+    useEffect(() => {
+        fetchData();
+    }, []);
+
+    const fetchData = async () => {
+        setLoading(true);
+        const [sData, cData] = await Promise.all([
+            getServices(),
+            getCaseStudies()
+        ]);
+        setServices(sData);
+        setCaseStudies(cData);
+        setLoading(false);
+    };
+
+    const stats = [
+        { label: 'Total Services', value: services.length.toString(), change: 'Active' },
+        { label: 'Case Studies', value: caseStudies.length.toString(), change: 'Published' },
+        { label: 'Total Content', value: (services.length + caseStudies.length).toString(), change: 'Items' },
+    ];
+
+    const navItems = [
+        { id: 'dashboard' as TabType, icon: LayoutDashboard, label: 'Dashboard' },
+        { id: 'services' as TabType, icon: Briefcase, label: 'Services' },
+        { id: 'case-studies' as TabType, icon: FileText, label: 'Portfolio' },
+        { id: 'site-settings' as TabType, icon: Palette, label: 'Site Settings' },
+        { id: 'settings' as TabType, icon: Settings, label: 'Account' },
+    ];
+
+    // --- Service Handlers ---
+    const handleSaveService = async (service: Partial<Service>) => {
+        try {
+            if (service.id) {
+                await updateService(service.id, service);
+            } else {
+                await createService(service as Service);
+            }
+            setEditingService(null);
+            fetchData();
+        } catch (err) {
+            console.error('Save error:', err);
+            alert('Failed to save service');
+        }
+    };
+
+    const handleDeleteService = async (id: string) => {
+        if (!confirm('Are you sure you want to delete this service?')) return;
+        try {
+            await deleteService(id);
+            fetchData();
+        } catch (err) {
+            alert('Failed to delete');
+        }
+    };
+
+    // --- Case Study Handlers ---
+    const handleSaveCaseStudy = async (caseStudy: Partial<CaseStudy>) => {
+        try {
+            if (caseStudy.id) {
+                await updateCaseStudy(caseStudy.id, caseStudy);
+            } else {
+                await createCaseStudy(caseStudy as CaseStudy);
+            }
+            setEditingCaseStudy(null);
+            fetchData();
+        } catch (err) {
+            console.error('Save error:', err);
+            alert('Failed to save case study');
+        }
+    };
+
+    const handleDeleteCaseStudy = async (id: string) => {
+        if (!confirm('Are you sure you want to delete this case study?')) return;
+        try {
+            await deleteCaseStudy(id);
+            fetchData();
+        } catch (err) {
+            alert('Failed to delete');
+        }
+    };
+
+    return (
+        <ProtectedRoute>
+            <div className="min-h-screen bg-neutral-950 text-white font-inter flex">
+                {/* Sidebar */}
+                <aside className="w-64 border-r border-neutral-800 flex flex-col sticky top-0 h-screen">
+                    <div className="p-6">
+                        <h1 className="text-xl font-bold tracking-tight text-primary-500">Sinbadnet CMS</h1>
+                        <p className="text-xs text-neutral-500 mt-1">Content Management</p>
+                    </div>
+
+                    <nav className="flex-grow px-4 space-y-2 overflow-y-auto">
+                        {navItems.map((item) => (
+                            <button
+                                key={item.id}
+                                onClick={() => setActiveTab(item.id)}
+                                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${activeTab === item.id
+                                    ? 'bg-primary-600/10 text-primary-400'
+                                    : 'text-neutral-400 hover:bg-neutral-900 hover:text-white'
+                                    }`}
+                            >
+                                <item.icon size={20} />
+                                <span className="font-medium">{item.label}</span>
+                            </button>
+                        ))}
+                    </nav>
+
+                    <div className="p-4 border-t border-neutral-800">
+                        <div className="flex items-center space-x-3 px-4 py-3 text-neutral-400">
+                            <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold text-xs">
+                                {user?.email?.[0].toUpperCase()}
+                            </div>
+                            <div className="flex-grow overflow-hidden">
+                                <p className="text-sm font-medium text-white truncate">{user?.email}</p>
+                                <p className="text-xs">Administrator</p>
+                            </div>
+                        </div>
+                        <button
+                            onClick={() => signOut()}
+                            className="mt-2 w-full flex items-center space-x-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                        >
+                            <LogOut size={20} />
+                            <span className="font-medium">Sign Out</span>
+                        </button>
+                    </div>
+                </aside>
+
+                {/* Main Content */}
+                <main className="flex-grow p-8 overflow-y-auto">
+                    <header className="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 className="text-2xl font-bold">
+                                {activeTab === 'dashboard' && 'Content Overview'}
+                                {activeTab === 'services' && 'Manage Services'}
+                                {activeTab === 'case-studies' && 'Manage Portfolio'}
+                                {activeTab === 'site-settings' && 'Website Settings'}
+                                {activeTab === 'settings' && 'Account Settings'}
+                            </h2>
+                            <p className="text-neutral-400">
+                                {activeTab === 'dashboard' && 'Your website at a glance'}
+                                {activeTab === 'services' && 'Manage all service offerings and details'}
+                                {activeTab === 'case-studies' && 'Update your success stories'}
+                                {activeTab === 'site-settings' && 'Edit hero, footer, and global content'}
+                                {activeTab === 'settings' && 'Account preferences'}
+                            </p>
+                        </div>
+                        <a
+                            href="/"
+                            target="_blank"
+                            className="flex items-center space-x-2 px-4 py-2 border border-neutral-800 rounded-lg hover:bg-neutral-900 transition-colors text-sm"
+                        >
+                            <span>Preview Site</span>
+                            <ExternalLink size={14} />
+                        </a>
+                    </header>
+
+                    {loading ? (
+                        <div className="flex items-center justify-center h-64">
+                            <Loader2 className="animate-spin text-primary-500" size={48} />
+                        </div>
+                    ) : (
+                        <>
+                            {/* Dashboard Tab */}
+                            {activeTab === 'dashboard' && (
+                                <>
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                        {stats.map((stat) => (
+                                            <div key={stat.label} className="bg-neutral-900 p-6 rounded-2xl border border-neutral-800">
+                                                <p className="text-sm text-neutral-400 mb-1">{stat.label}</p>
+                                                <div className="flex items-end space-x-3">
+                                                    <span className="text-3xl font-bold">{stat.value}</span>
+                                                    <span className="text-xs text-primary-400 mb-1 font-medium">{stat.change}</span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
+                                            <div className="flex justify-between items-center mb-4">
+                                                <h3 className="font-bold flex items-center gap-2">
+                                                    <Briefcase size={20} className="text-primary-500" />
+                                                    Services
+                                                </h3>
+                                                <button onClick={() => setActiveTab('services')} className="text-xs text-primary-400 hover:text-primary-300">
+                                                    Manage →
+                                                </button>
+                                            </div>
+                                            <div className="space-y-3">
+                                                {services.slice(0, 4).map(s => (
+                                                    <div key={s.id} className="flex justify-between items-center p-3 bg-neutral-800 rounded-lg hover:bg-neutral-750 transition-colors">
+                                                        <span className="text-sm">{s.title}</span>
+                                                        <button onClick={() => setEditingService(s)} className="text-neutral-500 hover:text-white">
+                                                            <Edit size={14} />
+                                                        </button>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
+                                            <div className="flex justify-between items-center mb-4">
+                                                <h3 className="font-bold flex items-center gap-2">
+                                                    <FileText size={20} className="text-primary-500" />
+                                                    Portfolio
+                                                </h3>
+                                                <button onClick={() => setActiveTab('case-studies')} className="text-xs text-primary-400 hover:text-primary-300">
+                                                    Manage →
+                                                </button>
+                                            </div>
+                                            <div className="space-y-3">
+                                                {caseStudies.slice(0, 4).map(c => (
+                                                    <div key={c.id} className="flex justify-between items-center p-3 bg-neutral-800 rounded-lg hover:bg-neutral-750 transition-colors">
+                                                        <div>
+                                                            <p className="text-sm">{c.title}</p>
+                                                            <p className="text-xs text-neutral-500">{c.category}</p>
+                                                        </div>
+                                                        <button onClick={() => setEditingCaseStudy(c)} className="text-neutral-500 hover:text-white">
+                                                            <Edit size={14} />
+                                                        </button>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </>
+                            )}
+
+                            {/* Services Tab */}
+                            {activeTab === 'services' && (
+                                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden">
+                                    <div className="p-6 border-b border-neutral-800 flex justify-between items-center">
+                                        <div className="relative max-w-xs w-full">
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" size={16} />
+                                            <input
+                                                type="text"
+                                                placeholder="Search services..."
+                                                className="w-full bg-neutral-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:ring-1 focus:ring-primary-500"
+                                                value={searchQuery}
+                                                onChange={e => setSearchQuery(e.target.value)}
+                                            />
+                                        </div>
+                                        <button
+                                            onClick={() => setEditingService({ title: '', slug: '', shortDescription: '', bullets: [''], icon: 'Globe' })}
+                                            className="px-4 py-2 bg-primary-600 hover:bg-primary-500 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors"
+                                        >
+                                            <Plus size={16} /> Add Service
+                                        </button>
+                                    </div>
+                                    <table className="w-full text-left">
+                                        <thead className="bg-neutral-800/50 text-neutral-400 text-xs uppercase">
+                                            <tr>
+                                                <th className="px-6 py-4 font-semibold">Service</th>
+                                                <th className="px-6 py-4 font-semibold">Slug</th>
+                                                <th className="px-6 py-4 font-semibold text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-neutral-800">
+                                            {services.filter(s => s.title.toLowerCase().includes(searchQuery.toLowerCase())).map(s => (
+                                                <tr key={s.id} className="hover:bg-neutral-900/50 transition-colors">
+                                                    <td className="px-6 py-4 font-medium">{s.title}</td>
+                                                    <td className="px-6 py-4 text-neutral-500 text-sm">{s.slug}</td>
+                                                    <td className="px-6 py-4 text-right">
+                                                        <div className="flex justify-end gap-2">
+                                                            <button onClick={() => setEditingService(s)} className="p-2 hover:bg-neutral-800 rounded-lg text-neutral-400 hover:text-white"><Edit size={16} /></button>
+                                                            <button onClick={() => handleDeleteService(s.id!)} className="p-2 hover:bg-red-500/10 rounded-lg text-neutral-400 hover:text-red-400"><Trash2 size={16} /></button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+
+                            {/* Case Studies Tab */}
+                            {activeTab === 'case-studies' && (
+                                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden">
+                                    <div className="p-6 border-b border-neutral-800 flex justify-between items-center">
+                                        <div className="relative max-w-xs w-full">
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" size={16} />
+                                            <input
+                                                type="text"
+                                                placeholder="Search portfolio..."
+                                                className="w-full bg-neutral-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:ring-1 focus:ring-primary-500"
+                                                value={searchQuery}
+                                                onChange={e => setSearchQuery(e.target.value)}
+                                            />
+                                        </div>
+                                        <button
+                                            onClick={() => setEditingCaseStudy({ title: '', category: 'Marketing', slug: '', challenge: '', role: '', outcome: '', image: '/case-rpg.png' })}
+                                            className="px-4 py-2 bg-primary-600 hover:bg-primary-500 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors"
+                                        >
+                                            <Plus size={16} /> Add Case Study
+                                        </button>
+                                    </div>
+                                    <table className="w-full text-left">
+                                        <thead className="bg-neutral-800/50 text-neutral-400 text-xs uppercase">
+                                            <tr>
+                                                <th className="px-6 py-4 font-semibold">Project</th>
+                                                <th className="px-6 py-4 font-semibold">Category</th>
+                                                <th className="px-6 py-4 font-semibold text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-neutral-800">
+                                            {caseStudies.filter(c => c.title.toLowerCase().includes(searchQuery.toLowerCase())).map(c => (
+                                                <tr key={c.id} className="hover:bg-neutral-900/50 transition-colors">
+                                                    <td className="px-6 py-4 font-medium">{c.title}</td>
+                                                    <td className="px-6 py-4 text-neutral-500 text-sm">
+                                                        <span className="px-2 py-1 bg-neutral-800 rounded-md border border-neutral-700 text-xs">
+                                                            {c.category}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-6 py-4 text-right">
+                                                        <div className="flex justify-end gap-2">
+                                                            <button onClick={() => setEditingCaseStudy(c)} className="p-2 hover:bg-neutral-800 rounded-lg text-neutral-400 hover:text-white"><Edit size={16} /></button>
+                                                            <button onClick={() => handleDeleteCaseStudy(c.id!)} className="p-2 hover:bg-red-500/10 rounded-lg text-neutral-400 hover:text-red-400"><Trash2 size={16} /></button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+
+                            {/* Site Settings Tab */}
+                            {activeTab === 'site-settings' && <SiteSettingsEditor />}
+
+                            {/* Account Settings Tab */}
+                            {activeTab === 'settings' && (
+                                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-12 text-center text-neutral-500">
+                                    <Settings size={64} className="mx-auto mb-4 opacity-20" />
+                                    <h3 className="text-xl font-bold mb-2 text-white">Account Settings</h3>
+                                    <p className="mb-6">Manage your account preferences and security settings.</p>
+                                    <div className="bg-neutral-800 p-6 rounded-lg max-w-md mx-auto text-left">
+                                        <p className="text-sm text-neutral-400 mb-2">Logged in as:</p>
+                                        <p className="font-bold text-white">{user?.email}</p>
+                                    </div>
+                                </div>
+                            )}
+                        </>
+                    )}
+                </main>
+            </div>
+
+            {/* Modals */}
+            {editingService && (
+                <ServiceEditor
+                    service={editingService}
+                    onSave={handleSaveService}
+                    onCancel={() => setEditingService(null)}
+                />
+            )}
+
+            {editingCaseStudy && (
+                <CaseStudyEditor
+                    caseStudy={editingCaseStudy}
+                    onSave={handleSaveCaseStudy}
+                    onCancel={() => setEditingCaseStudy(null)}
+                />
+            )}
+        </ProtectedRoute>
+    );
+}

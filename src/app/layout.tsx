@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { ReactNode } from 'react';
 import { Inter } from 'next/font/google';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import { AuthProvider } from '@/contexts/AuthContext';
+import LayoutWrapper from '@/components/LayoutWrapper';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -20,11 +20,11 @@ export default function RootLayout({
     return (
         <html lang="en" className={inter.variable}>
             <body className="flex flex-col min-h-screen bg-white">
-                <Header />
-                <main className="flex-grow pt-20">
-                    {children}
-                </main>
-                <Footer />
+                <AuthProvider>
+                    <LayoutWrapper>
+                        {children}
+                    </LayoutWrapper>
+                </AuthProvider>
             </body>
         </html>
     );

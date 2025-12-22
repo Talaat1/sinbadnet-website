@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { serviceDetails } from '@/lib/serviceDetails';
+import { getServiceBySlug } from '@/lib/firestore';
 import CTASection from '@/components/CTASection';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -10,23 +10,17 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const service = serviceDetails[params.slug];
+    const service = await getServiceBySlug(params.slug);
     if (!service) return { title: 'Service Not Found' };
 
     return {
         title: `${service.title} | Sinbadnet`,
-        description: service.subtitle,
+        description: service.subtitle || service.shortDescription,
     };
 }
 
-export function generateStaticParams() {
-    return Object.keys(serviceDetails).map((slug) => ({
-        slug,
-    }));
-}
-
-export default function ServiceDetailPage({ params }: Props) {
-    const service = serviceDetails[params.slug];
+export default async function ServiceDetailPage({ params }: Props) {
+    const service = await getServiceBySlug(params.slug);
 
     if (!service) {
         notFound();
@@ -64,7 +58,7 @@ export default function ServiceDetailPage({ params }: Props) {
                             <div className="bg-neutral-50 rounded-xl p-8 mb-12 border border-neutral-100">
                                 <h3 className="text-xl font-bold text-neutral-900 mb-6">Key Deliverables</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {service.deliverables.map((item, idx) => (
+                                    {service.deliverables?.map((item: string, idx: number) => (
                                         <div key={idx} className="flex items-start">
                                             <CheckCircle2 className="text-primary-600 mt-1 mr-3 flex-shrink-0" size={20} />
                                             <span className="text-neutral-700 font-medium">{item}</span>
@@ -75,7 +69,7 @@ export default function ServiceDetailPage({ params }: Props) {
 
                             <h2 className="text-2xl font-bold text-neutral-900 mb-8">How We Work</h2>
                             <div className="space-y-8">
-                                {service.process.map((step, idx) => (
+                                {service.process?.map((step: any, idx: number) => (
                                     <div key={idx} className="flex">
                                         <div className="flex-shrink-0 mr-6">
                                             <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-sm">
@@ -96,7 +90,7 @@ export default function ServiceDetailPage({ params }: Props) {
                             <div className="sticky top-24 bg-neutral-900 text-white rounded-xl p-8 shadow-xl">
                                 <h3 className="text-xl font-bold mb-6 text-primary-400">Why It Matters</h3>
                                 <ul className="space-y-6">
-                                    {service.outcomes.map((outcome, idx) => (
+                                    {service.outcomes?.map((outcome: string, idx: number) => (
                                         <li key={idx} className="flex items-start">
                                             <ArrowRight className="text-primary-500 mt-1 mr-3 flex-shrink-0" size={18} />
                                             <span className="text-neutral-200 text-sm leading-relaxed">{outcome}</span>

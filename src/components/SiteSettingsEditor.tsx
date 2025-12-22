@@ -1,0 +1,262 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { getSiteSettings, updateSiteSettings, SiteSettings } from '@/lib/siteSettings';
+import { Save, Loader2 } from 'lucide-react';
+import ImageUploader from './ImageUploader';
+
+export default function SiteSettingsEditor() {
+    const [settings, setSettings] = useState<SiteSettings | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+
+    useEffect(() => {
+        loadSettings();
+    }, []);
+
+    const loadSettings = async () => {
+        const data = await getSiteSettings();
+        setSettings(data);
+        setLoading(false);
+    };
+
+    const handleSave = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!settings) return;
+
+        setSaving(true);
+        try {
+            await updateSiteSettings(settings);
+            alert('✅ Settings saved successfully!');
+        } catch (err) {
+            alert('❌ Failed to save settings');
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center h-64">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
+
+    if (!settings) return <div className="text-white">Error loading settings</div>;
+
+    const inputClasses = "w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500";
+
+    return (
+        <form onSubmit={handleSave} className="space-y-8">
+            {/* Hero Section */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Hero Section</h3>
+
+                <div className="space-y-6">
+                    <ImageUploader
+                        currentImageUrl={settings.heroBackgroundImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, heroBackgroundImage: url })}
+                        folder="hero"
+                        label="Hero Background Image"
+                    />
+
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Hero Title</label>
+                        <input
+                            className={`${inputClasses} text-lg font-bold`}
+                            value={settings.heroTitle}
+                            onChange={e => setSettings({ ...settings, heroTitle: e.target.value })}
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Hero Subtitle</label>
+                        <textarea
+                            rows={3}
+                            className={inputClasses}
+                            value={settings.heroSubtitle}
+                            onChange={e => setSettings({ ...settings, heroSubtitle: e.target.value })}
+                        />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Primary CTA Text</label>
+                            <input
+                                className={inputClasses}
+                                value={settings.heroCtaPrimary}
+                                onChange={e => setSettings({ ...settings, heroCtaPrimary: e.target.value })}
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Secondary CTA Text</label>
+                            <input
+                                className={inputClasses}
+                                value={settings.heroCtaSecondary}
+                                onChange={e => setSettings({ ...settings, heroCtaSecondary: e.target.value })}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* About Section */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">About / Why Choose Us</h3>
+
+                <div className="space-y-6">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.aboutTitle}
+                            onChange={e => setSettings({ ...settings, aboutTitle: e.target.value })}
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">About Description</label>
+                        <textarea
+                            rows={4}
+                            className={inputClasses}
+                            value={settings.aboutDescription}
+                            onChange={e => setSettings({ ...settings, aboutDescription: e.target.value })}
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Contact Page Content */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Request Proposal / Contact Page</h3>
+
+                <div className="space-y-6">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Main Headline</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.contactTitle}
+                            onChange={e => setSettings({ ...settings, contactTitle: e.target.value })}
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Introduction Text</label>
+                        <textarea
+                            rows={2}
+                            className={inputClasses}
+                            value={settings.contactDescription}
+                            onChange={e => setSettings({ ...settings, contactDescription: e.target.value })}
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Physical Address</label>
+                        <textarea
+                            rows={2}
+                            className={inputClasses}
+                            value={settings.contactAddress}
+                            onChange={e => setSettings({ ...settings, contactAddress: e.target.value })}
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Footer & Global Contact */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Global Contact & Social Info</h3>
+
+                <div className="space-y-6">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.footerTagline}
+                            onChange={e => setSettings({ ...settings, footerTagline: e.target.value })}
+                        />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Public Email</label>
+                            <input
+                                type="email"
+                                className={inputClasses}
+                                value={settings.footerEmail}
+                                onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
+                            <input
+                                type="tel"
+                                className={inputClasses}
+                                value={settings.footerPhone}
+                                onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
+                            <input
+                                type="url"
+                                className={inputClasses}
+                                value={settings.footerLinkedIn || ''}
+                                onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
+                                placeholder="https://..."
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
+                            <input
+                                type="url"
+                                className={inputClasses}
+                                value={settings.footerTwitter || ''}
+                                onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
+                                placeholder="https://..."
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Trust Bar */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Trust Bar</h3>
+
+                <div>
+                    <label className="block text-sm font-bold text-white mb-2">Trust Bar Text</label>
+                    <input
+                        className={inputClasses}
+                        value={settings.trustBarText}
+                        onChange={e => setSettings({ ...settings, trustBarText: e.target.value })}
+                    />
+                </div>
+            </div>
+
+            {/* Save Button */}
+            <div className="sticky bottom-4 z-20">
+                <button
+                    type="submit"
+                    disabled={saving}
+                    className="w-full py-4 bg-primary-600 hover:bg-primary-500 text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-colors hover:scale-[1.01] active:scale-[0.99]"
+                >
+                    {saving ? (
+                        <>
+                            <Loader2 className="animate-spin" size={20} />
+                            Saving Evolution...
+                        </>
+                    ) : (
+                        <>
+                            <Save size={22} />
+                            Save All Site Changes
+                        </>
+                    )}
+                </button>
+            </div>
+        </form>
+    );
+}

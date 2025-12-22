@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { services, caseStudies } from '@/lib/content';
+import { getServices, getCaseStudies } from '@/lib/firestore';
+import { getSiteSettings, getDefaultSettings } from '@/lib/siteSettings';
 import ServiceCard from '@/components/ServiceCard';
 import CaseStudyCard from '@/components/CaseStudyCard';
 import CTASection from '@/components/CTASection';
@@ -8,44 +9,58 @@ import TrustBar from '@/components/TrustBar';
 import ProcessSteps from '@/components/ProcessSteps';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+    const [services, caseStudies, settingsData] = await Promise.all([
+        getServices(),
+        getCaseStudies(),
+        getSiteSettings()
+    ]);
+
+    const settings = settingsData || getDefaultSettings();
+
     return (
         <>
             {/* Hero Section */}
-            <section className="relative bg-neutral-900 pt-32 pb-40 overflow-hidden min-h-[800px] flex items-center">
+            <section className="relative bg-neutral-900 pt-32 pb-40 overflow-hidden min-h-[85vh] flex items-center">
 
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0">
                     <Image
-                        src="/hero-bg.png"
+                        src={settings.heroBackgroundImage || '/hero-bg.png'}
                         alt="Background"
                         fill
-                        className="object-cover opacity-30"
+                        className="object-cover opacity-25"
                         priority
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/10 via-neutral-900/60 to-neutral-900/90" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-neutral-900/40 via-neutral-900/60 to-neutral-900/90" />
                 </div>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="max-w-3xl">
-                        <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-8 drop-shadow-lg">
-                            We help game publishers <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-200">win in MENA.</span>
+                    <div className="max-w-4xl">
+                        <h1 className="text-5xl md:text-[5.5rem] font-black text-white tracking-tight leading-[0.95] mb-8 drop-shadow-2xl">
+                            {settings.heroTitle.split(' ').map((word: string, i: number) => (
+                                word.toLowerCase() === 'win' ? (
+                                    <span key={i} className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-200"> {word} </span>
+                                ) : ` ${word} `
+                            ))}
                         </h1>
-                        <p className="text-xl md:text-2xl text-neutral-200 mb-10 max-w-2xl leading-relaxed drop-shadow-md">
-                            Your boots on the ground for Arabic localization, influencer marketing, community management, and QA. We bridge the gap between global games and Arab players.
+                        <p className="text-xl md:text-2xl text-neutral-200 mb-12 max-w-2xl leading-relaxed drop-shadow-md font-medium opacity-90">
+                            {settings.heroSubtitle}
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-4">
+                        <div className="flex flex-col sm:flex-row gap-5">
                             <Link
                                 href="/contact"
-                                className="inline-flex justify-center items-center px-8 py-4 bg-primary-600 text-white font-bold rounded-lg hover:bg-primary-700 transition-colors shadow-lg shadow-primary-200"
+                                className="inline-flex justify-center items-center px-10 py-5 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-all shadow-2xl shadow-primary-500/20 hover:scale-105 active:scale-95"
                             >
-                                Request a Proposal
+                                {settings.heroCtaPrimary}
                             </Link>
                             <Link
                                 href="/case-studies"
-                                className="inline-flex justify-center items-center px-8 py-4 bg-white text-neutral-900 font-bold border border-neutral-200 rounded-lg hover:bg-neutral-50 transition-colors"
+                                className="inline-flex justify-center items-center px-10 py-5 bg-white/10 backdrop-blur-md text-white font-bold border border-white/20 rounded-xl hover:bg-white/20 transition-all hover:scale-105 active:scale-95"
                             >
-                                View Case Studies
+                                {settings.heroCtaSecondary}
                             </Link>
                         </div>
                     </div>
@@ -55,13 +70,13 @@ export default function Home() {
             <TrustBar />
 
             {/* Services Overview */}
-            <section className="py-24 bg-neutral-50">
+            <section className="py-32 bg-neutral-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <h2 className="text-3xl font-bold text-neutral-900 mb-4">Everything you need to launch in MENA</h2>
-                        <p className="text-lg text-neutral-600">End-to-end publishing support tailored for the region.</p>
+                    <div className="text-center mb-20">
+                        <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6 tracking-tight">Everything you need to launch in MENA</h2>
+                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-medium">End-to-end publishing support tailored for the region's unique cultural landscape.</p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {services.map((service) => (
                             <ServiceCard
                                 key={service.slug}
@@ -76,20 +91,22 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Why Sinbadnet */}
-            <section className="py-24 bg-neutral-900 text-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Why Sinbadnet - ABOUT */}
+            <section className="py-32 bg-neutral-900 text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-1/3 h-full bg-primary-600/5 blur-[120px] rounded-full -mr-20"></div>
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-bold mb-6">Built for Publishers, Not Just Projects</h2>
-                            <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
-                                We understand the live-ops cadence. Our teams are integrated into your pipeline, providing reliable outputs and distinct cultural expertise that generic agencies lack.
+                            <h2 className="text-4xl md:text-5xl font-bold mb-8 tracking-tight">{settings.aboutTitle}</h2>
+                            <p className="text-neutral-400 text-xl mb-12 leading-relaxed opacity-90">
+                                {settings.aboutDescription}
                             </p>
                             <Link
                                 href="/about"
-                                className="text-primary-400 font-semibold hover:text-white flex items-center group"
+                                className="inline-flex items-center px-8 py-4 border border-primary-500 text-primary-400 font-bold rounded-xl hover:bg-primary-600 hover:text-white transition-all group"
                             >
-                                More about us <ArrowRight size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                                More about us <ArrowRight size={20} className="ml-3 group-hover:translate-x-2 transition-transform" />
                             </Link>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -101,9 +118,9 @@ export default function Home() {
                                 "Shipping Mindset",
                                 "Live-Ops Support"
                             ].map((item) => (
-                                <div key={item} className="flex items-center space-x-3 bg-neutral-800 p-4 rounded-lg">
-                                    <CheckCircle2 className="text-primary-500 flex-shrink-0" size={20} />
-                                    <span className="font-medium">{item}</span>
+                                <div key={item} className="flex items-center space-x-4 bg-neutral-800/50 p-6 rounded-2xl border border-neutral-800 backdrop-blur-sm hover:border-primary-500/50 transition-colors group">
+                                    <CheckCircle2 className="text-primary-500 flex-shrink-0 group-hover:scale-110 transition-transform" size={24} />
+                                    <span className="font-bold text-lg">{item}</span>
                                 </div>
                             ))}
                         </div>
@@ -114,26 +131,28 @@ export default function Home() {
             <ProcessSteps />
 
             {/* Case Studies */}
-            <section className="py-24 bg-neutral-50">
+            <section className="py-32 bg-neutral-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between items-end mb-12">
+                    <div className="flex justify-between items-end mb-16">
                         <div>
-                            <h2 className="text-3xl font-bold text-neutral-900 mb-2">Success Stories</h2>
-                            <p className="text-neutral-600">Real results for global publishers.</p>
+                            <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4 tracking-tight">Success Stories</h2>
+                            <p className="text-xl text-neutral-600 font-medium">Real results for global publishers entering and scaling in MENA.</p>
                         </div>
-                        <Link href="/case-studies" className="hidden md:inline-flex text-primary-600 font-semibold hover:text-primary-700">
-                            View all <ArrowRight className="ml-2" />
+                        <Link href="/case-studies" className="hidden md:inline-flex items-center text-primary-600 font-bold hover:text-primary-700 text-lg group">
+                            View all portfolio <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                         </Link>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                         {caseStudies.slice(0, 3).map((study) => (
                             <CaseStudyCard key={study.slug} {...study} />
                         ))}
                     </div>
 
-                    <div className="mt-12 text-center md:hidden">
-                        <Link href="/case-studies" className="text-primary-600 font-bold">View all case studies</Link>
+                    <div className="mt-16 text-center md:hidden">
+                        <Link href="/case-studies" className="text-primary-600 font-bold text-xl px-8 py-4 bg-white border border-neutral-200 rounded-xl inline-block shadow-sm">
+                            View all case studies
+                        </Link>
                     </div>
                 </div>
             </section>

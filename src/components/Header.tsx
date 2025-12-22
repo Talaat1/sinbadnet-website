@@ -32,6 +32,7 @@ export default function Header() {
                                 key={item.name}
                                 href={item.href}
                                 className="text-neutral-600 hover:text-primary-600 font-medium transition-colors"
+                                target={item.target}
                             >
                                 {item.name}
                             </Link>

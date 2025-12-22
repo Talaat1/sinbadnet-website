@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { services } from '@/lib/content';
+import { getServices } from '@/lib/firestore';
 import ServiceCard from '@/components/ServiceCard';
 import CTASection from '@/components/CTASection';
 import { ArrowLeft } from 'lucide-react';
@@ -9,7 +9,9 @@ export const metadata = {
     description: 'Comprehensive game publishing services for the localized MENA market.',
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+    const services = await getServices();
+
     return (
         <>
             <section className="bg-neutral-900 text-white pt-24 pb-20">

@@ -1,4 +1,4 @@
-import { caseStudies } from '@/lib/content';
+import { getCaseStudies } from '@/lib/firestore';
 import CaseStudyCard from '@/components/CaseStudyCard';
 import CTASection from '@/components/CTASection';
 
@@ -7,7 +7,8 @@ export const metadata = {
     description: 'See how we help global publishers succeed in the MENA market.',
 };
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+    const caseStudies = await getCaseStudies();
     return (
         <>
             <section className="bg-neutral-900 text-white pt-24 pb-20">
