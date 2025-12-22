@@ -47,11 +47,21 @@ export default function LoginPage() {
                 router.push('/admin');
             } else {
                 // First time login - Start MFA Enrollment
-                const session = await multiFactor(user).getSession();
-                const secret = await TotpMultiFactorGenerator.generateSecret(session);
-                setTotpSecret(secret);
-                setQrCodeUrl(secret.generateQrCodeUrl(email, 'Sinbadnet Admin'));
-                setStep('mfa-enroll');
+                // Note: We proceed with MFA enrollment even if email isn't verified,
+                // since the user has already authenticated with password
+                try {
+                    const session = await multiFactor(user).getSession();
+                    const secret = await TotpMultiFactorGenerator.generateSecret(session);
+                    setTotpSecret(secret);
+                    setQrCodeUrl(secret.generateQrCodeUrl(email, 'Sinbadnet Admin'));
+                    setStep('mfa-enroll');
+                } catch (mfaError: any) {
+                    if (mfaError.code === 'auth/unverified-email') {
+                        setError('Please verify your email before setting up MFA. Contact your administrator.');
+                    } else {
+                        throw mfaError; // Re-throw other errors
+                    }
+                }
             }
         } catch (err: any) {
             if (err.code === 'auth/multi-factor-auth-required') {
