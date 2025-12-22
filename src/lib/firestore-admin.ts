@@ -36,16 +36,24 @@ export async function getServices(): Promise<Service[]> {
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
     try {
-        const snapshot = await adminDb.collection('services')
-            .where('slug', '==', slug)
-            .limit(1)
-            .get();
+        // Fetch all services first (robustness over efficiency for small dataset)
+        // This avoids potential issues with specific 'where' queries if indices are missing
+        // and allows for case-insensitive matching.
+        const services = await getServices();
 
-        if (snapshot.empty) return null;
-        return mapDoc<Service>(snapshot.docs[0]);
+        // Find exact match first, then case-insensitive
+        const match = services.find(s => s.slug === slug) ||
+            services.find(s => s.slug.toLowerCase() === slug.toLowerCase());
+
+        if (!match) {
+            console.warn(`[getServiceBySlug] Service not found for slug: ${slug}`);
+            return null;
+        }
+
+        return match;
     } catch (error) {
         console.error('Admin: Error fetching service by slug:', error);
-        return null;
+        return null; // Return null to trigger notFound()
     }
 }
 
