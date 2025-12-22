@@ -3,22 +3,10 @@ import * as admin from 'firebase-admin';
 // Initialize Firebase Admin
 // This check prevents multiple initializations in hot-reload
 if (!admin.apps.length) {
-    // Debug: Log all env var keys to diagnose Vercel issue
-    console.log('=== Environment Debug ===');
-    console.log('NODE_ENV:', process.env.NODE_ENV);
-    console.log('All env keys:', Object.keys(process.env).filter(k => k.includes('FIREBASE')).join(', '));
-
     const privateKey = process.env.FIREBASE_PRIVATE_KEY;
     const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
     const projectId = process.env.FIREBASE_PROJECT_ID;
 
-    console.log('Firebase vars present:', {
-        hasPrivateKey: !!privateKey,
-        hasClientEmail: !!clientEmail,
-        hasProjectId: !!projectId
-    });
-
-    // Trigger new build to pick up Env Vars
     if (privateKey && clientEmail && projectId) {
         try {
             admin.initializeApp({
