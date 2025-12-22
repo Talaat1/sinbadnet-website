@@ -68,7 +68,7 @@ export async function updateSiteSettings(settings: Partial<SiteSettings>): Promi
 }
 
 // Default settings
-function getDefaultSettings(): SiteSettings {
+export function getDefaultSettings(): SiteSettings {
     return {
         heroTitle: 'We help game publishers win in MENA.',
         heroSubtitle: 'Your boots on the ground for Arabic localization, influencer marketing, community management, and QA. We bridge the gap between global games and Arab players.',

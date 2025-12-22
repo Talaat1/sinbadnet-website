@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getServiceBySlug } from '@/lib/firestore';
+import { getServiceBySlug } from '@/lib/firestore-admin';
 import CTASection from '@/components/CTASection';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';

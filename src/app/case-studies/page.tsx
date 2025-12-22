@@ -1,4 +1,4 @@
-import { getCaseStudies } from '@/lib/firestore';
+import { getCaseStudies } from '@/lib/firestore-admin';
 import CaseStudyCard from '@/components/CaseStudyCard';
 import CTASection from '@/components/CTASection';
 

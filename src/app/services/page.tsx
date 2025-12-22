@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getServices } from '@/lib/firestore';
+import { getServices } from '@/lib/firestore-admin';
 import ServiceCard from '@/components/ServiceCard';
 import CTASection from '@/components/CTASection';
 import { ArrowLeft } from 'lucide-react';

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getServices, getCaseStudies } from '@/lib/firestore';
+import { getServices, getCaseStudies } from '@/lib/firestore-admin';
 import { getSiteSettings, getDefaultSettings } from '@/lib/siteSettings';
 import ServiceCard from '@/components/ServiceCard';
 import CaseStudyCard from '@/components/CaseStudyCard';

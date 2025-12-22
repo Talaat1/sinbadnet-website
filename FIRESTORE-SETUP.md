@@ -30,6 +30,11 @@ service cloud.firestore {
       allow read: if true;
       allow write: if request.auth != null && request.auth.token.email == 'mat@sinbadnet.com';
     }
+
+    match /settings/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'mat@sinbadnet.com';
+    }
   }
 }
 ```
