@@ -7,6 +7,7 @@ if (!admin.apps.length) {
     const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
     const projectId = process.env.FIREBASE_PROJECT_ID;
 
+    // Trigger new build to pick up Env Vars
     if (privateKey && clientEmail && projectId) {
         try {
             admin.initializeApp({
