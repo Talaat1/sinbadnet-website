@@ -97,13 +97,27 @@ export default function LoginPage() {
         setError('');
 
         try {
+            console.log('Attempting MFA verification...');
+            console.log('Resolver hints:', resolver.hints);
+            console.log('Code length:', verificationCode.trim().length);
+
             const cleanCode = verificationCode.trim();
             const selectedHint = resolver.hints[0];
+
+            console.log('Selected hint UID:', selectedHint.uid);
+            console.log('Clean code:', cleanCode);
+
             const assertion = TotpMultiFactorGenerator.assertionForSignIn(selectedHint.uid, cleanCode);
             await resolver.resolveSignIn(assertion);
+
+            console.log('MFA verification successful!');
             router.push('/admin');
         } catch (err: any) {
-            console.error('Verification error:', err);
+            console.error('Verification error details:', {
+                code: err.code,
+                message: err.message,
+                fullError: err
+            });
             setError(`Invalid code. Please try again. Error: ${err.code || err.message}`);
         } finally {
             setLoading(false);
