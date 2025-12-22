@@ -1,5 +1,5 @@
 import { adminDb } from './admin';
-import { Service, CaseStudy } from './types';
+import { Service, CaseStudy, Vacancy } from './types';
 
 // Helper to sanitize Firestore timestamps for generic objects
 function mapDoc<T>(doc: any): T {
@@ -83,5 +83,18 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | null
     } catch (error) {
         console.error('Admin: Error fetching case study by slug:', error);
         return null;
+    }
+}
+// ============ VACANCIES ============
+
+export async function getVacancies(): Promise<Vacancy[]> {
+    try {
+        const snapshot = await adminDb.collection('vacancies')
+            .orderBy('createdAt', 'desc')
+            .get();
+        return snapshot.docs.map(doc => mapDoc<Vacancy>(doc));
+    } catch (error) {
+        console.error('Admin: Error fetching vacancies:', error);
+        return [];
     }
 }

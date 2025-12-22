@@ -1,38 +1,112 @@
+import { getVacancies } from '@/lib/firestore-admin';
 import CTASection from '@/components/CTASection';
+import { Briefcase, MapPin, Clock } from 'lucide-react';
+import Link from 'next/link';
+import { Metadata } from 'next';
 
-export const metadata = {
+export const metadata: Metadata = {
     title: 'Careers | Sinbadnet',
-    description: 'Join the team helping game publishers succeed in MENA.',
+    description: 'Join our team and help us build bridges to MENA gamers.',
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+    const vacancies = await getVacancies();
+
+    // Group by department if desired, but for now a simple list is good
+
     return (
         <>
+            {/* Hero Section */}
             <section className="bg-neutral-900 text-white pt-24 pb-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl font-bold mb-6">Join the Crew</h1>
                         <p className="text-xl text-neutral-400 leading-relaxed">
-                            Help us bring the world's best games to the Middle East.
+                            We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <section className="py-32 bg-white text-center">
+            {/* Vacancies List */}
+            <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl font-bold text-neutral-900 mb-4">No Open Positions</h2>
-                    <p className="text-lg text-neutral-600 mb-8 max-w-2xl mx-auto">
-                        We don't have any specific openings right now, but we're always looking for talented localization editors and community managers.
-                    </p>
-                    <a
-                        href="mailto:careers@sinbadnet.com"
-                        className="inline-block px-8 py-3 bg-neutral-900 text-white font-bold rounded-lg hover:bg-neutral-800 transition-colors"
-                    >
-                        Email your Resume
-                    </a>
+                    <div className="mb-12">
+                        <h2 className="text-3xl font-bold text-neutral-900 mb-4">Open Positions</h2>
+                        <p className="text-lg text-neutral-600">
+                            We are always looking for talent. If you don't see your role but think you'd be a great fit, email us anyway.
+                        </p>
+                    </div>
+
+                    {vacancies.length === 0 ? (
+                        <div className="bg-neutral-50 rounded-2xl p-12 text-center border border-neutral-100">
+                            <Briefcase className="mx-auto text-neutral-300 mb-4" size={48} />
+                            <h3 className="text-xl font-bold text-neutral-900 mb-2">No open positions right now</h3>
+                            <p className="text-neutral-500 mb-6">
+                                Check back later or follow us on LinkedIn for updates.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="grid gap-6">
+                            {vacancies.map((job) => (
+                                <div key={job.id} className="bg-white border border-neutral-200 rounded-xl p-6 hover:shadow-lg hover:border-primary-200 transition-all group">
+                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                        <div>
+                                            <div className="flex items-center gap-3 mb-2">
+                                                <h3 className="text-xl font-bold text-neutral-900 group-hover:text-primary-600 transition-colors">
+                                                    {job.title}
+                                                </h3>
+                                                <span className="px-3 py-1 bg-primary-50 text-primary-700 text-xs font-bold rounded-full">
+                                                    {job.department}
+                                                </span>
+                                            </div>
+                                            <div className="flex items-center gap-6 text-sm text-neutral-500 mb-4">
+                                                <span className="flex items-center gap-1">
+                                                    <MapPin size={16} /> {job.location}
+                                                </span>
+                                                <span className="flex items-center gap-1">
+                                                    <Clock size={16} /> {job.type}
+                                                </span>
+                                            </div>
+                                            <p className="text-neutral-600 line-clamp-2 max-w-2xl">
+                                                {job.description}
+                                            </p>
+                                        </div>
+                                        <div className="flex-shrink-0">
+                                            <a
+                                                href={`mailto:careers@sinbadnet.com?subject=Application for ${job.title}`}
+                                                className="inline-flex items-center px-6 py-3 bg-neutral-900 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors"
+                                            >
+                                                Apply Now
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    {/* Expandable Details (Optional, keeping it simple for now with mailto) */}
+                                    {job.requirements && job.requirements.length > 0 && (
+                                        <div className="mt-6 pt-6 border-t border-neutral-100">
+                                            <h4 className="text-sm font-bold text-neutral-900 mb-3">Key Requirements:</h4>
+                                            <ul className="list-disc list-inside space-y-1 text-sm text-neutral-600">
+                                                {job.requirements.map((req, idx) => (
+                                                    <li key={idx}>{req}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </section>
+
+            <CTASection
+                title="Can't find your role?"
+                subtitle="If you don’t see a current opening that matches your experience, you’re welcome to submit your resume for future consideration."
+                primaryBtnText="Send Your Resume"
+                primaryBtnLink="mailto:careers@sinbadnet.com?subject=Spontaneous Application"
+            />
         </>
     );
 }
+

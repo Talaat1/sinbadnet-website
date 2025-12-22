@@ -26,3 +26,15 @@ export interface CaseStudy {
     createdAt?: any;
     updatedAt?: any;
 }
+
+export interface Vacancy {
+    id?: string;
+    title: string;
+    department: string;
+    location: string;
+    type: string;
+    description: string;
+    requirements: string[];
+    createdAt?: any;
+    updatedAt?: any;
+}

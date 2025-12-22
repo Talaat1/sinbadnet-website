@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { getSiteSettings, SiteSettings } from '@/lib/siteSettings';
 import { Mail, MapPin, Phone, Linkedin, Twitter } from 'lucide-react';
 
@@ -22,8 +23,14 @@ export default function Footer() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
                     <div className="col-span-1 md:col-span-1">
-                        <Link href="/" className="text-3xl font-bold text-white tracking-tighter mb-6 block">
-                            Sinbad<span className="text-primary-500">net</span>
+                        <Link href="/" className="mb-6 block max-w-[160px]">
+                            <Image
+                                src="/logo.png"
+                                alt="Sinbadnet"
+                                width={160}
+                                height={40}
+                                className="w-auto h-auto brightness-0 invert" // Inverting to make it white for dark footer
+                            />
                         </Link>
                         <p className="text-neutral-500 text-lg leading-relaxed max-w-xs font-medium">
                             {settings?.footerTagline || 'Scaling games in the MENA region with native localization, marketing, and community expertise.'}

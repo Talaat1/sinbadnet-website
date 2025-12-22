@@ -13,9 +13,9 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 
-import { Service, CaseStudy } from './types';
+import { Service, CaseStudy, Vacancy } from './types';
 
-export type { Service, CaseStudy };
+export type { Service, CaseStudy, Vacancy };
 
 // ============ SERVICES ============
 
@@ -50,20 +50,153 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
     }
 }
 
-export async function createService(service: any): Promise<string> { return '1'; }
+export async function createService(service: any): Promise<string> {
+    try {
+        const docRef = await addDoc(collection(db, 'services'), {
+            ...service,
+            createdAt: Timestamp.now(),
+            updatedAt: Timestamp.now()
+        });
+        return docRef.id;
+    } catch (error) {
+        console.error('Error creating service:', error);
+        throw error;
+    }
+}
 
-export async function updateService(id: string, service: any): Promise<void> { }
+export async function updateService(id: string, service: any): Promise<void> {
+    try {
+        const docRef = doc(db, 'services', id);
+        await updateDoc(docRef, {
+            ...service,
+            updatedAt: Timestamp.now()
+        });
+    } catch (error) {
+        console.error('Error updating service:', error);
+        throw error;
+    }
+}
 
-export async function deleteService(id: string): Promise<void> { }
+export async function deleteService(id: string): Promise<void> {
+    try {
+        await deleteDoc(doc(db, 'services', id));
+    } catch (error) {
+        console.error('Error deleting service:', error);
+        throw error;
+    }
+}
 
 // ============ CASE STUDIES ============
 
-export async function getCaseStudies(): Promise<CaseStudy[]> { return []; }
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+    try {
+        const csCol = collection(db, 'caseStudies');
+        const q = query(csCol, orderBy('createdAt', 'desc'));
+        const snapshot = await getDocs(q);
+        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as CaseStudy));
+    } catch (error) {
+        console.error('Error fetching case studies:', error);
+        return [];
+    }
+}
 
-export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | null> { return null; }
+export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | null> {
+    try {
+        const csCol = collection(db, 'caseStudies');
+        const q = query(csCol, where('slug', '==', slug));
+        const snapshot = await getDocs(q);
 
-export async function createCaseStudy(cs: any): Promise<string> { return '1'; }
+        if (snapshot.empty) return null;
+        const doc = snapshot.docs[0];
+        return { id: doc.id, ...doc.data() } as CaseStudy;
+    } catch (error) {
+        console.error('Error fetching case study:', error);
+        return null;
+    }
+}
 
-export async function updateCaseStudy(id: string, cs: any): Promise<void> { }
+export async function createCaseStudy(cs: any): Promise<string> {
+    try {
+        const docRef = await addDoc(collection(db, 'caseStudies'), {
+            ...cs,
+            createdAt: Timestamp.now(),
+            updatedAt: Timestamp.now()
+        });
+        return docRef.id;
+    } catch (error) {
+        console.error('Error creating case study:', error);
+        throw error;
+    }
+}
 
-export async function deleteCaseStudy(id: string): Promise<void> { }
+export async function updateCaseStudy(id: string, cs: any): Promise<void> {
+    try {
+        const docRef = doc(db, 'caseStudies', id);
+        await updateDoc(docRef, {
+            ...cs,
+            updatedAt: Timestamp.now()
+        });
+    } catch (error) {
+        console.error('Error updating case study:', error);
+        throw error;
+    }
+}
+
+export async function deleteCaseStudy(id: string): Promise<void> {
+    try {
+        await deleteDoc(doc(db, 'caseStudies', id));
+    } catch (error) {
+        console.error('Error deleting case study:', error);
+        throw error;
+    }
+}
+
+// ============ VACANCIES ============
+
+export async function getVacancies(): Promise<Vacancy[]> {
+    try {
+        const vacCol = collection(db, 'vacancies');
+        const q = query(vacCol, orderBy('createdAt', 'desc'));
+        const snapshot = await getDocs(q);
+        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Vacancy));
+    } catch (error) {
+        console.error('Error fetching vacancies:', error);
+        return [];
+    }
+}
+
+export async function createVacancy(vacancy: any): Promise<string> {
+    try {
+        const docRef = await addDoc(collection(db, 'vacancies'), {
+            ...vacancy,
+            createdAt: Timestamp.now(),
+            updatedAt: Timestamp.now()
+        });
+        return docRef.id;
+    } catch (error) {
+        console.error('Error creating vacancy:', error);
+        throw error;
+    }
+}
+
+export async function updateVacancy(id: string, vacancy: any): Promise<void> {
+    try {
+        const docRef = doc(db, 'vacancies', id);
+        await updateDoc(docRef, {
+            ...vacancy,
+            updatedAt: Timestamp.now()
+        });
+    } catch (error) {
+        console.error('Error updating vacancy:', error);
+        throw error;
+    }
+}
+
+export async function deleteVacancy(id: string): Promise<void> {
+    try {
+        await deleteDoc(doc(db, 'vacancies', id));
+    } catch (error) {
+        console.error('Error deleting vacancy:', error);
+        throw error;
+    }
+}
