@@ -48,7 +48,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                             className="object-cover opacity-30"
                             priority
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/40 to-neutral-900/80" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/20 to-neutral-900/50" />
                     </div>
                 )}
 
