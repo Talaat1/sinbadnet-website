@@ -94,12 +94,11 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
 
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">Our Role *</label>
-                            <input
-                                required
-                                className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                value={formData.role || ''}
-                                onChange={e => setFormData({ ...formData, role: e.target.value })}
+                            <RichTextEditor
+                                content={formData.role || ''}
+                                onChange={(html) => setFormData({ ...formData, role: html })}
                                 placeholder="e.g., Full Localization & Influencer Marketing"
+                                minHeight="100px"
                             />
                         </div>
 

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Service } from '@/lib/types';
 import { X, Save, Plus, Trash2 } from 'lucide-react';
+import RichTextEditor from './RichTextEditor';
 
 interface ServiceEditorProps {
     service: Partial<Service> | null;
@@ -83,13 +84,11 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             </div>
                             <div className="mt-4">
                                 <label className="block text-sm font-bold text-white mb-2">Short Description *</label>
-                                <textarea
-                                    required
-                                    rows={2}
-                                    className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                    value={formData.shortDescription || ''}
-                                    onChange={e => setFormData({ ...formData, shortDescription: e.target.value })}
+                                <RichTextEditor
+                                    content={formData.shortDescription || ''}
+                                    onChange={(html) => setFormData({ ...formData, shortDescription: html })}
                                     placeholder="One-line summary for service cards"
+                                    minHeight="100px"
                                 />
                             </div>
                             <div className="mt-4 grid grid-cols-2 gap-4">
@@ -114,12 +113,11 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             </div>
                             <div className="mt-4">
                                 <label className="block text-sm font-bold text-white mb-2">Focus / Full Description</label>
-                                <textarea
-                                    rows={3}
-                                    className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                    value={formData.focus || ''}
-                                    onChange={e => setFormData({ ...formData, focus: e.target.value })}
+                                <RichTextEditor
+                                    content={formData.focus || ''}
+                                    onChange={(html) => setFormData({ ...formData, focus: html })}
                                     placeholder="Detailed 'What We Do' paragraph for the detail page"
+                                    minHeight="150px"
                                 />
                             </div>
                         </div>

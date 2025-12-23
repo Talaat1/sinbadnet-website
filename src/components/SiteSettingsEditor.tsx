@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { getSiteSettings, updateSiteSettings, SiteSettings } from '@/lib/siteSettings';
 import { Save, Loader2 } from 'lucide-react';
 import ImageUploader from './ImageUploader';
+import RichTextEditor from './RichTextEditor';
 
 export default function SiteSettingsEditor() {
     const [settings, setSettings] = useState<SiteSettings | null>(null);
@@ -72,11 +73,11 @@ export default function SiteSettingsEditor() {
 
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Hero Subtitle</label>
-                        <textarea
-                            rows={3}
-                            className={inputClasses}
-                            value={settings.heroSubtitle}
-                            onChange={e => setSettings({ ...settings, heroSubtitle: e.target.value })}
+                        <RichTextEditor
+                            content={settings.heroSubtitle}
+                            onChange={(html) => setSettings({ ...settings, heroSubtitle: html })}
+                            placeholder="Compelling subtitle for hero section"
+                            minHeight="120px"
                         />
                     </div>
 
@@ -117,11 +118,11 @@ export default function SiteSettingsEditor() {
 
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">About Description</label>
-                        <textarea
-                            rows={4}
-                            className={inputClasses}
-                            value={settings.aboutDescription}
-                            onChange={e => setSettings({ ...settings, aboutDescription: e.target.value })}
+                        <RichTextEditor
+                            content={settings.aboutDescription}
+                            onChange={(html) => setSettings({ ...settings, aboutDescription: html })}
+                            placeholder="Why choose Sinbadnet..."
+                            minHeight="150px"
                         />
                     </div>
                 </div>
@@ -143,21 +144,21 @@ export default function SiteSettingsEditor() {
 
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Introduction Text</label>
-                        <textarea
-                            rows={2}
-                            className={inputClasses}
-                            value={settings.contactDescription}
-                            onChange={e => setSettings({ ...settings, contactDescription: e.target.value })}
+                        <RichTextEditor
+                            content={settings.contactDescription}
+                            onChange={(html) => setSettings({ ...settings, contactDescription: html })}
+                            placeholder="Contact page intro..."
+                            minHeight="100px"
                         />
                     </div>
 
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Physical Address</label>
-                        <textarea
-                            rows={2}
-                            className={inputClasses}
-                            value={settings.contactAddress}
-                            onChange={e => setSettings({ ...settings, contactAddress: e.target.value })}
+                        <RichTextEditor
+                            content={settings.contactAddress}
+                            onChange={(html) => setSettings({ ...settings, contactAddress: html })}
+                            placeholder="Office address..."
+                            minHeight="100px"
                         />
                     </div>
                 </div>

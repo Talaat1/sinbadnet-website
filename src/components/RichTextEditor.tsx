@@ -24,6 +24,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
             }),
         ],
         content,
+        immediatelyRender: false, // Fix SSR hydration issue
         onUpdate: ({ editor }) => {
             onChange(editor.getHTML());
         },
