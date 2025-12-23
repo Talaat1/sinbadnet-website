@@ -70,13 +70,14 @@ export default function Footer() {
                         <ul className="space-y-6">
                             <li className="flex items-center gap-3 text-neutral-400 text-lg">
                                 <Mail size={18} className="text-primary-500" />
-                                {settings?.footerEmail || 'hello@sinbadnet.com'}
+                                <div dangerouslySetInnerHTML={{ __html: settings?.footerEmail || 'hello@sinbadnet.com' }} />
                             </li>
                             <li className="flex items-start gap-3 text-neutral-400 text-lg">
                                 <MapPin size={18} className="text-primary-500 mt-1" />
-                                <span className="whitespace-pre-line leading-snug">
-                                    {settings?.contactAddress || 'Dubai Media City\nDubai, UAE'}
-                                </span>
+                                <div
+                                    className="whitespace-pre-line leading-snug rendered-html text-neutral-400"
+                                    dangerouslySetInnerHTML={{ __html: settings?.contactAddress || 'Dubai Media City\nDubai, UAE' }}
+                                />
                             </li>
                         </ul>
 

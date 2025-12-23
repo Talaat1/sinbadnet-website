@@ -135,9 +135,10 @@ export default async function ContactPage() {
                                         </div>
                                         <div>
                                             <span className="block text-xs font-bold text-primary-500 uppercase tracking-widest mb-1">Regional HQ</span>
-                                            <span className="text-xl font-medium block whitespace-pre-line leading-snug">
-                                                {settings.contactAddress}
-                                            </span>
+                                            <div
+                                                className="text-xl font-medium block whitespace-pre-line leading-snug rendered-html"
+                                                dangerouslySetInnerHTML={{ __html: settings.contactAddress || '' }}
+                                            />
                                         </div>
                                     </li>
                                     <li className="flex items-start">
@@ -146,9 +147,10 @@ export default async function ContactPage() {
                                         </div>
                                         <div>
                                             <span className="block text-xs font-bold text-primary-500 uppercase tracking-widest mb-1">Phone Dial</span>
-                                            <span className="text-xl font-medium block">
-                                                {settings.footerPhone}
-                                            </span>
+                                            <div
+                                                className="text-xl font-medium block rendered-html"
+                                                dangerouslySetInnerHTML={{ __html: settings.footerPhone || '' }}
+                                            />
                                         </div>
                                     </li>
                                 </ul>

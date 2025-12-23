@@ -38,9 +38,10 @@ export default function CaseStudyCard({ slug, title, category, challenge, outcom
                 <div className="text-xs font-bold text-primary-600 uppercase tracking-wider mb-3">
                     {category}
                 </div>
-                <h3 className="text-xl font-bold text-neutral-900 mb-4 line-clamp-2">
-                    {title}
-                </h3>
+                <h3
+                    className="text-xl font-bold text-neutral-900 mb-4 line-clamp-2 rendered-html"
+                    dangerouslySetInnerHTML={{ __html: title || '' }}
+                />
 
                 <div className="space-y-4 mb-8 flex-grow">
                     <div>
