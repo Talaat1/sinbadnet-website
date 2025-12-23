@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Vacancy } from '@/lib/types';
 import { X, Save, Plus, Trash2 } from 'lucide-react';
+import RichTextEditor from './RichTextEditor';
 
 interface VacancyEditorProps {
     vacancy: Partial<Vacancy> | null;
@@ -94,12 +95,11 @@ export default function VacancyEditor({ vacancy, onSave, onCancel }: VacancyEdit
                         {/* Description */}
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">Job Description *</label>
-                            <textarea
-                                required
-                                rows={4}
-                                className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                value={formData.description || ''}
-                                onChange={e => setFormData({ ...formData, description: e.target.value })}
+                            <RichTextEditor
+                                content={formData.description || ''}
+                                onChange={(html) => setFormData({ ...formData, description: html })}
+                                placeholder="Describe the role, responsibilities, and what makes it exciting..."
+                                minHeight="180px"
                             />
                         </div>
 

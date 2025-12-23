@@ -45,11 +45,11 @@ export default function CaseStudyCard({ slug, title, category, challenge, outcom
                 <div className="space-y-4 mb-8 flex-grow">
                     <div>
                         <span className="text-xs text-neutral-500 font-bold uppercase block mb-1">Challenge</span>
-                        <p className="text-sm text-neutral-600 line-clamp-3">{challenge}</p>
+                        <div className="text-sm text-neutral-600 line-clamp-3" dangerouslySetInnerHTML={{ __html: challenge }} />
                     </div>
                     <div>
                         <span className="text-xs text-green-600 font-bold uppercase block mb-1">Outcome</span>
-                        <p className="text-sm text-neutral-900 font-medium">{outcome}</p>
+                        <div className="text-sm text-neutral-900 font-medium" dangerouslySetInnerHTML={{ __html: outcome }} />
                     </div>
                 </div>
 

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CaseStudy } from '@/lib/firestore';
 import { X, Save } from 'lucide-react';
 import ImageUploader from './ImageUploader';
+import RichTextEditor from './RichTextEditor';
 
 interface CaseStudyEditorProps {
     caseStudy: Partial<CaseStudy> | null;
@@ -83,13 +84,11 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
 
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">The Challenge *</label>
-                            <textarea
-                                required
-                                rows={3}
-                                className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                value={formData.challenge || ''}
-                                onChange={e => setFormData({ ...formData, challenge: e.target.value })}
+                            <RichTextEditor
+                                content={formData.challenge || ''}
+                                onChange={(html) => setFormData({ ...formData, challenge: html })}
                                 placeholder="What problem did the client face?"
+                                minHeight="150px"
                             />
                         </div>
 
@@ -106,13 +105,11 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
 
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">Key Outcome *</label>
-                            <textarea
-                                required
-                                rows={2}
-                                className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                value={formData.outcome || ''}
-                                onChange={e => setFormData({ ...formData, outcome: e.target.value })}
+                            <RichTextEditor
+                                content={formData.outcome || ''}
+                                onChange={(html) => setFormData({ ...formData, outcome: html })}
                                 placeholder="What measurable results did we achieve?"
+                                minHeight="120px"
                             />
                         </div>
                     </div>

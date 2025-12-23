@@ -71,9 +71,7 @@ export default async function CareersPage() {
                                                     <Clock size={16} /> {job.type}
                                                 </span>
                                             </div>
-                                            <p className="text-neutral-600 line-clamp-2 max-w-2xl">
-                                                {job.description}
-                                            </p>
+                                            <div className="text-neutral-600 line-clamp-2 max-w-2xl" dangerouslySetInnerHTML={{ __html: job.description }} />
                                         </div>
                                         <div className="flex-shrink-0">
                                             <a
