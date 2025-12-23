@@ -21,36 +21,97 @@ body {
   }
 }
 
-/* Tiptap Editor Styles */
-.ProseMirror {
-  min-height: 200px;
+@layer base {
+  .prose {
+    max-width: none;
+  }
+
+  .prose-invert {
+    --tw-prose-body: #d1d5db;
+    --tw-prose-headings: #ffffff;
+    --tw-prose-links: #0ea5e9;
+    --tw-prose-bold: #ffffff;
+  }
+}
+
+/* Tiptap Editor & Render Styles */
+.ProseMirror,
+.rendered-html {
   outline: none;
 }
 
-.ProseMirror p {
+.rendered-html h1,
+.ProseMirror h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.rendered-html h2,
+.ProseMirror h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.rendered-html h3,
+.ProseMirror h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.ProseMirror p,
+.rendered-html p {
   margin: 0.75em 0;
 }
 
 .ProseMirror ul,
-.ProseMirror ol {
+.rendered-html ul,
+.ProseMirror ol,
+.rendered-html ol {
   padding-left: 1.5rem;
   margin: 0.75em 0;
+  list-style-type: disc;
 }
 
-.ProseMirror li {
+.ProseMirror ol,
+.rendered-html ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror li,
+.rendered-html li {
   margin: 0.25em 0;
 }
 
-.ProseMirror a {
-  color: #3b82f6;
+.ProseMirror a,
+.rendered-html a {
+  color: #0ea5e9;
   text-decoration: underline;
   cursor: pointer;
 }
 
-.ProseMirror strong {
+.ProseMirror strong,
+.rendered-html strong {
   font-weight: 700;
 }
 
-.ProseMirror em {
+.ProseMirror em,
+.rendered-html em {
   font-style: italic;
+}
+
+.ProseMirror u,
+.rendered-html u {
+  text-decoration: underline;
+}
+
+/* Ensure inline styles (color, size) from Tiptap are respected */
+.ProseMirror [style*="color"],
+.rendered-html [style*="color"],
+.ProseMirror [style*="font-size"],
+.rendered-html [style*="font-size"] {
+  color: inherit;
+  font-size: inherit;
 }
