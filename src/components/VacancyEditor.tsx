@@ -44,11 +44,11 @@ export default function VacancyEditor({ vacancy, onSave, onCancel }: VacancyEdit
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-bold text-white mb-2">Job Title *</label>
-                                <input
-                                    required
-                                    className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                    value={formData.title || ''}
-                                    onChange={e => setFormData({ ...formData, title: e.target.value })}
+                                <RichTextEditor
+                                    content={formData.title || ''}
+                                    onChange={(html) => setFormData({ ...formData, title: html })}
+                                    placeholder="e.g. Arabic Translator"
+                                    minHeight="80px"
                                 />
                             </div>
                             <div>
@@ -69,11 +69,11 @@ export default function VacancyEditor({ vacancy, onSave, onCancel }: VacancyEdit
                             </div>
                             <div>
                                 <label className="block text-sm font-bold text-white mb-2">Location *</label>
-                                <input
-                                    required
-                                    className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                    value={formData.location || 'Remote'}
-                                    onChange={e => setFormData({ ...formData, location: e.target.value })}
+                                <RichTextEditor
+                                    content={formData.location || 'Remote'}
+                                    onChange={(html) => setFormData({ ...formData, location: html })}
+                                    placeholder="Remote, Dubai, etc."
+                                    minHeight="80px"
                                 />
                             </div>
                             <div>

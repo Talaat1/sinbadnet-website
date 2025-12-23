@@ -64,10 +64,11 @@ export default function SiteSettingsEditor() {
 
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Hero Title</label>
-                        <input
-                            className={`${inputClasses} text-lg font-bold`}
-                            value={settings.heroTitle}
-                            onChange={e => setSettings({ ...settings, heroTitle: e.target.value })}
+                        <RichTextEditor
+                            content={settings.heroTitle}
+                            onChange={(html) => setSettings({ ...settings, heroTitle: html })}
+                            placeholder="Main headline for hero section"
+                            minHeight="80px"
                         />
                     </div>
 
@@ -84,18 +85,20 @@ export default function SiteSettingsEditor() {
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">Primary CTA Text</label>
-                            <input
-                                className={inputClasses}
-                                value={settings.heroCtaPrimary}
-                                onChange={e => setSettings({ ...settings, heroCtaPrimary: e.target.value })}
+                            <RichTextEditor
+                                content={settings.heroCtaPrimary}
+                                onChange={(html) => setSettings({ ...settings, heroCtaPrimary: html })}
+                                placeholder="Button text"
+                                minHeight="60px"
                             />
                         </div>
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">Secondary CTA Text</label>
-                            <input
-                                className={inputClasses}
-                                value={settings.heroCtaSecondary}
-                                onChange={e => setSettings({ ...settings, heroCtaSecondary: e.target.value })}
+                            <RichTextEditor
+                                content={settings.heroCtaSecondary}
+                                onChange={(html) => setSettings({ ...settings, heroCtaSecondary: html })}
+                                placeholder="Button text"
+                                minHeight="60px"
                             />
                         </div>
                     </div>
@@ -109,10 +112,11 @@ export default function SiteSettingsEditor() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Section Title</label>
-                        <input
-                            className={inputClasses}
-                            value={settings.aboutTitle}
-                            onChange={e => setSettings({ ...settings, aboutTitle: e.target.value })}
+                        <RichTextEditor
+                            content={settings.aboutTitle}
+                            onChange={(html) => setSettings({ ...settings, aboutTitle: html })}
+                            placeholder="Section title"
+                            minHeight="80px"
                         />
                     </div>
 
@@ -135,10 +139,11 @@ export default function SiteSettingsEditor() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Main Headline</label>
-                        <input
-                            className={inputClasses}
-                            value={settings.contactTitle}
-                            onChange={e => setSettings({ ...settings, contactTitle: e.target.value })}
+                        <RichTextEditor
+                            content={settings.contactTitle}
+                            onChange={(html) => setSettings({ ...settings, contactTitle: html })}
+                            placeholder="Contact page headline"
+                            minHeight="80px"
                         />
                     </div>
 
@@ -171,10 +176,11 @@ export default function SiteSettingsEditor() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
-                        <input
-                            className={inputClasses}
-                            value={settings.footerTagline}
-                            onChange={e => setSettings({ ...settings, footerTagline: e.target.value })}
+                        <RichTextEditor
+                            content={settings.footerTagline}
+                            onChange={(html) => setSettings({ ...settings, footerTagline: html })}
+                            placeholder="Footer catchy phrase"
+                            minHeight="80px"
                         />
                     </div>
 
@@ -230,10 +236,11 @@ export default function SiteSettingsEditor() {
 
                 <div>
                     <label className="block text-sm font-bold text-white mb-2">Trust Bar Text</label>
-                    <input
-                        className={inputClasses}
-                        value={settings.trustBarText}
-                        onChange={e => setSettings({ ...settings, trustBarText: e.target.value })}
+                    <RichTextEditor
+                        content={settings.trustBarText}
+                        onChange={(html) => setSettings({ ...settings, trustBarText: html })}
+                        placeholder="e.g., Trusted by 50+ global developers"
+                        minHeight="80px"
                     />
                 </div>
             </div>

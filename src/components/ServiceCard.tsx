@@ -28,14 +28,14 @@ export default function ServiceCard({ title, description, slug, iconName, bullet
                 <Icon className="text-primary-600" size={24} />
             </div>
 
-            <h3 className="text-xl font-bold text-neutral-900 mb-3">{title}</h3>
-            <p className="text-neutral-600 mb-6 flex-grow">{description}</p>
+            <h3 className="text-xl font-bold text-neutral-900 mb-3" dangerouslySetInnerHTML={{ __html: title || '' }} />
+            <div className="text-neutral-600 mb-6 flex-grow" dangerouslySetInnerHTML={{ __html: description || '' }} />
 
             <ul className="space-y-2 mb-8">
                 {bullets.map((bullet, idx) => (
                     <li key={idx} className="flex items-start text-sm text-neutral-600">
                         <span className="w-1.5 h-1.5 bg-primary-400 rounded-full mt-1.5 mr-2 flex-shrink-0" />
-                        {bullet}
+                        <div dangerouslySetInnerHTML={{ __html: bullet || '' }} />
                     </li>
                 ))}
             </ul>

@@ -38,10 +38,14 @@ export default async function ServiceDetailPage({ params }: Props) {
                         <Link href="/services" className="text-primary-400 text-sm font-semibold mb-6 inline-block hover:text-white transition-colors">
                             &larr; Back to Services
                         </Link>
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">{service.title}</h1>
-                        <p className="text-xl md:text-2xl text-neutral-300 leading-relaxed font-light">
-                            {service.subtitle}
-                        </p>
+                        <h1
+                            className="text-4xl md:text-5xl font-bold mb-6"
+                            dangerouslySetInnerHTML={{ __html: service.title }}
+                        />
+                        <div
+                            className="text-xl md:text-2xl text-neutral-300 leading-relaxed font-light"
+                            dangerouslySetInnerHTML={{ __html: service.subtitle || '' }}
+                        />
                     </div>
                 </div>
             </section>
@@ -54,9 +58,10 @@ export default async function ServiceDetailPage({ params }: Props) {
                         {/* Left Column: What We Do & Deliverables */}
                         <div className="lg:col-span-8">
                             <h2 className="text-2xl font-bold text-neutral-900 mb-6">What We Do</h2>
-                            <p className="text-lg text-neutral-600 mb-12 leading-relaxed">
-                                {service.focus}
-                            </p>
+                            <div
+                                className="text-lg text-neutral-600 mb-12 leading-relaxed"
+                                dangerouslySetInnerHTML={{ __html: service.focus }}
+                            />
 
                             <div className="bg-neutral-50 rounded-xl p-8 mb-12 border border-neutral-100">
                                 <h3 className="text-xl font-bold text-neutral-900 mb-6">Key Deliverables</h3>
@@ -64,7 +69,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     {service.deliverables?.map((item: string, idx: number) => (
                                         <div key={idx} className="flex items-start">
                                             <CheckCircle2 className="text-primary-600 mt-1 mr-3 flex-shrink-0" size={20} />
-                                            <span className="text-neutral-700 font-medium">{item}</span>
+                                            <div className="text-neutral-700 font-medium whitespace-nowrap" dangerouslySetInnerHTML={{ __html: item || '' }} />
                                         </div>
                                     ))}
                                 </div>
@@ -80,8 +85,8 @@ export default async function ServiceDetailPage({ params }: Props) {
                                             </div>
                                         </div>
                                         <div>
-                                            <h4 className="text-lg font-bold text-neutral-900 mb-2">{step.title}</h4>
-                                            <p className="text-neutral-600">{step.desc}</p>
+                                            <h4 className="text-lg font-bold text-neutral-900 mb-2" dangerouslySetInnerHTML={{ __html: step.title }} />
+                                            <div className="text-neutral-600" dangerouslySetInnerHTML={{ __html: step.desc }} />
                                         </div>
                                     </div>
                                 ))}
@@ -96,7 +101,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     {service.outcomes?.map((outcome: string, idx: number) => (
                                         <li key={idx} className="flex items-start">
                                             <ArrowRight className="text-primary-500 mt-1 mr-3 flex-shrink-0" size={18} />
-                                            <span className="text-neutral-200 text-sm leading-relaxed">{outcome}</span>
+                                            <div className="text-neutral-200 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: outcome }} />
                                         </li>
                                     ))}
                                 </ul>

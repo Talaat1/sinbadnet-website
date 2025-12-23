@@ -18,12 +18,14 @@ export default async function ContactPage() {
             <section className="bg-neutral-900 text-white pt-24 pb-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6 italic tracking-tight">
-                            {settings.contactTitle}
-                        </h1>
-                        <p className="text-xl text-neutral-400 leading-relaxed font-medium">
-                            {settings.contactDescription}
-                        </p>
+                        <h1
+                            className="text-4xl md:text-5xl font-bold mb-6 italic tracking-tight"
+                            dangerouslySetInnerHTML={{ __html: settings.contactTitle || '' }}
+                        />
+                        <div
+                            className="text-xl text-neutral-400 leading-relaxed font-medium"
+                            dangerouslySetInnerHTML={{ __html: settings.contactDescription || '' }}
+                        />
                     </div>
                 </div>
             </section>

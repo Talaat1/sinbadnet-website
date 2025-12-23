@@ -56,16 +56,17 @@ export default async function CareersPage() {
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                                         <div>
                                             <div className="flex items-center gap-3 mb-2">
-                                                <h3 className="text-xl font-bold text-neutral-900 group-hover:text-primary-600 transition-colors">
-                                                    {job.title}
-                                                </h3>
+                                                <h3
+                                                    className="text-xl font-bold text-neutral-900 group-hover:text-primary-600 transition-colors"
+                                                    dangerouslySetInnerHTML={{ __html: job.title }}
+                                                />
                                                 <span className="px-3 py-1 bg-primary-50 text-primary-700 text-xs font-bold rounded-full">
                                                     {job.department}
                                                 </span>
                                             </div>
                                             <div className="flex items-center gap-6 text-sm text-neutral-500 mb-4">
                                                 <span className="flex items-center gap-1">
-                                                    <MapPin size={16} /> {job.location}
+                                                    <MapPin size={16} /> <div dangerouslySetInnerHTML={{ __html: job.location }} />
                                                 </span>
                                                 <span className="flex items-center gap-1">
                                                     <Clock size={16} /> {job.type}
@@ -89,7 +90,7 @@ export default async function CareersPage() {
                                             <h4 className="text-sm font-bold text-neutral-900 mb-3">Key Requirements:</h4>
                                             <ul className="list-disc list-inside space-y-1 text-sm text-neutral-600">
                                                 {job.requirements.map((req, idx) => (
-                                                    <li key={idx}>{req}</li>
+                                                    <li key={idx} dangerouslySetInnerHTML={{ __html: req }} />
                                                 ))}
                                             </ul>
                                         </div>

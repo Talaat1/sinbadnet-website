@@ -38,13 +38,10 @@ export default async function Home() {
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="max-w-4xl">
-                        <h1 className="text-5xl md:text-[5.5rem] font-black text-white tracking-tight leading-[0.95] mb-8 drop-shadow-2xl">
-                            {settings.heroTitle.split(' ').map((word: string, i: number) => (
-                                word.toLowerCase() === 'win' ? (
-                                    <span key={i} className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-200"> {word} </span>
-                                ) : ` ${word} `
-                            ))}
-                        </h1>
+                        <h1
+                            className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tight"
+                            dangerouslySetInnerHTML={{ __html: settings.heroTitle }}
+                        />
                         <p className="text-xl md:text-2xl text-neutral-200 mb-12 max-w-2xl leading-relaxed drop-shadow-md font-medium opacity-90">
                             {settings.heroSubtitle}
                         </p>
@@ -52,15 +49,13 @@ export default async function Home() {
                             <Link
                                 href="/contact"
                                 className="inline-flex justify-center items-center px-10 py-5 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-all shadow-2xl shadow-primary-500/20 hover:scale-105 active:scale-95"
-                            >
-                                {settings.heroCtaPrimary}
-                            </Link>
+                                dangerouslySetInnerHTML={{ __html: settings.heroCtaPrimary }}
+                            />
                             <Link
                                 href="/case-studies"
                                 className="inline-flex justify-center items-center px-10 py-5 bg-white/10 backdrop-blur-md text-white font-bold border border-white/20 rounded-xl hover:bg-white/20 transition-all hover:scale-105 active:scale-95"
-                            >
-                                {settings.heroCtaSecondary}
-                            </Link>
+                                dangerouslySetInnerHTML={{ __html: settings.heroCtaSecondary }}
+                            />
                         </div>
                     </div>
                 </div>

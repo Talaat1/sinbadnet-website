@@ -64,11 +64,11 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-bold text-white mb-2">Service Title *</label>
-                                    <input
-                                        required
-                                        className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                        value={formData.title || ''}
-                                        onChange={e => setFormData({ ...formData, title: e.target.value })}
+                                    <RichTextEditor
+                                        content={formData.title || ''}
+                                        onChange={(html) => setFormData({ ...formData, title: html })}
+                                        placeholder="Service title"
+                                        minHeight="80px"
                                     />
                                 </div>
                                 <div>
@@ -103,11 +103,11 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                                 </div>
                                 <div>
                                     <label className="block text-sm font-bold text-white mb-2">Subtitle (Detail Page)</label>
-                                    <input
-                                        className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                        value={formData.subtitle || ''}
-                                        onChange={e => setFormData({ ...formData, subtitle: e.target.value })}
+                                    <RichTextEditor
+                                        content={formData.subtitle || ''}
+                                        onChange={(html) => setFormData({ ...formData, subtitle: html })}
                                         placeholder="Hero subtitle on detail page"
+                                        minHeight="80px"
                                     />
                                 </div>
                             </div>
@@ -133,16 +133,18 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             <div className="space-y-2">
                                 {bullets.map((bullet, idx) => (
                                     <div key={idx} className="flex gap-2">
-                                        <input
-                                            className="flex-1 bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                            value={bullet}
-                                            onChange={e => {
-                                                const newBullets = [...bullets];
-                                                newBullets[idx] = e.target.value;
-                                                setBullets(newBullets);
-                                            }}
-                                            placeholder={`Bullet point ${idx + 1}`}
-                                        />
+                                        <div className="flex-1">
+                                            <RichTextEditor
+                                                content={bullet}
+                                                onChange={(html) => {
+                                                    const newBullets = [...bullets];
+                                                    newBullets[idx] = html;
+                                                    setBullets(newBullets);
+                                                }}
+                                                placeholder={`Bullet point ${idx + 1}`}
+                                                minHeight="60px"
+                                            />
+                                        </div>
                                         <button type="button" onClick={() => removeBullet(idx)} className="p-2 hover:bg-red-500/10 rounded-lg text-red-400">
                                             <Trash2 size={16} />
                                         </button>
@@ -162,16 +164,18 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             <div className="space-y-2">
                                 {deliverables.map((del, idx) => (
                                     <div key={idx} className="flex gap-2">
-                                        <input
-                                            className="flex-1 bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                            value={del}
-                                            onChange={e => {
-                                                const newDel = [...deliverables];
-                                                newDel[idx] = e.target.value;
-                                                setDeliverables(newDel);
-                                            }}
-                                            placeholder="Deliverable item"
-                                        />
+                                        <div className="flex-1">
+                                            <RichTextEditor
+                                                content={del}
+                                                onChange={(html) => {
+                                                    const newDel = [...deliverables];
+                                                    newDel[idx] = html;
+                                                    setDeliverables(newDel);
+                                                }}
+                                                placeholder="Deliverable item"
+                                                minHeight="60px"
+                                            />
+                                        </div>
                                         <button type="button" onClick={() => removeDeliverable(idx)} className="p-2 hover:bg-red-500/10 rounded-lg text-red-400">
                                             <Trash2 size={16} />
                                         </button>
@@ -197,27 +201,28 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                                                 <Trash2 size={14} />
                                             </button>
                                         </div>
-                                        <input
-                                            className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2 text-white outline-none focus:ring-2 focus:ring-primary-500 mb-2"
-                                            value={step.title}
-                                            onChange={e => {
+                                        <RichTextEditor
+                                            content={step.title}
+                                            onChange={(html) => {
                                                 const newSteps = [...processSteps];
-                                                newSteps[idx].title = e.target.value;
+                                                newSteps[idx].title = html;
                                                 setProcessSteps(newSteps);
                                             }}
                                             placeholder="Step title (e.g., Discovery)"
+                                            minHeight="60px"
                                         />
-                                        <textarea
-                                            rows={2}
-                                            className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                            value={step.desc}
-                                            onChange={e => {
-                                                const newSteps = [...processSteps];
-                                                newSteps[idx].desc = e.target.value;
-                                                setProcessSteps(newSteps);
-                                            }}
-                                            placeholder="Description of what happens in this step"
-                                        />
+                                        <div className="mt-2">
+                                            <RichTextEditor
+                                                content={step.desc}
+                                                onChange={(html) => {
+                                                    const newSteps = [...processSteps];
+                                                    newSteps[idx].desc = html;
+                                                    setProcessSteps(newSteps);
+                                                }}
+                                                placeholder="Description of what happens in this step"
+                                                minHeight="80px"
+                                            />
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -234,16 +239,18 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             <div className="space-y-2">
                                 {outcomes.map((outcome, idx) => (
                                     <div key={idx} className="flex gap-2">
-                                        <input
-                                            className="flex-1 bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-2 text-white outline-none focus:ring-2 focus:ring-primary-500"
-                                            value={outcome}
-                                            onChange={e => {
-                                                const newOutcomes = [...outcomes];
-                                                newOutcomes[idx] = e.target.value;
-                                                setOutcomes(newOutcomes);
-                                            }}
-                                            placeholder="Key benefit or outcome"
-                                        />
+                                        <div className="flex-1">
+                                            <RichTextEditor
+                                                content={outcome}
+                                                onChange={(html) => {
+                                                    const newOutcomes = [...outcomes];
+                                                    newOutcomes[idx] = html;
+                                                    setOutcomes(newOutcomes);
+                                                }}
+                                                placeholder="Key benefit or outcome"
+                                                minHeight="60px"
+                                            />
+                                        </div>
                                         <button type="button" onClick={() => removeOutcome(idx)} className="p-2 hover:bg-red-500/10 rounded-lg text-red-400">
                                             <Trash2 size={16} />
                                         </button>

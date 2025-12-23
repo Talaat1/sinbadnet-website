@@ -45,13 +45,11 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
                         {/* Basic Info */}
                         <div>
                             <label className="block text-sm font-bold text-white mb-2">Project Title *</label>
-                            <input
-
-                                required
-                                className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500 font-bold"
-                                value={formData.title || ''}
-                                onChange={e => setFormData({ ...formData, title: e.target.value })}
+                            <RichTextEditor
+                                content={formData.title || ''}
+                                onChange={(html) => setFormData({ ...formData, title: html })}
                                 placeholder="e.g., Scaling a Top-Tier Mobile RPG in UAE"
+                                minHeight="80px"
                             />
                         </div>
 

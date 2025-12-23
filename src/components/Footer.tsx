@@ -32,9 +32,17 @@ export default function Footer() {
                                 className="w-auto h-auto brightness-0 invert" // Inverting to make it white for dark footer
                             />
                         </Link>
-                        <p className="text-neutral-500 text-lg leading-relaxed max-w-xs font-medium">
-                            {settings?.footerTagline || 'Scaling games in the MENA region with native localization, marketing, and community expertise.'}
-                        </p>
+                        {settings?.footerTagline && (
+                            <p
+                                className="text-neutral-500 text-lg leading-relaxed max-w-xs font-medium"
+                                dangerouslySetInnerHTML={{ __html: settings.footerTagline }}
+                            />
+                        )}
+                        {!settings?.footerTagline && (
+                            <p className="text-neutral-500 text-lg leading-relaxed max-w-xs font-medium">
+                                Scaling games in the MENA region with native localization, marketing, and community expertise.
+                            </p>
+                        )}
                     </div>
 
                     <div>
