@@ -6,7 +6,8 @@ import {
     User,
     signOut as firebaseSignOut
 } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
+import { doc, getDoc } from 'firebase/firestore';
 
 interface AuthContextType {
     user: User | null;
@@ -30,11 +31,22 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [isAdmin, setIsAdmin] = useState(false);
 
     useEffect(() => {
-        const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
-
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
+        const unsubscribe = onAuthStateChanged(auth, async (user) => {
             setUser(user);
-            setIsAdmin(user?.email === adminEmail);
+
+            if (user?.email) {
+                // Check if user email exists in admins collection
+                try {
+                    const adminDoc = await getDoc(doc(db, 'admins', user.email));
+                    setIsAdmin(adminDoc.exists());
+                } catch (error) {
+                    console.error('Error checking admin status:', error);
+                    setIsAdmin(false);
+                }
+            } else {
+                setIsAdmin(false);
+            }
+
             setLoading(false);
         });
 

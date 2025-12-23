@@ -18,13 +18,14 @@ export default function CaseStudyCard({ slug, title, category, challenge, outcom
             href="/case-studies"
             className="bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all flex flex-col h-full block group"
         >
-            <div className="relative h-48 w-full bg-neutral-900">
+            <div className="relative w-full min-h-[200px] max-h-[280px] bg-neutral-900 flex items-center justify-center overflow-hidden">
                 {image ? (
                     <Image
                         src={image}
                         alt={title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        width={800}
+                        height={400}
+                        className="w-full h-auto max-h-[280px] object-contain group-hover:scale-105 transition-transform duration-500"
                     />
                 ) : (
                     <div className="h-full w-full flex items-center justify-center text-center p-8">
