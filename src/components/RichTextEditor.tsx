@@ -7,6 +7,7 @@ import Underline from '@tiptap/extension-underline';
 import TextAlign from '@tiptap/extension-text-align';
 import { Color } from '@tiptap/extension-color';
 import { TextStyle } from '@tiptap/extension-text-style';
+import { FontFamily } from '@tiptap/extension-font-family';
 import Placeholder from '@tiptap/extension-placeholder';
 import {
     Bold,
@@ -21,7 +22,8 @@ import {
     AlignLeft,
     AlignRight,
     Palette,
-    Type
+    Type,
+    Baseline
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -94,9 +96,18 @@ const FONT_SIZES = [
     { label: 'Giant', value: '48px' },
 ];
 
+const FONT_FAMILIES = [
+    { label: 'Default', value: 'var(--font-inter), sans-serif' },
+    { label: 'Serif', value: 'Georgia, serif' },
+    { label: 'Monospace', value: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' },
+    { label: 'Premium (Outfit)', value: 'var(--font-outfit), sans-serif' },
+    { label: 'Impact', value: 'Impact, Charcoal, sans-serif' },
+];
+
 export default function RichTextEditor({ content, onChange, placeholder = 'Start typing...', minHeight = '200px' }: RichTextEditorProps) {
     const [showColorPicker, setShowColorPicker] = useState(false);
     const [showSizePicker, setShowSizePicker] = useState(false);
+    const [showFontPicker, setShowFontPicker] = useState(false);
 
     const editor = useEditor({
         extensions: [
@@ -105,6 +116,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
             TextStyle,
             Color,
             FontSize,
+            FontFamily,
             TextAlign.configure({
                 types: ['heading', 'paragraph'],
             }),
@@ -201,11 +213,41 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
 
                 <div className="w-px bg-neutral-700 mx-1" />
 
+                {/* Font Family Selection */}
+                <div className="relative">
+                    <button
+                        type="button"
+                        onClick={() => { setShowFontPicker(!showFontPicker); setShowSizePicker(false); setShowColorPicker(false); }}
+                        className={`p-2 rounded hover:bg-neutral-700 transition-colors ${showFontPicker ? 'bg-neutral-700 text-primary-400' : 'text-neutral-400'}`}
+                        title="Font Family"
+                    >
+                        <Baseline size={18} />
+                    </button>
+                    {showFontPicker && (
+                        <div className="absolute top-full left-0 mt-1 bg-neutral-800 border border-neutral-700 rounded-lg shadow-xl p-2 min-w-[200px] z-30">
+                            {FONT_FAMILIES.map(font => (
+                                <button
+                                    key={font.value}
+                                    type="button"
+                                    onClick={() => {
+                                        editor.chain().focus().setFontFamily(font.value).run();
+                                        setShowFontPicker(false);
+                                    }}
+                                    className="w-full text-left px-3 py-2 text-sm text-neutral-300 hover:bg-neutral-700 rounded transition-colors"
+                                    style={{ fontFamily: font.value }}
+                                >
+                                    {font.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
                 {/* Font Size & Color */}
                 <div className="relative">
                     <button
                         type="button"
-                        onClick={() => { setShowSizePicker(!showSizePicker); setShowColorPicker(false); }}
+                        onClick={() => { setShowSizePicker(!showSizePicker); setShowColorPicker(false); setShowFontPicker(false); }}
                         className={`p-2 rounded hover:bg-neutral-700 transition-colors ${showSizePicker ? 'bg-neutral-700 text-primary-400' : 'text-neutral-400'}`}
                         title="Font Size"
                     >
@@ -243,7 +285,7 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
                 <div className="relative">
                     <button
                         type="button"
-                        onClick={() => { setShowColorPicker(!showColorPicker); setShowSizePicker(false); }}
+                        onClick={() => { setShowColorPicker(!showColorPicker); setShowSizePicker(false); setShowFontPicker(false); }}
                         className={`p-2 rounded hover:bg-neutral-700 transition-colors ${showColorPicker ? 'bg-neutral-700 text-primary-400' : 'text-neutral-400'}`}
                         title="Text Color"
                     >
@@ -353,6 +395,9 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Start
                 }
                 .ProseMirror span[style*="color"] {
                     color: inherit;
+                }
+                .ProseMirror [style*="font-family"] {
+                    font-family: inherit;
                 }
             `}</style>
         </div>
