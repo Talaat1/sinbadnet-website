@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Initialize Admin SDK
-const serviceAccountPath = path.join(process.cwd(), 'service-account.json');
+const serviceAccountPath = path.join(process.cwd(), 'firebase-service-account.json');
 if (!fs.existsSync(serviceAccountPath)) {
     console.error('❌ Service account key not found at:', serviceAccountPath);
     process.exit(1);
