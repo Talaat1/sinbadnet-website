@@ -45,7 +45,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                             src={settings.servicesHeroImage}
                             alt="Services Background"
                             fill
-                            className="object-cover opacity-30"
+                            className="object-cover opacity-60"
                             priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/20 to-neutral-900/50" />

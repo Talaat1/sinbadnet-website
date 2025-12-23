@@ -30,7 +30,7 @@ export default async function AboutPage() {
                             src={settings.aboutHeroImage}
                             alt="About Background"
                             fill
-                            className="object-cover opacity-40"
+                            className="object-cover opacity-60"
                             priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/20 to-neutral-900/50" />
