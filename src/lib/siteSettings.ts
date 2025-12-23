@@ -1,6 +1,5 @@
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
-import { adminDb } from './admin';
 
 // Site Settings Interface
 export interface SiteSettings {
@@ -36,7 +35,7 @@ export interface SiteSettings {
 
 const SETTINGS_DOC_ID = 'site-settings';
 
-// Get site settings (CLIENT-SIDE - for admin panel)
+// Get site settings (CLIENT-SIDE - for admin panel and client components)
 export async function getSiteSettings(): Promise<SiteSettings | null> {
     try {
         const docRef = doc(db, 'settings', SETTINGS_DOC_ID);
@@ -50,24 +49,6 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
         return getDefaultSettings();
     } catch (error) {
         console.error('Error fetching site settings:', error);
-        return getDefaultSettings();
-    }
-}
-
-// Get site settings (SERVER-SIDE - for pages)
-export async function getSiteSettingsServer(): Promise<SiteSettings> {
-    try {
-        const docRef = adminDb.collection('settings').doc(SETTINGS_DOC_ID);
-        const docSnap = await docRef.get();
-
-        if (docSnap.exists) {
-            return docSnap.data() as SiteSettings;
-        }
-
-        // Return defaults if not found
-        return getDefaultSettings();
-    } catch (error) {
-        console.error('Error fetching site settings (server):', error);
         return getDefaultSettings();
     }
 }

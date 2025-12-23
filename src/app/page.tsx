@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getServices, getCaseStudies } from '@/lib/firestore-admin';
-import { getSiteSettingsServer, getDefaultSettings } from '@/lib/siteSettings';
+import { getSiteSettingsServer } from '@/lib/siteSettings.server';
 import ServiceCard from '@/components/ServiceCard';
 import CaseStudyCard from '@/components/CaseStudyCard';
 import CTASection from '@/components/CTASection';

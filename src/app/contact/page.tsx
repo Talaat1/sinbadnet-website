@@ -1,4 +1,4 @@
-import { getSiteSettingsServer } from '@/lib/siteSettings';
+import { getSiteSettingsServer } from '@/lib/siteSettings.server';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Metadata } from 'next';
 
