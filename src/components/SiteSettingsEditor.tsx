@@ -246,7 +246,7 @@ export default function SiteSettingsEditor() {
             </div>
 
             {/* Save Button */}
-            <div className="sticky bottom-4 z-20">
+            <div className="sticky bottom-4 z-50">
                 <button
                     type="submit"
                     disabled={saving}

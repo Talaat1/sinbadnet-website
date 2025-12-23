@@ -26,7 +26,7 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
                 <form onSubmit={handleSubmit}>
-                    <div className="p-6 border-b border-neutral-800 flex justify-between items-center bg-neutral-900 sticky top-0 z-10">
+                    <div className="p-6 border-b border-neutral-800 flex justify-between items-center bg-neutral-900 sticky top-0 z-50">
                         <h3 className="text-xl font-bold text-white">{formData.id ? 'Edit Case Study' : 'New Case Study'}</h3>
                         <button type="button" onClick={onCancel} className="p-2 hover:bg-neutral-800 rounded-full transition-colors">
                             <X size={20} />
@@ -111,7 +111,7 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
                         </div>
                     </div>
 
-                    <div className="p-6 border-t border-neutral-800 flex justify-end gap-4 bg-neutral-900 sticky bottom-0">
+                    <div className="p-6 border-t border-neutral-800 flex justify-end gap-4 bg-neutral-900 sticky bottom-0 z-50">
                         <button type="button" onClick={onCancel} className="px-8 py-3 rounded-lg font-bold bg-neutral-700 hover:bg-neutral-600 text-white transition-colors border border-neutral-600">
                             Cancel
                         </button>
