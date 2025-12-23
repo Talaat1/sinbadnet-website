@@ -99,11 +99,11 @@ export function getDefaultSettings(): SiteSettings {
 
         trustBarText: 'Trusted by leading game publishers worldwide',
 
-        careersHeroImage: '',
-        contactHeroImage: '',
-        aboutHeroImage: '',
-        servicesHeroImage: '',
-        caseStudiesHeroImage: '',
-        companyProfileHeroImage: '',
+        careersHeroImage: '/images/hero-contact.png',
+        contactHeroImage: '/images/hero-contact.png',
+        aboutHeroImage: '/images/hero-contact.png',
+        servicesHeroImage: '/images/hero-contact.png',
+        caseStudiesHeroImage: '/images/hero-contact.png',
+        companyProfileHeroImage: '/images/hero-contact.png',
     };
 }
