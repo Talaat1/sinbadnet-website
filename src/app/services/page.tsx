@@ -9,6 +9,9 @@ export const metadata = {
     description: 'Comprehensive game publishing services for the localized MENA market.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ServicesPage() {
     const services = await getServices();
 

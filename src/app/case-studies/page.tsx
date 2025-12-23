@@ -7,6 +7,9 @@ export const metadata = {
     description: 'See how we help global publishers succeed in the MENA market.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function CaseStudiesPage() {
     const caseStudies = await getCaseStudies();
     return (

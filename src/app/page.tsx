@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getServices, getCaseStudies } from '@/lib/firestore-admin';
-import { getSiteSettings, getDefaultSettings } from '@/lib/siteSettings';
+import { getSiteSettingsServer, getDefaultSettings } from '@/lib/siteSettings';
 import ServiceCard from '@/components/ServiceCard';
 import CaseStudyCard from '@/components/CaseStudyCard';
 import CTASection from '@/components/CTASection';
@@ -10,15 +10,14 @@ import ProcessSteps from '@/components/ProcessSteps';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0; // Never cache, always fetch fresh data
 
 export default async function Home() {
-    const [services, caseStudies, settingsData] = await Promise.all([
+    const [services, caseStudies, settings] = await Promise.all([
         getServices(),
         getCaseStudies(),
-        getSiteSettings()
+        getSiteSettingsServer()
     ]);
-
-    const settings = settingsData || getDefaultSettings();
 
     return (
         <>

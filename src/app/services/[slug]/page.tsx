@@ -19,6 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ServiceDetailPage({ params }: Props) {
     const service = await getServiceBySlug(params.slug);
 

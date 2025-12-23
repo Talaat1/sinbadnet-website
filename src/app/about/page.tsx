@@ -6,6 +6,9 @@ export const metadata = {
     description: 'We are your game publishing partners in the MENA region.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default function AboutPage() {
     const values = [
         { name: 'Quality', icon: Award, desc: 'We don’t just translate; we culturalize. Every asset typically goes through 3 layers of review.' },

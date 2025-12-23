@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     description: 'Join our team and help us build bridges to MENA gamers.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function CareersPage() {
     const vacancies = await getVacancies();
 
