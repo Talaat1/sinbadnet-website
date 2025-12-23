@@ -39,7 +39,7 @@ export default async function Home() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="max-w-4xl">
                         <h1
-                            className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tight"
+                            className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tight not-italic"
                             dangerouslySetInnerHTML={{ __html: settings.heroTitle || '' }}
                         />
                         <p className="text-xl md:text-2xl text-neutral-200 mb-12 max-w-2xl leading-relaxed drop-shadow-md font-medium opacity-90">
