@@ -1,5 +1,7 @@
 import CTASection from '@/components/CTASection';
 import { Award, Zap, Heart, Shield, Clock } from 'lucide-react';
+import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import Image from 'next/image';
 
 export const metadata = {
     title: 'About Us | Sinbadnet',
@@ -9,7 +11,8 @@ export const metadata = {
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-export default function AboutPage() {
+export default async function AboutPage() {
+    const settings = await getSiteSettingsServer();
     const values = [
         { name: 'Quality', icon: Award, desc: 'We don’t just translate; we culturalize. Every asset typically goes through 3 layers of review.' },
         { name: 'Speed', icon: Zap, desc: 'Live-ops moves fast. We match your sprint cadence and deliver on time, every time.' },
@@ -19,11 +22,24 @@ export default function AboutPage() {
 
     return (
         <>
-            <section className="bg-neutral-900 text-white pt-24 pb-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="relative bg-neutral-900 text-white pt-32 pb-24 overflow-hidden min-h-[400px] flex items-center">
+                {/* Background Image */}
+                {settings?.aboutHeroImage && (
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src={settings.aboutHeroImage}
+                            alt="About Background"
+                            fill
+                            className="object-cover opacity-40"
+                            priority
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/40 to-neutral-900/80" />
+                    </div>
+                )}
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl font-bold mb-6">Building Bridges to MENA Gamers</h1>
-                        <p className="text-xl text-neutral-400 leading-relaxed">
+                        <p className="text-xl text-neutral-300 leading-relaxed font-medium">
                             Sinbadnet was founded to solve a simple problem: Global publishers wanted to enter the Middle East, but lacked the local expertise to do it right.
                         </p>
                     </div>

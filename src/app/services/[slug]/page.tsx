@@ -4,6 +4,8 @@ import CTASection from '@/components/CTASection';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import Image from 'next/image';
 
 interface Props {
     params: { slug: string };
@@ -23,7 +25,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function ServiceDetailPage({ params }: Props) {
-    const service = await getServiceBySlug(params.slug);
+    const [service, settings] = await Promise.all([
+        getServiceBySlug(params.slug),
+        getSiteSettingsServer()
+    ]);
 
     if (!service) {
         notFound();
@@ -32,8 +37,22 @@ export default async function ServiceDetailPage({ params }: Props) {
     return (
         <>
             {/* Hero */}
-            <section className="bg-neutral-900 text-white pt-24 pb-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="relative bg-neutral-900 text-white pt-32 pb-24 overflow-hidden min-h-[400px] flex items-center">
+                {/* Background Image */}
+                {settings?.servicesHeroImage && (
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src={settings.servicesHeroImage}
+                            alt="Services Background"
+                            fill
+                            className="object-cover opacity-30"
+                            priority
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/40 to-neutral-900/80" />
+                    </div>
+                )}
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-4xl">
                         <Link href="/services" className="text-primary-400 text-sm font-semibold mb-6 inline-block hover:text-white transition-colors">
                             &larr; Back to Services

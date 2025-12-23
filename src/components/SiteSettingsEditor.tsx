@@ -246,6 +246,57 @@ export default function SiteSettingsEditor() {
                 </div>
             </div>
 
+            {/* Page Hero Images */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Page Hero Backgrounds</h3>
+                <p className="text-neutral-400 mb-6 text-sm">Upload custom background images for specific pages. If left blank, the default dark theme will be used.</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <ImageUploader
+                        currentImageUrl={settings.contactHeroImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, contactHeroImage: url })}
+                        folder="page-headers"
+                        label="Contact Page Hero"
+                        sizeHint="Recommended: 1920x600px, Max 1MB"
+                    />
+                    <ImageUploader
+                        currentImageUrl={settings.careersHeroImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
+                        folder="page-headers"
+                        label="Careers Page Hero"
+                        sizeHint="Recommended: 1920x600px, Max 1MB"
+                    />
+                    <ImageUploader
+                        currentImageUrl={settings.aboutHeroImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, aboutHeroImage: url })}
+                        folder="page-headers"
+                        label="About Page Hero"
+                        sizeHint="Recommended: 1920x600px, Max 1MB"
+                    />
+                    <ImageUploader
+                        currentImageUrl={settings.servicesHeroImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, servicesHeroImage: url })}
+                        folder="page-headers"
+                        label="Services Page Hero"
+                        sizeHint="Recommended: 1920x600px, Max 1MB"
+                    />
+                    <ImageUploader
+                        currentImageUrl={settings.caseStudiesHeroImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, caseStudiesHeroImage: url })}
+                        folder="page-headers"
+                        label="Case Studies Page Hero"
+                        sizeHint="Recommended: 1920x600px, Max 1MB"
+                    />
+                    <ImageUploader
+                        currentImageUrl={settings.companyProfileHeroImage}
+                        onImageUploaded={(url) => setSettings({ ...settings, companyProfileHeroImage: url })}
+                        folder="page-headers"
+                        label="Company Profile Page Hero"
+                        sizeHint="Recommended: 1920x600px, Max 1MB"
+                    />
+                </div>
+            </div>
+
             {/* Save Button */}
             <div className="sticky bottom-4 z-50">
                 <button

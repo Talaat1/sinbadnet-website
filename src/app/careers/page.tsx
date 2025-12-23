@@ -4,6 +4,9 @@ import { Briefcase, MapPin, Clock } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
+import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import Image from 'next/image';
+
 export const metadata: Metadata = {
     title: 'Careers | Sinbadnet',
     description: 'Join our team and help us build bridges to MENA gamers.',
@@ -13,18 +16,35 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function CareersPage() {
-    const vacancies = await getVacancies();
+    const [vacancies, settings] = await Promise.all([
+        getVacancies(),
+        getSiteSettingsServer()
+    ]);
 
     // Group by department if desired, but for now a simple list is good
 
     return (
         <>
             {/* Hero Section */}
-            <section className="bg-neutral-900 text-white pt-24 pb-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="relative bg-neutral-900 text-white pt-32 pb-24 overflow-hidden min-h-[400px] flex items-center">
+                {/* Background Image */}
+                {settings?.careersHeroImage && (
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src={settings.careersHeroImage}
+                            alt="Careers Background"
+                            fill
+                            className="object-cover opacity-40"
+                            priority
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/40 to-neutral-900/80" />
+                    </div>
+                )}
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
                         <h1 className="text-4xl md:text-5xl font-bold mb-6">Join the Crew</h1>
-                        <p className="text-xl text-neutral-400 leading-relaxed">
+                        <p className="text-xl text-neutral-300 leading-relaxed font-medium">
                             We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.
                         </p>
                     </div>

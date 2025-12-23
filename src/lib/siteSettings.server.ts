@@ -28,6 +28,14 @@ export interface SiteSettings {
     // Trust Bar
     trustBarText: string;
 
+    // Page Hero Images
+    careersHeroImage?: string;
+    contactHeroImage?: string;
+    aboutHeroImage?: string;
+    servicesHeroImage?: string;
+    caseStudiesHeroImage?: string;
+    companyProfileHeroImage?: string;
+
     // Meta
     updatedAt?: any;
 }
@@ -75,5 +83,12 @@ export function getDefaultSettings(): SiteSettings {
         contactAddress: 'Dubai Media City, Building 2, Dubai, UAE',
 
         trustBarText: 'Trusted by leading game publishers worldwide',
+
+        careersHeroImage: '',
+        contactHeroImage: '',
+        aboutHeroImage: '',
+        servicesHeroImage: '',
+        caseStudiesHeroImage: '',
+        companyProfileHeroImage: '',
     };
 }
