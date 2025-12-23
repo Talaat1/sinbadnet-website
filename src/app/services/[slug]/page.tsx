@@ -40,7 +40,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                         </Link>
                         <h1
                             className="text-4xl md:text-5xl font-bold mb-6"
-                            dangerouslySetInnerHTML={{ __html: service.title }}
+                            dangerouslySetInnerHTML={{ __html: service.title || '' }}
                         />
                         <div
                             className="text-xl md:text-2xl text-neutral-300 leading-relaxed font-light"
@@ -60,7 +60,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                             <h2 className="text-2xl font-bold text-neutral-900 mb-6">What We Do</h2>
                             <div
                                 className="text-lg text-neutral-600 mb-12 leading-relaxed"
-                                dangerouslySetInnerHTML={{ __html: service.focus }}
+                                dangerouslySetInnerHTML={{ __html: service.focus || '' }}
                             />
 
                             <div className="bg-neutral-50 rounded-xl p-8 mb-12 border border-neutral-100">
@@ -85,8 +85,8 @@ export default async function ServiceDetailPage({ params }: Props) {
                                             </div>
                                         </div>
                                         <div>
-                                            <h4 className="text-lg font-bold text-neutral-900 mb-2" dangerouslySetInnerHTML={{ __html: step.title }} />
-                                            <div className="text-neutral-600" dangerouslySetInnerHTML={{ __html: step.desc }} />
+                                            <h4 className="text-lg font-bold text-neutral-900 mb-2" dangerouslySetInnerHTML={{ __html: step.title || '' }} />
+                                            <div className="text-neutral-600" dangerouslySetInnerHTML={{ __html: step.desc || '' }} />
                                         </div>
                                     </div>
                                 ))}
@@ -101,7 +101,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     {service.outcomes?.map((outcome: string, idx: number) => (
                                         <li key={idx} className="flex items-start">
                                             <ArrowRight className="text-primary-500 mt-1 mr-3 flex-shrink-0" size={18} />
-                                            <div className="text-neutral-200 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: outcome }} />
+                                            <div className="text-neutral-200 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: outcome || '' }} />
                                         </li>
                                     ))}
                                 </ul>

@@ -58,7 +58,7 @@ export default async function CareersPage() {
                                             <div className="flex items-center gap-3 mb-2">
                                                 <h3
                                                     className="text-xl font-bold text-neutral-900 group-hover:text-primary-600 transition-colors"
-                                                    dangerouslySetInnerHTML={{ __html: job.title }}
+                                                    dangerouslySetInnerHTML={{ __html: job.title || '' }}
                                                 />
                                                 <span className="px-3 py-1 bg-primary-50 text-primary-700 text-xs font-bold rounded-full">
                                                     {job.department}
@@ -66,13 +66,13 @@ export default async function CareersPage() {
                                             </div>
                                             <div className="flex items-center gap-6 text-sm text-neutral-500 mb-4">
                                                 <span className="flex items-center gap-1">
-                                                    <MapPin size={16} /> <div dangerouslySetInnerHTML={{ __html: job.location }} />
+                                                    <MapPin size={16} /> <div dangerouslySetInnerHTML={{ __html: job.location || '' }} />
                                                 </span>
                                                 <span className="flex items-center gap-1">
                                                     <Clock size={16} /> {job.type}
                                                 </span>
                                             </div>
-                                            <div className="text-neutral-600 line-clamp-2 max-w-2xl" dangerouslySetInnerHTML={{ __html: job.description }} />
+                                            <div className="text-neutral-600 line-clamp-2 max-w-2xl" dangerouslySetInnerHTML={{ __html: job.description || '' }} />
                                         </div>
                                         <div className="flex-shrink-0">
                                             <a
@@ -90,7 +90,7 @@ export default async function CareersPage() {
                                             <h4 className="text-sm font-bold text-neutral-900 mb-3">Key Requirements:</h4>
                                             <ul className="list-disc list-inside space-y-1 text-sm text-neutral-600">
                                                 {job.requirements.map((req, idx) => (
-                                                    <li key={idx} dangerouslySetInnerHTML={{ __html: req }} />
+                                                    <li key={idx} dangerouslySetInnerHTML={{ __html: req || '' }} />
                                                 ))}
                                             </ul>
                                         </div>

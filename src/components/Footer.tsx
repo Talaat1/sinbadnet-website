@@ -35,7 +35,7 @@ export default function Footer() {
                         {settings?.footerTagline && (
                             <p
                                 className="text-neutral-500 text-lg leading-relaxed max-w-xs font-medium"
-                                dangerouslySetInnerHTML={{ __html: settings.footerTagline }}
+                                dangerouslySetInnerHTML={{ __html: settings.footerTagline || '' }}
                             />
                         )}
                         {!settings?.footerTagline && (
