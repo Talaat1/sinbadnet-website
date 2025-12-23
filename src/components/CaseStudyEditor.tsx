@@ -40,6 +40,7 @@ export default function CaseStudyEditor({ caseStudy, onSave, onCancel }: CaseStu
                             onImageUploaded={(url) => setFormData({ ...formData, image: url })}
                             folder="case-studies"
                             label="Case Study Image"
+                            sizeHint="Recommended: 1600x900px (16:9), Max 500KB"
                         />
 
                         {/* Basic Info */}

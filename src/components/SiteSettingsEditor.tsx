@@ -60,6 +60,7 @@ export default function SiteSettingsEditor() {
                         onImageUploaded={(url) => setSettings({ ...settings, heroBackgroundImage: url })}
                         folder="hero"
                         label="Hero Background Image"
+                        sizeHint="Recommended: 1920x1080px (16:9), Max 1MB"
                     />
 
                     <div>

@@ -10,13 +10,15 @@ interface ImageUploaderProps {
     onImageUploaded: (url: string) => void;
     folder?: string;
     label?: string;
+    sizeHint?: string;
 }
 
 export default function ImageUploader({
     currentImageUrl,
     onImageUploaded,
     folder = 'images',
-    label = 'Upload Image'
+    label = 'Upload Image',
+    sizeHint
 }: ImageUploaderProps) {
     const [uploading, setUploading] = useState(false);
     const [progress, setProgress] = useState(0);
@@ -83,7 +85,10 @@ export default function ImageUploader({
 
     return (
         <div className="space-y-3">
-            <label className="block text-sm font-medium text-neutral-400">{label}</label>
+            <div className="flex justify-between items-baseline">
+                <label className="block text-sm font-medium text-neutral-400">{label}</label>
+                {sizeHint && <span className="text-xs text-neutral-500 italic">{sizeHint}</span>}
+            </div>
 
             {preview ? (
                 <div className="relative group">
