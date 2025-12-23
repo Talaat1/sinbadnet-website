@@ -49,7 +49,8 @@ export async function getSiteSettingsServer(): Promise<SiteSettings> {
         const docSnap = await docRef.get();
 
         if (docSnap.exists) {
-            return docSnap.data() as SiteSettings;
+            // Merge defaults with fetched data to ensure new fields are populated
+            return { ...getDefaultSettings(), ...docSnap.data() } as SiteSettings;
         }
 
         // Return defaults if not found
