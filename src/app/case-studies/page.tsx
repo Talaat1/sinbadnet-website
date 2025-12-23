@@ -30,7 +30,7 @@ export default async function CaseStudiesPage() {
                             className="object-cover opacity-60"
                             priority
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/20 to-neutral-900/50" />
+
                     </div>
                 )}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
