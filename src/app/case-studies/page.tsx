@@ -5,7 +5,7 @@ import { getSiteSettingsServer } from '@/lib/siteSettings.server';
 import Image from 'next/image';
 
 export const metadata = {
-    title: 'Case Studies | Sinbadnet',
+    title: 'Portfolio | Sinbadnet',
     description: 'See how we help global publishers succeed in the MENA market.',
 };
 
@@ -25,7 +25,7 @@ export default async function CaseStudiesPage() {
                     <div className="absolute inset-0 z-0">
                         <Image
                             src={settings.caseStudiesHeroImage}
-                            alt="Case Studies Background"
+                            alt="Portfolio Background"
                             fill
                             className="object-cover opacity-40"
                             priority
@@ -35,7 +35,7 @@ export default async function CaseStudiesPage() {
                 )}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Case Studies</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Portfolio</h1>
                         <p className="text-xl text-neutral-300 leading-relaxed font-medium">
                             Real challenges. Real results. From scaling RPGs in the Gulf to managing crisis ops for major shooters.
                         </p>

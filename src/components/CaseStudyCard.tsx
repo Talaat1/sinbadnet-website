@@ -54,9 +54,7 @@ export default function CaseStudyCard({ slug, title, category, challenge, outcom
                     </div>
                 </div>
 
-                <div className="inline-flex items-center text-neutral-900 font-semibold hover:text-primary-600 transition-colors mt-auto">
-                    View Case Study <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </div>
+
             </div>
         </Link>
     );
