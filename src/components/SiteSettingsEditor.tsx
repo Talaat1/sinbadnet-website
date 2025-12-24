@@ -398,13 +398,7 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                 <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
                     <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🏢 Company Profile Configuration</h3>
                     <div className="space-y-6">
-                        <ImageUploader
-                            currentImageUrl={settings.companyProfileHeroImage}
-                            onImageUploaded={(url) => setSettings({ ...settings, companyProfileHeroImage: url })}
-                            folder="page-headers"
-                            label="Company Profile Page Hero Image"
-                            sizeHint="Recommended: 1920x600px, Max 1MB"
-                        />
+                        {/* Hero Image Removed as per request */}
                         <div className="p-4 bg-neutral-800/30 rounded-lg border border-neutral-800">
                             <FileUploader
                                 currentFileUrl={settings.companyProfilePdf}

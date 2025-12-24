@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ref, uploadBytesResumable, getDownloadURL, deleteObject } from 'firebase/storage';
 import { storage } from '@/lib/firebase';
 import { Upload, X, Loader2, FileText } from 'lucide-react';
@@ -25,6 +25,12 @@ export default function FileUploader({
     const [uploading, setUploading] = useState(false);
     const [progress, setProgress] = useState(0);
     const [preview, setPreview] = useState(currentFileUrl || '');
+
+    useEffect(() => {
+        if (currentFileUrl) {
+            setPreview(currentFileUrl);
+        }
+    }, [currentFileUrl]);
 
     const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
