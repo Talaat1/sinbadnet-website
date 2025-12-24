@@ -163,7 +163,7 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                             <div key={partner.id} className="relative group bg-neutral-900 p-2 rounded-lg border border-neutral-800 flex flex-col items-center">
                                                 <div className="h-16 w-full flex items-center justify-center mb-2">
                                                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                    <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full object-contain filter grayscale" />
+                                                    <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full object-contain" />
                                                 </div>
                                                 <span className="text-xs text-neutral-500 truncate w-full text-center">{partner.name}</span>
                                                 <button
