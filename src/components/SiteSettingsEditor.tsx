@@ -405,7 +405,7 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                 onFileUploaded={(url) => setSettings({ ...settings, companyProfilePdf: url })}
                                 folder="documents"
                                 label="Company Profile Document (PDF)"
-                                sizeHint="This file will be downloadable from the Company Profile page. Max 10MB."
+                                sizeHint="This file will be downloadable from the Company Profile page. Max 25MB."
                                 accept=".pdf"
                             />
                         </div>

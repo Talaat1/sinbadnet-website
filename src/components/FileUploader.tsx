@@ -36,9 +36,9 @@ export default function FileUploader({
         const file = e.target.files?.[0];
         if (!file) return;
 
-        // Validate file size (max 10MB)
-        if (file.size > 10 * 1024 * 1024) {
-            alert('File size must be less than 10MB');
+        // Validate file size (max 25MB)
+        if (file.size > 25 * 1024 * 1024) {
+            alert('File size must be less than 25MB');
             return;
         }
 
@@ -127,7 +127,7 @@ export default function FileUploader({
                                 <p className="mb-1 text-sm text-neutral-400">
                                     <span className="font-semibold">Click to upload doc</span>
                                 </p>
-                                <p className="text-xs text-neutral-500">PDF, DOCX (MAX. 10MB)</p>
+                                <p className="text-xs text-neutral-500">PDF, DOCX (MAX. 25MB)</p>
                             </>
                         )}
                     </div>
