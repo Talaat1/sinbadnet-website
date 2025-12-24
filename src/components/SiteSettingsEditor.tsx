@@ -553,13 +553,63 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
 
                         <div>
                             <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Engagement Models</h4>
-                            <div className="pl-4 border-l-2 border-neutral-800">
-                                <label className="block text-sm font-bold text-white mb-2">Section Title</label>
-                                <input
-                                    className={inputClasses}
-                                    value={settings.engagementTitle || ''}
-                                    onChange={e => setSettings({ ...settings, engagementTitle: e.target.value })}
-                                />
+                            <div className="pl-4 border-l-2 border-neutral-800 space-y-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.engagementTitle || ''}
+                                        onChange={e => setSettings({ ...settings, engagementTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-4">
+                                    <label className="block text-sm font-bold text-white mb-2">Models (Cards)</label>
+                                    {settings.engagementModels?.map((model, index) => (
+                                        <div key={index} className="bg-neutral-800 p-4 rounded-lg space-y-3 border border-neutral-700">
+                                            <div className="flex justify-between items-center">
+                                                <span className="text-xs font-bold text-neutral-400">Model #{index + 1}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const newModels = settings.engagementModels?.filter((_, i) => i !== index);
+                                                        setSettings({ ...settings, engagementModels: newModels });
+                                                    }}
+                                                    className="text-red-500 hover:text-red-400 text-xs"
+                                                >
+                                                    Remove
+                                                </button>
+                                            </div>
+                                            <input
+                                                className={inputClasses}
+                                                placeholder="Model Title (e.g., Retainer)"
+                                                value={model.title}
+                                                onChange={e => {
+                                                    const newModels = [...(settings.engagementModels || [])];
+                                                    newModels[index] = { ...newModels[index], title: e.target.value };
+                                                    setSettings({ ...settings, engagementModels: newModels });
+                                                }}
+                                            />
+                                            <textarea
+                                                className={inputClasses}
+                                                placeholder="Model Description..."
+                                                rows={3}
+                                                value={model.description}
+                                                onChange={e => {
+                                                    const newModels = [...(settings.engagementModels || [])];
+                                                    newModels[index] = { ...newModels[index], description: e.target.value };
+                                                    setSettings({ ...settings, engagementModels: newModels });
+                                                }}
+                                            />
+                                        </div>
+                                    ))}
+                                    <button
+                                        type="button"
+                                        onClick={() => setSettings({ ...settings, engagementModels: [...(settings.engagementModels || []), { title: "", description: "" }] })}
+                                        className="w-full py-2 border-2 border-dashed border-neutral-700 text-neutral-400 rounded-lg hover:border-primary-500 hover:text-primary-500 transition-colors font-bold"
+                                    >
+                                        + Add Engagement Model
+                                    </button>
+                                </div>
                             </div>
                         </div>
 

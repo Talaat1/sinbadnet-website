@@ -43,6 +43,7 @@ export interface SiteSettings {
     servicesTitle: string;
     servicesDescription: string;
     engagementTitle: string;
+    engagementModels: { title: string; description: string }[];
     servicesCtaTitle: string;
     servicesCtaSubtitle: string;
     servicesCtaBtnText: string;
@@ -159,6 +160,11 @@ export function getDefaultSettings(): SiteSettings {
         servicesTitle: 'Our Services',
         servicesDescription: 'We provide a full-stack publishing support system. Choose individual services to plug into your pipeline, or partner with us for a full go-to-market strategy.',
         engagementTitle: 'Engagement Models',
+        engagementModels: [
+            { title: 'Project-Based', description: 'Best for LQA passes, asset production, or specific launch campaigns. Defined scope and deliverables.' },
+            { title: 'Retainer', description: 'Ideal for Community Management and ongoing Live-Ops marketing. Monthly dedicated hours.' },
+            { title: 'Embedded Team', description: 'We build a dedicated remote team that integrates directly into your Slack and workflows.' }
+        ],
         servicesCtaTitle: 'Need a custom tailored plan?',
         servicesCtaSubtitle: 'We can mix and match services to fit your budget and timeline.',
         servicesCtaBtnText: 'Contact Us',
