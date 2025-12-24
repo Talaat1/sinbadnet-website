@@ -80,7 +80,7 @@ export const navigation = [
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/case-studies' },
-    { name: 'Company Profile', href: '/SBN_Company_Profile_2026.pdf', target: '_blank' },
+    { name: 'Company Profile', href: '/company-profile' },
     { name: 'Contact', href: '/contact' },
     { name: 'Careers', href: '/careers' },
 ];
