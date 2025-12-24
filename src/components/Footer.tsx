@@ -101,7 +101,7 @@ export default function Footer() {
                                 <div dangerouslySetInnerHTML={{ __html: settings?.footerEmail || 'hello@sinbadnet.com' }} />
                             </li>
                             <li className="flex items-start gap-4 text-neutral-400 text-lg">
-                                <MapPin size={20} className="text-primary-500 shrink-0 mt-1" />
+                                <MapPin size={20} className="text-primary-500 shrink-0 mt-1.5" />
                                 <div
                                     className="whitespace-pre-line leading-relaxed rendered-html text-neutral-400"
                                     dangerouslySetInnerHTML={{ __html: settings?.contactAddress || 'Dubai Media City\nDubai, UAE' }}
