@@ -5,18 +5,37 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getSiteSettings, SiteSettings } from '@/lib/siteSettings';
 import { Mail, MapPin, Phone, Linkedin, Twitter } from 'lucide-react';
+import { navigation } from '@/lib/content';
 
 export default function Footer() {
     const [settings, setSettings] = useState<SiteSettings | null>(null);
     const currentYear = new Date().getFullYear();
 
+    interface NavItem {
+        name: string;
+        href: string;
+        target?: string;
+    }
+
+    const [navLinks, setNavLinks] = useState<NavItem[]>(navigation);
+
     useEffect(() => {
         async function load() {
             const data = await getSiteSettings();
             setSettings(data);
+
+            if (data?.companyProfilePdf) {
+                setNavLinks(prev => prev.map(item =>
+                    item.name === 'Company Profile'
+                        ? { ...item, href: data.companyProfilePdf || '', target: '_blank' }
+                        : item
+                ));
+            }
         }
         load();
     }, []);
+
+    const getLink = (name: string) => navLinks.find(n => n.name === name) || { name, href: '#' };
 
     return (
         <footer className="bg-neutral-950 text-white pt-24 pb-12 border-t border-neutral-900">
@@ -58,10 +77,19 @@ export default function Footer() {
                     <div>
                         <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500 mb-8">Company</h3>
                         <ul className="space-y-4">
-                            <li><Link href="/about" className="text-neutral-400 hover:text-white transition-colors text-lg">About Us</Link></li>
-                            <li><Link href="/case-studies" className="text-neutral-400 hover:text-white transition-colors text-lg">Case Studies</Link></li>
-                            <li><Link href="/contact" className="text-neutral-400 hover:text-white transition-colors text-lg">Contact</Link></li>
-                            <li><Link href="/careers" className="text-neutral-400 hover:text-white transition-colors text-lg">Careers</Link></li>
+                            <li><Link href={getLink('About').href} className="text-neutral-400 hover:text-white transition-colors text-lg">About Us</Link></li>
+                            <li>
+                                <Link
+                                    href={getLink('Company Profile').href}
+                                    target={getLink('Company Profile').target}
+                                    className="text-neutral-400 hover:text-white transition-colors text-lg"
+                                >
+                                    Company Profile
+                                </Link>
+                            </li>
+                            <li><Link href={getLink('Portfolio').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Case Studies</Link></li>
+                            <li><Link href={getLink('Contact').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Contact</Link></li>
+                            <li><Link href={getLink('Careers').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Careers</Link></li>
                         </ul>
                     </div>
 
