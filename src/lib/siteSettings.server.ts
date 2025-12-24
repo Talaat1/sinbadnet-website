@@ -14,6 +14,14 @@ export interface SiteSettings {
     aboutDescription: string;
     homeFeatures?: string[];
 
+    // About Page Specifics
+    aboutMissionTitle: string;
+    aboutMissionDescription: string;
+    aboutSupportTitle: string;
+    aboutSupportItems: string[];
+    aboutValuesTitle: string;
+    aboutValues: { name: string; desc: string }[];
+
 
     // Footer
     footerTagline: string;
@@ -114,6 +122,23 @@ export function getDefaultSettings(): SiteSettings {
             "Reliable Reporting",
             "Shipping Mindset",
             "Live-Ops Support"
+        ],
+
+        // About Page Specifics
+        aboutMissionTitle: 'Our Mission',
+        aboutMissionDescription: 'To empower game developers to unlock the full potential of the Arabic-speaking world through authentic, high-quality, and data-driven publishing services.<br><br>We believe that MENA players deserve games that feel native, not translated. We strive to raise the bar for localization and community engagement in the region.',
+        aboutSupportTitle: 'How We Support Publishers',
+        aboutSupportItems: [
+            'Time-zone aligned support for EU and fast overlap with US studios.',
+            'Strict NDA compliance and secure data handling protocols.',
+            'Teams led by senior industry veterans, not juniors.'
+        ],
+        aboutValuesTitle: 'Our Values',
+        aboutValues: [
+            { name: 'Quality', desc: 'We don’t just translate; we culturalize. Every asset typically goes through 3 layers of review.' },
+            { name: 'Speed', desc: 'Live-ops moves fast. We match your sprint cadence and deliver on time, every time.' },
+            { name: 'Ownership', desc: 'We treat your game like our own. If we see an issue, we flag it, even if it’s outside our scope.' },
+            { name: 'Reliability', desc: 'No ghosting. No excuses. Consistent communication and reporting you can trust.' }
         ],
 
         footerTagline: 'Your trusted partner for game publishing in the MENA region.',

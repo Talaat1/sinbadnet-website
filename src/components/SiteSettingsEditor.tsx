@@ -374,8 +374,141 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                             label="About Page Hero Image"
                             sizeHint="Recommended: 1920x600px, Max 1MB"
                         />
-                        <div className="p-4 bg-neutral-800/30 rounded-lg">
-                            <p className="text-neutral-400 text-sm">Note: The main content of the About page is currently static or shared with the Home page 'About Summary' section.</p>
+
+                        {/* Mission Section */}
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Mission Statement</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutMissionTitle || ''}
+                                        onChange={e => setSettings({ ...settings, aboutMissionTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Description</label>
+                                    <RichTextEditor
+                                        content={settings.aboutMissionDescription}
+                                        onChange={(html) => setSettings({ ...settings, aboutMissionDescription: html })}
+                                        placeholder="Our Mission..."
+                                        minHeight="100px"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Support Publishers Section */}
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Support Section</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutSupportTitle || ''}
+                                        onChange={e => setSettings({ ...settings, aboutSupportTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Support Points</label>
+                                    <div className="space-y-2">
+                                        {settings.aboutSupportItems?.map((point, index) => (
+                                            <div key={index} className="flex gap-2">
+                                                <input
+                                                    className={inputClasses}
+                                                    value={point}
+                                                    onChange={e => {
+                                                        const newPoints = [...(settings.aboutSupportItems || [])];
+                                                        newPoints[index] = e.target.value;
+                                                        setSettings({ ...settings, aboutSupportItems: newPoints });
+                                                    }}
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const newPoints = settings.aboutSupportItems?.filter((_, i) => i !== index);
+                                                        setSettings({ ...settings, aboutSupportItems: newPoints });
+                                                    }}
+                                                    className="p-3 bg-red-500/10 text-red-500 rounded-lg hover:bg-red-500 hover:text-white transition-colors"
+                                                >
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                                </button>
+                                            </div>
+                                        ))}
+                                        <button
+                                            type="button"
+                                            onClick={() => setSettings({ ...settings, aboutSupportItems: [...(settings.aboutSupportItems || []), ""] })}
+                                            className="text-sm text-primary-400 font-bold hover:text-primary-300 flex items-center gap-1"
+                                        >
+                                            + Add Support Point
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Values Section */}
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Our Values</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutValuesTitle || ''}
+                                        onChange={e => setSettings({ ...settings, aboutValuesTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div className="space-y-4">
+                                    {settings.aboutValues?.map((val, index) => (
+                                        <div key={index} className="bg-neutral-800 p-4 rounded-lg space-y-3 border border-neutral-700">
+                                            <div className="flex justify-between items-center">
+                                                <span className="text-xs font-bold text-neutral-400">Value #{index + 1}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const newValues = settings.aboutValues?.filter((_, i) => i !== index);
+                                                        setSettings({ ...settings, aboutValues: newValues });
+                                                    }}
+                                                    className="text-red-500 hover:text-red-400 text-xs"
+                                                >
+                                                    Remove
+                                                </button>
+                                            </div>
+                                            <input
+                                                className={inputClasses}
+                                                placeholder="Value Name (e.g., Quality)"
+                                                value={val.name}
+                                                onChange={e => {
+                                                    const newValues = [...(settings.aboutValues || [])];
+                                                    newValues[index] = { ...newValues[index], name: e.target.value };
+                                                    setSettings({ ...settings, aboutValues: newValues });
+                                                }}
+                                            />
+                                            <textarea
+                                                className={inputClasses}
+                                                placeholder="Value Description..."
+                                                rows={2}
+                                                value={val.desc}
+                                                onChange={e => {
+                                                    const newValues = [...(settings.aboutValues || [])];
+                                                    newValues[index] = { ...newValues[index], desc: e.target.value };
+                                                    setSettings({ ...settings, aboutValues: newValues });
+                                                }}
+                                            />
+                                        </div>
+                                    ))}
+                                    <button
+                                        type="button"
+                                        onClick={() => setSettings({ ...settings, aboutValues: [...(settings.aboutValues || []), { name: "", desc: "" }] })}
+                                        className="w-full py-2 border-2 border-dashed border-neutral-700 text-neutral-400 rounded-lg hover:border-primary-500 hover:text-primary-500 transition-colors font-bold"
+                                    >
+                                        + Add Value
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
