@@ -1,4 +1,3 @@
-```javascript
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -8,7 +7,7 @@ import { db } from '@/lib/firebase';
 import { collection, query, orderBy, limit, getDocs, Timestamp } from 'firebase/firestore';
 import { Activity, Loader2, RotateCcw, AlertTriangle } from 'lucide-react';
 import { updateSiteSettings } from '@/lib/siteSettings';
-import { 
+import {
     updateService, createService, deleteService,
     updateCaseStudy, createCaseStudy, deleteCaseStudy,
     updateVacancy, createVacancy, deleteVacancy,
@@ -58,7 +57,7 @@ export default function AuditLogsPage() {
 
     const handleRevert = async (log: AuditLog) => {
         if (!confirm('⚠️ Are you sure you want to undo this action? This will restore the data to its state before this change.')) return;
-        
+
         setReverting(log.id);
         try {
             console.log('Reverting action:', log.action, 'with data:', log.previousData);
@@ -67,7 +66,7 @@ export default function AuditLogsPage() {
                 if (log.previousData) {
                     await updateSiteSettings(log.previousData);
                 }
-            } 
+            }
             else if (log.action === 'UPDATE_SERVICE') {
                 if (log.previousData) await updateService(log.metadata.id, log.previousData);
             }
@@ -104,12 +103,12 @@ export default function AuditLogsPage() {
             else if (log.action === 'DELETE_VACANCY') {
                 if (log.previousData) await createVacancy(log.previousData);
             }
-            
+
             alert('✅ Change reverted successfully!');
             // Ideally we'd log the "Undo" action itself, but let's keep it simple for now or self-log via the respective handlers if they were called via UI. 
             // Here we called API directly, so it won't be logged unless we add logging here.
             // Let's assume the Revert itself is its own record.
-            
+
         } catch (err) {
             console.error('Revert failed:', err);
             alert('❌ Failed to revert changes.');
@@ -136,7 +135,7 @@ export default function AuditLogsPage() {
                     <AlertTriangle size={64} className="text-red-500 mb-4" />
                     <h1 className="text-2xl font-bold mb-2">Access Denied</h1>
                     <p className="text-neutral-400">You do not have permission to view this page.</p>
-                    <button 
+                    <button
                         onClick={() => window.location.href = '/admin'}
                         className="mt-6 px-6 py-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
                     >
@@ -191,11 +190,10 @@ export default function AuditLogsPage() {
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4">
-                                                <span className={`px - 2 py - 1 rounded text - xs font - bold uppercase tracking - wide ${
-    log.action.includes('DELETE') ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-        log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
-            'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-} `}>
+                                                <span className={`px-2 py-1 rounded text-xs font-bold uppercase tracking-wide ${log.action.includes('DELETE') ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
+                                                        log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
+                                                            'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                                                    }`}>
                                                     {log.action}
                                                 </span>
                                             </td>
