@@ -109,10 +109,10 @@ export default async function Home() {
                                 dangerouslySetInnerHTML={{ __html: settings.aboutDescription || '' }}
                             />
                             <Link
-                                href="/about"
+                                href="/services"
                                 className="inline-flex items-center px-8 py-4 border border-primary-500 text-primary-400 font-bold rounded-xl hover:bg-primary-600 hover:text-white transition-all group"
                             >
-                                More about us <ArrowRight size={20} className="ml-3 group-hover:translate-x-2 transition-transform" />
+                                View Services <ArrowRight size={20} className="ml-3 group-hover:translate-x-2 transition-transform" />
                             </Link>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
