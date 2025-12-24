@@ -116,14 +116,14 @@ export default async function Home() {
                             </Link>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            {[
+                            {(settings.homeFeatures || [
                                 "MENA-Native Expertise",
                                 "Integrated Pipelines",
                                 "Scalable Teams",
                                 "Reliable Reporting",
                                 "Shipping Mindset",
                                 "Live-Ops Support"
-                            ].map((item) => (
+                            ]).map((item) => (
                                 <div key={item} className="flex items-center space-x-4 bg-neutral-800/50 p-6 rounded-2xl border border-neutral-800 backdrop-blur-sm hover:border-primary-500/50 transition-colors group">
                                     <CheckCircle2 className="text-primary-500 flex-shrink-0 group-hover:scale-110 transition-transform" size={24} />
                                     <span className="font-bold text-lg">{item}</span>

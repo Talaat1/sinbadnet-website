@@ -254,6 +254,17 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                         minHeight="150px"
                                     />
                                 </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Features List (One per line)</label>
+                                    <textarea
+                                        className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500 min-h-[150px]"
+                                        value={settings.homeFeatures?.join('\n') || ''}
+                                        onChange={(e) => setSettings({ ...settings, homeFeatures: e.target.value.split('\n') })}
+                                        placeholder="MENA-Native Expertise&#10;Integrated Pipelines..."
+                                    />
+                                    <p className="text-xs text-neutral-500 mt-2">These will appear as check-marked items on the homepage.</p>
+                                </div>
                             </div>
                         </div>
 

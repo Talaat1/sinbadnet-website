@@ -12,6 +12,8 @@ export interface SiteSettings {
     // About Section
     aboutTitle: string;
     aboutDescription: string;
+    homeFeatures?: string[];
+
 
     // Footer
     footerTagline: string;
@@ -105,6 +107,14 @@ export function getDefaultSettings(): SiteSettings {
 
         aboutTitle: 'Built for Publishers, Not Just Projects',
         aboutDescription: 'We understand the live-ops cadence. Our teams are integrated into your pipeline, providing reliable outputs and distinct cultural expertise that generic agencies lack.',
+        homeFeatures: [
+            "MENA-Native Expertise",
+            "Integrated Pipelines",
+            "Scalable Teams",
+            "Reliable Reporting",
+            "Shipping Mindset",
+            "Live-Ops Support"
+        ],
 
         footerTagline: 'Your trusted partner for game publishing in the MENA region.',
         footerEmail: 'contact@sinbadnet.com',
