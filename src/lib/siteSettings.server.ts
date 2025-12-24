@@ -25,6 +25,33 @@ export interface SiteSettings {
     contactDescription: string;
     contactAddress: string;
 
+    // Services Page
+    servicesTitle: string;
+    servicesDescription: string;
+    engagementTitle: string;
+    servicesCtaTitle: string;
+    servicesCtaSubtitle: string;
+    servicesCtaBtnText: string;
+
+    // Process Section (How We Work)
+    processTitle: string;
+    processSubtitle: string;
+    processSteps: { title: string; description: string }[];
+
+    // Portfolio Section
+    portfolioTitle: string;
+    portfolioDescription: string;
+
+    // Global CTA Section
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaBtnText: string;
+    ctaBtnLink: string;
+
+    // Navigation
+    navCtaText: string;
+    navCtaLink: string;
+
     // Trust Bar
     trustBarText: string;
 
@@ -82,6 +109,38 @@ export function getDefaultSettings(): SiteSettings {
         contactTitle: "Let's Launch Your Game",
         contactDescription: "Tell us about your project. We'll build a custom proposal for your MENA strategy.",
         contactAddress: 'Dubai Media City, Building 2, Dubai, UAE',
+
+        // Services Page
+        servicesTitle: 'Our Services',
+        servicesDescription: 'We provide a full-stack publishing support system. Choose individual services to plug into your pipeline, or partner with us for a full go-to-market strategy.',
+        engagementTitle: 'Engagement Models',
+        servicesCtaTitle: 'Need a custom tailored plan?',
+        servicesCtaSubtitle: 'We can mix and match services to fit your budget and timeline.',
+        servicesCtaBtnText: 'Contact Us',
+
+        // Process Section
+        processTitle: 'How We Work',
+        processSubtitle: 'A seamless extension of your publishing team.',
+        processSteps: [
+            { title: 'Discovery & Scope', description: 'We audit your game or campaign needs, define MENA-specific KPIs, and build a tailored roadmap.' },
+            { title: 'Team Setup', description: 'We assign a dedicated project manager and assemble a team of native specialists (translators, influencers, mods).' },
+            { title: 'Execution & QA', description: 'Whether it’s rolling out LQA passes or launching ad campaigns, we execute with speed and rigorous quality checks.' },
+            { title: 'Reporting & Optimization', description: 'Weekly publisher-grade reporting with transparent data. We iterate based on real performance metrics.' }
+        ],
+
+        // Portfolio Section
+        portfolioTitle: 'Success Stories',
+        portfolioDescription: 'Real results for global publishers entering and scaling in MENA.',
+
+        // CTA Section
+        ctaTitle: 'Launching or scaling in MENA? Let’s talk.',
+        ctaSubtitle: 'We help global publishers navigate the region with confidence.',
+        ctaBtnText: 'Request a Proposal',
+        ctaBtnLink: '/contact',
+
+        // Navigation
+        navCtaText: 'Request a Proposal',
+        navCtaLink: '/contact',
 
         trustBarText: 'Trusted by leading game publishers worldwide',
 

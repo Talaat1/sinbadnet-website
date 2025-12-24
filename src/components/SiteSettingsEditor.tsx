@@ -133,6 +133,169 @@ export default function SiteSettingsEditor() {
                 </div>
             </div>
 
+            {/* Services Page Section */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Services Page Content</h3>
+
+                <div className="space-y-6">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Page Title (Hero)</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.servicesTitle || ''}
+                            onChange={e => setSettings({ ...settings, servicesTitle: e.target.value })}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Page Description (Hero)</label>
+                        <RichTextEditor
+                            content={settings.servicesDescription}
+                            onChange={(html) => setSettings({ ...settings, servicesDescription: html })}
+                            placeholder="Services hero description..."
+                            minHeight="100px"
+                        />
+                    </div>
+
+                    <div className="p-4 bg-neutral-800/50 rounded-xl border border-neutral-700 mt-6">
+                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Services Bottom CTA</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">CTA Title</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.servicesCtaTitle || ''}
+                                    onChange={e => setSettings({ ...settings, servicesCtaTitle: e.target.value })}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">CTA Button Text</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.servicesCtaBtnText || ''}
+                                    onChange={e => setSettings({ ...settings, servicesCtaBtnText: e.target.value })}
+                                />
+                            </div>
+                            <div className="col-span-2">
+                                <label className="block text-sm font-bold text-white mb-2">CTA Subtitle</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.servicesCtaSubtitle || ''}
+                                    onChange={e => setSettings({ ...settings, servicesCtaSubtitle: e.target.value })}
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Engagement Models Title</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.engagementTitle || ''}
+                            onChange={e => setSettings({ ...settings, engagementTitle: e.target.value })}
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Portfolio & Process sections */}
+            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                <h3 className="text-xl font-bold mb-6 text-white">Home Page Sections</h3>
+
+                <div className="space-y-8">
+                    {/* Process */}
+                    <div>
+                        <h4 className="text-lg font-bold text-white mb-4 border-b border-neutral-700 pb-2">"How We Work" Section</h4>
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.processTitle || ''}
+                                        onChange={e => setSettings({ ...settings, processTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Section Subtitle</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.processSubtitle || ''}
+                                        onChange={e => setSettings({ ...settings, processSubtitle: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Portfolio */}
+                    <div>
+                        <h4 className="text-lg font-bold text-white mb-4 border-b border-neutral-700 pb-2">Portfolio Section</h4>
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Portfolio Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.portfolioTitle || ''}
+                                        onChange={e => setSettings({ ...settings, portfolioTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Portfolio Description</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.portfolioDescription || ''}
+                                        onChange={e => setSettings({ ...settings, portfolioDescription: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Global CTA */}
+                    <div>
+                        <h4 className="text-lg font-bold text-white mb-4 border-b border-neutral-700 pb-2">Global CTA (Bottom of pages)</h4>
+                        <div className="space-y-4">
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">CTA Title</label>
+                                <RichTextEditor
+                                    content={settings.ctaTitle}
+                                    onChange={(html) => setSettings({ ...settings, ctaTitle: html })}
+                                    minHeight="60px"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">CTA Subtitle</label>
+                                <RichTextEditor
+                                    content={settings.ctaSubtitle}
+                                    onChange={(html) => setSettings({ ...settings, ctaSubtitle: html })}
+                                    minHeight="60px"
+                                />
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Button Text</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.ctaBtnText || ''}
+                                        onChange={e => setSettings({ ...settings, ctaBtnText: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Button Link</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.ctaBtnLink || ''}
+                                        onChange={e => setSettings({ ...settings, ctaBtnLink: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
             {/* Contact Page Content */}
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
                 <h3 className="text-xl font-bold mb-6 text-white">Request Proposal / Contact Page</h3>
@@ -173,6 +336,29 @@ export default function SiteSettingsEditor() {
             {/* Footer & Global Contact */}
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
                 <h3 className="text-xl font-bold mb-6 text-white">Global Contact & Social Info</h3>
+
+                {/* Navigation CTA */}
+                <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
+                    <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
+                            <input
+                                className={inputClasses}
+                                value={settings.navCtaText || ''}
+                                onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
+                            <input
+                                className={inputClasses}
+                                value={settings.navCtaLink || ''}
+                                onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
+                            />
+                        </div>
+                    </div>
+                </div>
 
                 <div className="space-y-6">
                     <div>

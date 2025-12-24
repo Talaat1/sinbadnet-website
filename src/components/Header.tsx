@@ -2,15 +2,29 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navigation } from '@/lib/content';
 
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
+    const [ctaText, setCtaText] = useState('Request a Proposal');
+    const [ctaLink, setCtaLink] = useState('/contact');
+
+    useEffect(() => {
+        const fetchSettings = async () => {
+            const { getSiteSettings } = await import('@/lib/siteSettings');
+            const settings = await getSiteSettings();
+            if (settings) {
+                if (settings.navCtaText) setCtaText(settings.navCtaText);
+                if (settings.navCtaLink) setCtaLink(settings.navCtaLink);
+            }
+        };
+        fetchSettings();
+    }, []);
 
     return (
-        <header className="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-neutral-100">
+        <header className="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-neutral-100 transition-all duration-300">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     <div className="flex-shrink-0 flex items-center">
@@ -38,10 +52,10 @@ export default function Header() {
                             </Link>
                         ))}
                         <Link
-                            href="/contact"
+                            href={ctaLink}
                             className="px-5 py-2.5 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors shadow-sm"
                         >
-                            Request a Proposal
+                            {ctaText}
                         </Link>
                     </div>
 
@@ -59,7 +73,7 @@ export default function Header() {
 
             {/* Mobile Menu */}
             {isOpen && (
-                <div className="md:hidden bg-white border-t border-neutral-100">
+                <div className="md:hidden bg-white border-t border-neutral-100 shadow-xl">
                     <div className="px-4 pt-2 pb-6 space-y-2">
                         {navigation.map((item) => (
                             <Link
@@ -73,11 +87,11 @@ export default function Header() {
                         ))}
                         <div className="pt-4 mt-2 border-t border-neutral-100">
                             <Link
-                                href="/contact"
+                                href={ctaLink}
                                 className="block w-full text-center px-4 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Request a Proposal
+                                {ctaText}
                             </Link>
                         </div>
                     </div>

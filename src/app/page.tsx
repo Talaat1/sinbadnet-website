@@ -127,15 +127,24 @@ export default async function Home() {
                 </div>
             </section>
 
-            <ProcessSteps />
+            <ProcessSteps
+                title={settings.processTitle}
+                subtitle={settings.processSubtitle}
+            />
 
             {/* Case Studies */}
             <section className="py-32 bg-neutral-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-end mb-16">
                         <div>
-                            <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4 tracking-tight">Success Stories</h2>
-                            <p className="text-xl text-neutral-600 font-medium">Real results for global publishers entering and scaling in MENA.</p>
+                            <h2
+                                className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4 tracking-tight"
+                            >
+                                {settings.portfolioTitle || 'Success Stories'}
+                            </h2>
+                            <p className="text-xl text-neutral-600 font-medium">
+                                {settings.portfolioDescription || 'Real results for global publishers entering and scaling in MENA.'}
+                            </p>
                         </div>
                         <Link href="/case-studies" className="hidden md:inline-flex items-center text-primary-600 font-bold hover:text-primary-700 text-lg group">
                             View all portfolio <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -156,7 +165,12 @@ export default async function Home() {
                 </div>
             </section>
 
-            <CTASection />
+            <CTASection
+                title={settings.ctaTitle}
+                subtitle={settings.ctaSubtitle}
+                primaryBtnText={settings.ctaBtnText}
+                primaryBtnLink={settings.ctaBtnLink}
+            />
         </>
     );
 }

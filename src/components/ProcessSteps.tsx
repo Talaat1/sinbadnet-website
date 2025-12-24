@@ -1,4 +1,12 @@
-export default function ProcessSteps() {
+interface ProcessStepsProps {
+    title?: string;
+    subtitle?: string;
+}
+
+export default function ProcessSteps({
+    title = "How We Work",
+    subtitle = "A seamless extension of your publishing team."
+}: ProcessStepsProps) {
     const steps = [
         {
             number: '01',
@@ -26,9 +34,9 @@ export default function ProcessSteps() {
         <section className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl font-bold text-neutral-900">How We Work</h2>
+                    <h2 className="text-3xl font-bold text-neutral-900">{title}</h2>
                     <p className="mt-4 text-lg text-neutral-600 max-w-2xl mx-auto">
-                        A seamless extension of your publishing team.
+                        {subtitle}
                     </p>
                 </div>
 

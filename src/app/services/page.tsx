@@ -38,10 +38,11 @@ export default async function ServicesPage() {
                 )}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Our Services</h1>
-                        <p className="text-xl text-neutral-300 leading-relaxed font-medium">
-                            We provide a full-stack publishing support system. Choose individual services to plug into your pipeline, or partner with us for a full go-to-market strategy.
-                        </p>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">{settings?.servicesTitle || 'Our Services'}</h1>
+                        <div
+                            className="text-xl text-neutral-300 leading-relaxed font-medium rendered-html"
+                            dangerouslySetInnerHTML={{ __html: settings?.servicesDescription || 'We provide a full-stack publishing support system. Choose individual services to plug into your pipeline, or partner with us for a full go-to-market strategy.' }}
+                        />
                     </div>
                 </div>
             </section>
@@ -62,7 +63,7 @@ export default async function ServicesPage() {
                     </div>
 
                     <div className="mt-20 border-t border-neutral-200 pt-12">
-                        <h2 className="text-2xl font-bold mb-8">Engagement Models</h2>
+                        <h2 className="text-2xl font-bold mb-8">{settings?.engagementTitle || 'Engagement Models'}</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             <div className="bg-white p-6 rounded-lg border border-neutral-200">
                                 <h3 className="font-bold text-lg mb-2">Project-Based</h3>
@@ -82,9 +83,9 @@ export default async function ServicesPage() {
             </section>
 
             <CTASection
-                title="Need a custom tailored plan?"
-                subtitle="We can mix and match services to fit your budget and timeline."
-                primaryBtnText="Contact Us"
+                title={settings?.servicesCtaTitle || "Need a custom tailored plan?"}
+                subtitle={settings?.servicesCtaSubtitle || "We can mix and match services to fit your budget and timeline."}
+                primaryBtnText={settings?.servicesCtaBtnText || "Contact Us"}
             />
         </>
     );

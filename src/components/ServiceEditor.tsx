@@ -64,11 +64,12 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-bold text-white mb-2">Service Title *</label>
-                                    <RichTextEditor
-                                        content={formData.title || ''}
-                                        onChange={(html) => setFormData({ ...formData, title: html })}
+                                    <input
+                                        required
+                                        className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500"
+                                        value={formData.title || ''}
+                                        onChange={e => setFormData({ ...formData, title: e.target.value })}
                                         placeholder="Service title"
-                                        minHeight="80px"
                                     />
                                 </div>
                                 <div>
