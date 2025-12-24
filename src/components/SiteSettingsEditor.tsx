@@ -202,6 +202,31 @@ export default function SiteSettingsEditor() {
                 <h3 className="text-xl font-bold mb-6 text-white">Home Page Sections</h3>
 
                 <div className="space-y-8">
+                    {/* Services Overview */}
+                    <div>
+                        <h4 className="text-lg font-bold text-white mb-4 border-b border-neutral-700 pb-2">"Services Overview" Section</h4>
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.homeServicesTitle || ''}
+                                        onChange={e => setSettings({ ...settings, homeServicesTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Section Subtitle</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.homeServicesSubtitle || ''}
+                                        onChange={e => setSettings({ ...settings, homeServicesSubtitle: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Process */}
                     <div>
                         <h4 className="text-lg font-bold text-white mb-4 border-b border-neutral-700 pb-2">"How We Work" Section</h4>

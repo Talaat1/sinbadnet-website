@@ -25,6 +25,10 @@ export interface SiteSettings {
     contactDescription: string;
     contactAddress: string;
 
+    // Home Page Services Section
+    homeServicesTitle: string;
+    homeServicesSubtitle: string;
+
     // Services Page
     servicesTitle: string;
     servicesDescription: string;
@@ -109,6 +113,10 @@ export function getDefaultSettings(): SiteSettings {
         contactTitle: "Let's Launch Your Game",
         contactDescription: "Tell us about your project. We'll build a custom proposal for your MENA strategy.",
         contactAddress: 'Dubai Media City, Building 2, Dubai, UAE',
+
+        // Home Page Services Section
+        homeServicesTitle: 'Everything you need to launch in MENA',
+        homeServicesSubtitle: "End-to-end publishing support tailored for the region's unique cultural landscape.",
 
         // Services Page
         servicesTitle: 'Our Services',

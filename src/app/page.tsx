@@ -68,8 +68,12 @@ export default async function Home() {
             <section className="py-32 bg-neutral-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-20">
-                        <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6 tracking-tight">Everything you need to launch in MENA</h2>
-                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-medium">End-to-end publishing support tailored for the region's unique cultural landscape.</p>
+                        <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6 tracking-tight">
+                            {settings.homeServicesTitle || 'Everything you need to launch in MENA'}
+                        </h2>
+                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-medium">
+                            {settings.homeServicesSubtitle || "End-to-end publishing support tailored for the region's unique cultural landscape."}
+                        </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {services.map((service) => (
