@@ -14,6 +14,7 @@ interface SiteSettingsEditorProps {
 
 export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEditorProps) {
     const [settings, setSettings] = useState<SiteSettings | null>(null);
+    const [initialSettings, setInitialSettings] = useState<SiteSettings | null>(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
@@ -26,6 +27,7 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
     const loadSettings = async () => {
         const data = await getSiteSettings();
         setSettings(data);
+        setInitialSettings(JSON.parse(JSON.stringify(data))); // Deep copy for safety
         setLoading(false);
     };
 
@@ -37,16 +39,20 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
         try {
             await updateSiteSettings(settings);
 
-            // Log the action
+            // Log the action with Previous State for Undo
             if (user?.email) {
                 const { logAdminAction } = await import('@/lib/logging');
                 await logAdminAction(
                     user.email,
                     'UPDATE_SETTINGS',
                     `Updated site settings for section: ${section}`,
-                    { section }
+                    { section },
+                    initialSettings // <--- Pass the "Before" state
                 );
             }
+
+            // Update initial settings to current after successful save
+            setInitialSettings(JSON.parse(JSON.stringify(settings)));
 
             alert('✅ Settings saved successfully!');
         } catch (err) {
@@ -136,14 +142,67 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                         {/* Trust Bar */}
                         <div>
                             <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Trust Bar</h4>
-                            <div className="pl-4 border-l-2 border-neutral-800">
-                                <label className="block text-sm font-bold text-white mb-2">Trust Bar Text</label>
-                                <RichTextEditor
-                                    content={settings.trustBarText}
-                                    onChange={(html) => setSettings({ ...settings, trustBarText: html })}
-                                    placeholder="e.g., Trusted by 50+ global developers"
-                                    minHeight="80px"
-                                />
+                            <div className="pl-4 border-l-2 border-neutral-800 space-y-6">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Trust Bar Text</label>
+                                    <RichTextEditor
+                                        content={settings.trustBarText}
+                                        onChange={(html) => setSettings({ ...settings, trustBarText: html })}
+                                        placeholder="e.g., Trusted by 50+ global developers"
+                                        minHeight="80px"
+                                    />
+                                </div>
+
+                                {/* Partner Logos Management */}
+                                <div className="bg-neutral-800/50 p-4 rounded-xl border border-neutral-700">
+                                    <label className="block text-sm font-bold text-white mb-4">Partner Logos</label>
+
+                                    {/* List of Partners */}
+                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                        {settings.partners?.map((partner) => (
+                                            <div key={partner.id} className="relative group bg-neutral-900 p-2 rounded-lg border border-neutral-800 flex flex-col items-center">
+                                                <div className="h-16 w-full flex items-center justify-center mb-2">
+                                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                    <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full object-contain filter grayscale" />
+                                                </div>
+                                                <span className="text-xs text-neutral-500 truncate w-full text-center">{partner.name}</span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const newPartners = settings.partners?.filter(p => p.id !== partner.id) || [];
+                                                        setSettings({ ...settings, partners: newPartners });
+                                                    }}
+                                                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                                                >
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Add New Partner */}
+                                    <div className="border-t border-neutral-700 pt-4">
+                                        <p className="text-xs font-bold text-primary-400 uppercase mb-2">Add New Partner</p>
+                                        <div className="space-y-4">
+                                            <ImageUploader
+                                                currentImageUrl=""
+                                                onImageUploaded={(url) => {
+                                                    const name = prompt("Enter Partner Name:");
+                                                    if (name && url) {
+                                                        const newPartner = { id: Date.now().toString(), name, logo: url };
+                                                        setSettings({ ...settings, partners: [...(settings.partners || []), newPartner] });
+                                                    }
+                                                }}
+                                                folder="partners"
+                                                label="Upload Logo (Click to Add)"
+                                                sizeHint="Max 200KB, Transparent PNG recommended"
+                                            />
+                                            <p className="text-xs text-neutral-500">
+                                                Tip: Upload a logo to check preview. You will be prompted for the partner name immediately after upload.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 

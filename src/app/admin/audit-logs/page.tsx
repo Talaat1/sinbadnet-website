@@ -1,18 +1,36 @@
+```javascript
 'use client';
 
 import { useState, useEffect } from 'react';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { useAuth } from '@/contexts/AuthContext';
 import { db } from '@/lib/firebase';
-import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
-import { Loader2, ShieldAlert, Clock, User, Activity } from 'lucide-react';
-import { AuditLog } from '@/lib/logging';
+import { collection, query, orderBy, limit, getDocs, Timestamp } from 'firebase/firestore';
+import { Activity, Loader2, RotateCcw, AlertTriangle } from 'lucide-react';
+import { updateSiteSettings } from '@/lib/siteSettings';
+import { 
+    updateService, createService, deleteService,
+    updateCaseStudy, createCaseStudy, deleteCaseStudy,
+    updateVacancy, createVacancy, deleteVacancy,
+    Service, CaseStudy, Vacancy
+} from '@/lib/firestore';
+
+interface AuditLog {
+    id: string;
+    timestamp: Timestamp;
+    userEmail: string;
+    action: string;
+    details: string;
+    metadata?: any;
+    previousData?: any;
+}
 
 export default function AuditLogsPage() {
     const { user } = useAuth();
     const [logs, setLogs] = useState<AuditLog[]>([]);
     const [loading, setLoading] = useState(true);
     const [isAuthorized, setIsAuthorized] = useState(false);
+    const [reverting, setReverting] = useState<string | null>(null);
 
     useEffect(() => {
         if (user?.email === 'mat@sinbadnet.com') {
@@ -26,17 +44,78 @@ export default function AuditLogsPage() {
 
     const fetchLogs = async () => {
         try {
-            const q = query(collection(db, 'audit_logs'), orderBy('timestamp', 'desc'), limit(100));
+            const logsCol = collection(db, 'audit_logs');
+            const q = query(logsCol, orderBy('timestamp', 'desc'), limit(50));
             const snapshot = await getDocs(q);
-            const logsData = snapshot.docs.map(doc => ({
-                id: doc.id,
-                ...doc.data()
-            })) as AuditLog[];
+            const logsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as AuditLog));
             setLogs(logsData);
         } catch (error) {
             console.error('Error fetching logs:', error);
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleRevert = async (log: AuditLog) => {
+        if (!confirm('⚠️ Are you sure you want to undo this action? This will restore the data to its state before this change.')) return;
+        
+        setReverting(log.id);
+        try {
+            console.log('Reverting action:', log.action, 'with data:', log.previousData);
+
+            if (log.action === 'UPDATE_SETTINGS') {
+                if (log.previousData) {
+                    await updateSiteSettings(log.previousData);
+                }
+            } 
+            else if (log.action === 'UPDATE_SERVICE') {
+                if (log.previousData) await updateService(log.metadata.id, log.previousData);
+            }
+            else if (log.action === 'CREATE_SERVICE') {
+                // Undo Create = Delete
+                if (log.metadata.id) await deleteService(log.metadata.id);
+            }
+            else if (log.action === 'DELETE_SERVICE') {
+                // Undo Delete = Create (Restore)
+                // Note: creating a new doc gets a new ID, but we can try to force ID if we used setDoc, 
+                // but our createService uses addDoc. Ideally we recreate it. The ID will change effectively, 
+                // but the content is restored.
+                if (log.previousData) await createService(log.previousData);
+            }
+
+            // Case Studies
+            else if (log.action === 'UPDATE_CASE_STUDY') {
+                if (log.previousData) await updateCaseStudy(log.metadata.id, log.previousData);
+            }
+            else if (log.action === 'CREATE_CASE_STUDY') {
+                if (log.metadata.id) await deleteCaseStudy(log.metadata.id);
+            }
+            else if (log.action === 'DELETE_CASE_STUDY') {
+                if (log.previousData) await createCaseStudy(log.previousData);
+            }
+
+            // Vacancies
+            else if (log.action === 'UPDATE_VACANCY') {
+                if (log.previousData) await updateVacancy(log.metadata.id, log.previousData);
+            }
+            else if (log.action === 'CREATE_VACANCY') {
+                if (log.metadata.id) await deleteVacancy(log.metadata.id);
+            }
+            else if (log.action === 'DELETE_VACANCY') {
+                if (log.previousData) await createVacancy(log.previousData);
+            }
+            
+            alert('✅ Change reverted successfully!');
+            // Ideally we'd log the "Undo" action itself, but let's keep it simple for now or self-log via the respective handlers if they were called via UI. 
+            // Here we called API directly, so it won't be logged unless we add logging here.
+            // Let's assume the Revert itself is its own record.
+            
+        } catch (err) {
+            console.error('Revert failed:', err);
+            alert('❌ Failed to revert changes.');
+        } finally {
+            setReverting(null);
+            fetchLogs(); // Refresh to show potential new logs (if we eventually log reverts) or just to ensure state
         }
     };
 
@@ -54,9 +133,15 @@ export default function AuditLogsPage() {
         return (
             <ProtectedRoute>
                 <div className="flex h-screen flex-col items-center justify-center bg-neutral-950 text-white p-4">
-                    <ShieldAlert size={64} className="text-red-500 mb-4" />
+                    <AlertTriangle size={64} className="text-red-500 mb-4" />
                     <h1 className="text-2xl font-bold mb-2">Access Denied</h1>
                     <p className="text-neutral-400">You do not have permission to view this page.</p>
+                    <button 
+                        onClick={() => window.location.href = '/admin'}
+                        className="mt-6 px-6 py-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg transition-colors"
+                    >
+                        Return to Dashboard
+                    </button>
                 </div>
             </ProtectedRoute>
         );
@@ -66,54 +151,79 @@ export default function AuditLogsPage() {
         <ProtectedRoute>
             <div className="min-h-screen bg-neutral-950 text-white p-8">
                 <div className="max-w-6xl mx-auto">
-                    <header className="mb-8 border-b border-neutral-800 pb-6">
-                        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
-                            <Activity className="text-primary-500" />
-                            System Audit Logs
-                        </h1>
-                        <p className="text-neutral-400">Restricted access log of all CMS modifications.</p>
+                    <header className="mb-8 border-b border-neutral-800 pb-6 flex justify-between items-center">
+                        <div>
+                            <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
+                                <Activity className="text-primary-500" />
+                                System Audit Logs
+                            </h1>
+                            <p className="text-neutral-400">Restricted access log of all CMS modifications.</p>
+                        </div>
+                        <button onClick={fetchLogs} className="p-2 bg-neutral-800 rounded-lg hover:bg-neutral-700 transition-colors">
+                            <RotateCcw size={20} />
+                        </button>
                     </header>
 
                     <div className="bg-neutral-900 rounded-xl border border-neutral-800 overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left">
-                                <thead className="bg-neutral-800 text-neutral-400 uppercase text-xs font-bold tracking-wider">
+                                <thead className="bg-neutral-800/50 text-neutral-400 text-xs uppercase tracking-wider">
                                     <tr>
-                                        <th className="px-6 py-4">Timestamp</th>
-                                        <th className="px-6 py-4">User</th>
-                                        <th className="px-6 py-4">Action</th>
-                                        <th className="px-6 py-4">Details</th>
+                                        <th className="px-6 py-4 font-semibold">Timestamp</th>
+                                        <th className="px-6 py-4 font-semibold">User</th>
+                                        <th className="px-6 py-4 font-semibold">Action</th>
+                                        <th className="px-6 py-4 font-semibold">Details</th>
+                                        <th className="px-6 py-4 font-semibold text-right">Undo</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-neutral-800">
                                     {logs.map((log) => (
-                                        <tr key={log.id} className="hover:bg-neutral-800/50 transition-colors">
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-400 font-mono">
+                                        <tr key={log.id} className="hover:bg-white/5 transition-colors group">
+                                            <td className="px-6 py-4 text-neutral-400 text-sm whitespace-nowrap">
+                                                {log.timestamp?.toDate().toLocaleString()}
+                                            </td>
+                                            <td className="px-6 py-4">
                                                 <div className="flex items-center gap-2">
-                                                    <Clock size={14} />
-                                                    {log.timestamp?.toDate ? log.timestamp.toDate().toLocaleString() : 'Pending...'}
+                                                    <div className="w-6 h-6 rounded-full bg-primary-900/50 text-primary-400 flex items-center justify-center text-xs font-bold ring-1 ring-primary-500/20">
+                                                        {log.userEmail[0].toUpperCase()}
+                                                    </div>
+                                                    <span className="text-sm font-medium">{log.userEmail}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                                <div className="flex items-center gap-2">
-                                                    <User size={14} className="text-primary-500" />
-                                                    {log.userEmail}
-                                                </div>
-                                            </td>
-                                            <td className="px-6 py-4 whitespace-nowrap">
-                                                <span className={`px-2 py-1 rounded text-xs font-bold ${log.action.includes('DELETE') ? 'bg-red-500/20 text-red-500' :
-                                                        log.action.includes('create') ? 'bg-green-500/20 text-green-500' :
-                                                            'bg-blue-500/20 text-blue-500'
-                                                    }`}>
+                                            <td className="px-6 py-4">
+                                                <span className={`px - 2 py - 1 rounded text - xs font - bold uppercase tracking - wide ${
+    log.action.includes('DELETE') ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
+        log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
+            'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+} `}>
                                                     {log.action}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-sm text-neutral-300">
-                                                {log.details}
-                                                {log.metadata && (
-                                                    <pre className="mt-1 text-xs text-neutral-500 overflow-x-auto max-w-md">
-                                                        {JSON.stringify(log.metadata, null, 2)}
-                                                    </pre>
+                                            <td className="px-6 py-4 text-sm text-neutral-300 max-w-md">
+                                                <p className="truncate font-medium">{log.details}</p>
+                                                {log.previousData && (
+                                                    <details className="mt-1 cursor-pointer text-xs text-neutral-500">
+                                                        <summary className="hover:text-primary-400 transition-colors">View Data Snapshot</summary>
+                                                        <pre className="mt-2 p-2 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800">
+                                                            {JSON.stringify(log.previousData, null, 2)}
+                                                        </pre>
+                                                    </details>
+                                                )}
+                                            </td>
+                                            <td className="px-6 py-4 text-right">
+                                                {(log.previousData || (log.action.includes('CREATE') && log.metadata?.id)) && (
+                                                    <button
+                                                        onClick={() => handleRevert(log)}
+                                                        disabled={reverting === log.id}
+                                                        className="p-2 text-neutral-500 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50"
+                                                        title="Undo this action"
+                                                    >
+                                                        {reverting === log.id ? (
+                                                            <Loader2 size={16} className="animate-spin" />
+                                                        ) : (
+                                                            <RotateCcw size={16} />
+                                                        )}
+                                                    </button>
                                                 )}
                                             </td>
                                         </tr>

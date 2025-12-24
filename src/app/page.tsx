@@ -62,7 +62,10 @@ export default async function Home() {
                 </div>
             </section>
 
-            <TrustBar />
+            <TrustBar
+                text={settings.trustBarText}
+                partners={settings.partners}
+            />
 
             {/* Services Overview */}
             <section className="py-32 bg-neutral-50">

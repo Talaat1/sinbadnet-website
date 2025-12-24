@@ -1,29 +1,51 @@
-import { getSiteSettingsServer } from "@/lib/siteSettings.server";
+interface TrustBarProps {
+    text?: string;
+    partners?: { id: string; name: string; logo: string }[];
+}
 
-export default async function TrustBar() {
-    const settings = await getSiteSettingsServer();
-
-    // Fallback static items if no dynamic text is provided
+export default function TrustBar({ text, partners }: TrustBarProps) {
+    // Fallback static items if no dynamic text/partners provided
     const items = [
         { title: "MENA-Native", desc: "On-ground teams in UAE & KSA" },
         { title: "Live-Ops Ready", desc: "24/7 support infrastructure" },
         { title: "Data-Driven", desc: "Publisher-friendly reporting" }
     ];
 
+    const hasContent = text || (partners && partners.length > 0);
+
     return (
-        <div className="bg-neutral-50 border-y border-neutral-100 py-10">
+        <div className="bg-neutral-50 border-y border-neutral-100 py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {settings?.trustBarText ? (
+
+                {/* Text / Headline */}
+                {text ? (
                     <div
-                        className="text-center text-neutral-600 font-medium rendered-html max-w-4xl mx-auto"
-                        dangerouslySetInnerHTML={{ __html: settings.trustBarText }}
+                        className={`text-center text-neutral-600 font-medium rendered-html max-w-4xl mx-auto ${partners && partners.length > 0 ? 'mb-10 text-lg' : 'text-xl'}`}
+                        dangerouslySetInnerHTML={{ __html: text }}
                     />
-                ) : (
+                ) : !hasContent && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-balance">
                         {items.map((item, idx) => (
                             <div key={idx} className={`flex flex-col items-center ${idx > 0 ? 'md:border-l border-neutral-200' : ''}`}>
                                 <span className="text-2xl font-bold text-neutral-900 block mb-1">{item.title}</span>
                                 <span className="text-neutral-600">{item.desc}</span>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                {/* Partner Logos Grid */}
+                {partners && partners.length > 0 && (
+                    <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-75 grayscale hover:grayscale-0 transition-all duration-500">
+                        {partners.map((partner) => (
+                            <div key={partner.id} className="relative h-12 w-32 md:h-16 md:w-40 transition-transform hover:scale-105">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={partner.logo}
+                                    alt={partner.name}
+                                    title={partner.name}
+                                    className="w-full h-full object-contain"
+                                />
                             </div>
                         ))}
                     </div>

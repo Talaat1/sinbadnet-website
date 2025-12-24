@@ -8,13 +8,15 @@ export interface AuditLog {
     userEmail: string;
     timestamp: any;
     metadata?: any;
+    previousData?: any;
 }
 
 export async function logAdminAction(
     userEmail: string,
     action: string,
     details: string,
-    metadata: any = {}
+    metadata: any = {},
+    previousData: any = null
 ) {
     try {
         await addDoc(collection(db, 'audit_logs'), {
@@ -22,7 +24,8 @@ export async function logAdminAction(
             userEmail,
             action,
             details,
-            metadata
+            metadata,
+            previousData
         });
     } catch (error) {
         console.error('Error logging admin action:', error);

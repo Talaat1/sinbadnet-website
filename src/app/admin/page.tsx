@@ -115,12 +115,14 @@ export default function AdminDashboard() {
 
             // Log Action
             if (user?.email) {
+                const previousService = service.id ? services.find(s => s.id === service.id) : null;
                 const { logAdminAction } = await import('@/lib/logging');
                 await logAdminAction(
                     user.email,
                     service.id ? 'UPDATE_SERVICE' : 'CREATE_SERVICE',
                     `${service.id ? 'Updated' : 'Created'} service: ${service.title}`,
-                    { id: service.id, title: service.title }
+                    { id: service.id, title: service.title },
+                    previousService // <--- Previous State
                 );
             }
 
@@ -145,7 +147,8 @@ export default function AdminDashboard() {
                     user.email,
                     'DELETE_SERVICE',
                     `Deleted service: ${serviceToDelete?.title || id}`,
-                    { id }
+                    { id },
+                    serviceToDelete // <--- Previous State (The deleted item)
                 );
             }
 
@@ -166,12 +169,14 @@ export default function AdminDashboard() {
 
             // Log Action
             if (user?.email) {
+                const previousCaseStudy = caseStudy.id ? caseStudies.find(c => c.id === caseStudy.id) : null;
                 const { logAdminAction } = await import('@/lib/logging');
                 await logAdminAction(
                     user.email,
                     caseStudy.id ? 'UPDATE_CASE_STUDY' : 'CREATE_CASE_STUDY',
                     `${caseStudy.id ? 'Updated' : 'Created'} case study: ${caseStudy.title}`,
-                    { id: caseStudy.id, title: caseStudy.title }
+                    { id: caseStudy.id, title: caseStudy.title },
+                    previousCaseStudy // <--- Previous State
                 );
             }
 
@@ -196,7 +201,8 @@ export default function AdminDashboard() {
                     user.email,
                     'DELETE_CASE_STUDY',
                     `Deleted case study: ${studyToDelete?.title || id}`,
-                    { id }
+                    { id },
+                    studyToDelete // <--- Previous State
                 );
             }
 
@@ -217,12 +223,14 @@ export default function AdminDashboard() {
 
             // Log Action
             if (user?.email) {
+                const previousVacancy = vacancy.id ? vacancies.find(v => v.id === vacancy.id) : null;
                 const { logAdminAction } = await import('@/lib/logging');
                 await logAdminAction(
                     user.email,
                     vacancy.id ? 'UPDATE_VACANCY' : 'CREATE_VACANCY',
                     `${vacancy.id ? 'Updated' : 'Created'} vacancy: ${vacancy.title}`,
-                    { id: vacancy.id, title: vacancy.title }
+                    { id: vacancy.id, title: vacancy.title },
+                    previousVacancy // <--- Previous State
                 );
             }
 
@@ -247,7 +255,8 @@ export default function AdminDashboard() {
                     user.email,
                     'DELETE_VACANCY',
                     `Deleted vacancy: ${vacancyToDelete?.title || id}`,
-                    { id }
+                    { id },
+                    vacancyToDelete // <--- Previous State
                 );
             }
 

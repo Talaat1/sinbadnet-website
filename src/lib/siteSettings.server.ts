@@ -58,6 +58,7 @@ export interface SiteSettings {
 
     // Trust Bar
     trustBarText: string;
+    partners?: { id: string; name: string; logo: string }[];
 
     // Page Hero Images
     careersHeroImage?: string;
@@ -152,6 +153,7 @@ export function getDefaultSettings(): SiteSettings {
         navCtaLink: '/contact',
 
         trustBarText: 'Trusted by leading game publishers worldwide',
+        partners: [],
 
         careersHeroImage: '/images/hero-careers.png',
         contactHeroImage: '/images/hero-contact.png',
