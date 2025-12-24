@@ -11,13 +11,25 @@ export default function Header() {
     const [ctaText, setCtaText] = useState('Request a Proposal');
     const [ctaLink, setCtaLink] = useState('/contact');
 
+    const [navLinks, setNavLinks] = useState(navigation);
+
     useEffect(() => {
         const fetchSettings = async () => {
+            // Dynamic import to avoid server-side issues if any, though this is a client component
             const { getSiteSettings } = await import('@/lib/siteSettings');
             const settings = await getSiteSettings();
             if (settings) {
                 if (settings.navCtaText) setCtaText(settings.navCtaText);
                 if (settings.navCtaLink) setCtaLink(settings.navCtaLink);
+
+                // Update navigation if PDF exists
+                if (settings.companyProfilePdf) {
+                    setNavLinks(prev => prev.map(item =>
+                        item.name === 'Company Profile'
+                            ? { ...item, href: settings.companyProfilePdf || '', target: '_blank' }
+                            : item
+                    ));
+                }
             }
         };
         fetchSettings();
@@ -41,7 +53,7 @@ export default function Header() {
                     </div>
 
                     <div className="hidden md:flex items-center space-x-8">
-                        {navigation.map((item) => (
+                        {navLinks.map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
@@ -75,12 +87,13 @@ export default function Header() {
             {isOpen && (
                 <div className="md:hidden bg-white border-t border-neutral-100 shadow-xl">
                     <div className="px-4 pt-2 pb-6 space-y-2">
-                        {navigation.map((item) => (
+                        {navLinks.map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
                                 className="block px-3 py-3 text-base font-medium text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 rounded-md"
                                 onClick={() => setIsOpen(false)}
+                                target={item.target}
                             >
                                 {item.name}
                             </Link>
