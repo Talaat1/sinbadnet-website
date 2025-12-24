@@ -66,6 +66,7 @@ export interface SiteSettings {
     servicesHeroImage?: string;
     caseStudiesHeroImage?: string;
     companyProfileHeroImage?: string;
+    companyProfilePdf?: string;
 
     // Meta
     updatedAt?: any;
@@ -158,5 +159,6 @@ export function getDefaultSettings(): SiteSettings {
         servicesHeroImage: '/images/hero-services.png',
         caseStudiesHeroImage: '/images/hero-case-studies.png',
         companyProfileHeroImage: '/images/hero-company-profile.png',
+        companyProfilePdf: '',
     };
 }

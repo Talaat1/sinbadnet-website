@@ -4,9 +4,14 @@ import { useState, useEffect } from 'react';
 import { getSiteSettings, updateSiteSettings, SiteSettings } from '@/lib/siteSettings';
 import { Save, Loader2 } from 'lucide-react';
 import ImageUploader from './ImageUploader';
+import FileUploader from './FileUploader';
 import RichTextEditor from './RichTextEditor';
 
-export default function SiteSettingsEditor() {
+interface SiteSettingsEditorProps {
+    section?: 'home' | 'about' | 'services' | 'portfolio' | 'careers' | 'company-profile' | 'contact' | 'global' | 'all';
+}
+
+export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEditorProps) {
     const [settings, setSettings] = useState<SiteSettings | null>(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -52,495 +57,521 @@ export default function SiteSettingsEditor() {
         <form onSubmit={handleSave} className="space-y-8">
 
             {/* 1. HOME PAGE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🏠 Home Page Configuration</h3>
+            {(section === 'all' || section === 'home') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🏠 Home Page Configuration</h3>
 
-                <div className="space-y-12">
-                    {/* Hero Section */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Hero Section</h4>
-                        <div className="space-y-6 pl-4 border-l-2 border-neutral-800">
-                            <ImageUploader
-                                currentImageUrl={settings.heroBackgroundImage}
-                                onImageUploaded={(url) => setSettings({ ...settings, heroBackgroundImage: url })}
-                                folder="hero"
-                                label="Hero Background Image"
-                                sizeHint="Recommended: 1920x1080px (16:9), Max 1MB"
-                            />
+                    <div className="space-y-12">
+                        {/* Hero Section */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Hero Section</h4>
+                            <div className="space-y-6 pl-4 border-l-2 border-neutral-800">
+                                <ImageUploader
+                                    currentImageUrl={settings.heroBackgroundImage}
+                                    onImageUploaded={(url) => setSettings({ ...settings, heroBackgroundImage: url })}
+                                    folder="hero"
+                                    label="Hero Background Image"
+                                    sizeHint="Recommended: 1920x1080px (16:9), Max 1MB"
+                                />
 
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Hero Title</label>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Hero Title</label>
+                                    <RichTextEditor
+                                        content={settings.heroTitle}
+                                        onChange={(html) => setSettings({ ...settings, heroTitle: html })}
+                                        placeholder="Main headline for hero section"
+                                        minHeight="80px"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Hero Subtitle</label>
+                                    <RichTextEditor
+                                        content={settings.heroSubtitle}
+                                        onChange={(html) => setSettings({ ...settings, heroSubtitle: html })}
+                                        placeholder="Compelling subtitle for hero section"
+                                        minHeight="120px"
+                                    />
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Primary CTA Text</label>
+                                        <RichTextEditor
+                                            content={settings.heroCtaPrimary}
+                                            onChange={(html) => setSettings({ ...settings, heroCtaPrimary: html })}
+                                            placeholder="Button text"
+                                            minHeight="60px"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Secondary CTA Text</label>
+                                        <RichTextEditor
+                                            content={settings.heroCtaSecondary}
+                                            onChange={(html) => setSettings({ ...settings, heroCtaSecondary: html })}
+                                            placeholder="Button text"
+                                            minHeight="60px"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Trust Bar */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Trust Bar</h4>
+                            <div className="pl-4 border-l-2 border-neutral-800">
+                                <label className="block text-sm font-bold text-white mb-2">Trust Bar Text</label>
                                 <RichTextEditor
-                                    content={settings.heroTitle}
-                                    onChange={(html) => setSettings({ ...settings, heroTitle: html })}
-                                    placeholder="Main headline for hero section"
+                                    content={settings.trustBarText}
+                                    onChange={(html) => setSettings({ ...settings, trustBarText: html })}
+                                    placeholder="e.g., Trusted by 50+ global developers"
                                     minHeight="80px"
                                 />
                             </div>
+                        </div>
 
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Hero Subtitle</label>
-                                <RichTextEditor
-                                    content={settings.heroSubtitle}
-                                    onChange={(html) => setSettings({ ...settings, heroSubtitle: html })}
-                                    placeholder="Compelling subtitle for hero section"
-                                    minHeight="120px"
-                                />
+                        {/* Services Overview */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Services Overview Section</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.homeServicesTitle || ''}
+                                            onChange={e => setSettings({ ...settings, homeServicesTitle: e.target.value })}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Section Subtitle</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.homeServicesSubtitle || ''}
+                                            onChange={e => setSettings({ ...settings, homeServicesSubtitle: e.target.value })}
+                                        />
+                                    </div>
+                                </div>
                             </div>
+                        </div>
 
-                            <div className="grid grid-cols-2 gap-4">
+                        {/* About Summary */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">About Summary Section</h4>
+                            <div className="space-y-6 pl-4 border-l-2 border-neutral-800">
                                 <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Primary CTA Text</label>
+                                    <label className="block text-sm font-bold text-white mb-2">Section Title</label>
                                     <RichTextEditor
-                                        content={settings.heroCtaPrimary}
-                                        onChange={(html) => setSettings({ ...settings, heroCtaPrimary: html })}
-                                        placeholder="Button text"
+                                        content={settings.aboutTitle}
+                                        onChange={(html) => setSettings({ ...settings, aboutTitle: html })}
+                                        placeholder="Section title"
+                                        minHeight="80px"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">About Description</label>
+                                    <RichTextEditor
+                                        content={settings.aboutDescription}
+                                        onChange={(html) => setSettings({ ...settings, aboutDescription: html })}
+                                        placeholder="Why choose Sinbadnet..."
+                                        minHeight="150px"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Process */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">"How We Work" Section</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.processTitle || ''}
+                                            onChange={e => setSettings({ ...settings, processTitle: e.target.value })}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Section Subtitle</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.processSubtitle || ''}
+                                            onChange={e => setSettings({ ...settings, processSubtitle: e.target.value })}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Portfolio Preview */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Portfolio Preview Section</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Portfolio Title</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.portfolioTitle || ''}
+                                            onChange={e => setSettings({ ...settings, portfolioTitle: e.target.value })}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Portfolio Description</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.portfolioDescription || ''}
+                                            onChange={e => setSettings({ ...settings, portfolioDescription: e.target.value })}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Global CTA */}
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Global Bottom CTA</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">CTA Title</label>
+                                    <RichTextEditor
+                                        content={settings.ctaTitle}
+                                        onChange={(html) => setSettings({ ...settings, ctaTitle: html })}
                                         minHeight="60px"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Secondary CTA Text</label>
+                                    <label className="block text-sm font-bold text-white mb-2">CTA Subtitle</label>
                                     <RichTextEditor
-                                        content={settings.heroCtaSecondary}
-                                        onChange={(html) => setSettings({ ...settings, heroCtaSecondary: html })}
-                                        placeholder="Button text"
+                                        content={settings.ctaSubtitle}
+                                        onChange={(html) => setSettings({ ...settings, ctaSubtitle: html })}
                                         minHeight="60px"
+                                    />
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Button Text</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.ctaBtnText || ''}
+                                            onChange={e => setSettings({ ...settings, ctaBtnText: e.target.value })}
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Button Link</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.ctaBtnLink || ''}
+                                            onChange={e => setSettings({ ...settings, ctaBtnLink: e.target.value })}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* 2. ABOUT PAGE CONFIGURATION */}
+            {(section === 'all' || section === 'about') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">ℹ️ About Page Configuration</h3>
+                    <div className="space-y-6">
+                        <ImageUploader
+                            currentImageUrl={settings.aboutHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, aboutHeroImage: url })}
+                            folder="page-headers"
+                            label="About Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+                        <div className="p-4 bg-neutral-800/30 rounded-lg">
+                            <p className="text-neutral-400 text-sm">Note: The main content of the About page is currently static or shared with the Home page 'About Summary' section.</p>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* 3. SERVICES PAGE CONFIGURATION */}
+            {(section === 'all' || section === 'services') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🛠️ Services Page Configuration</h3>
+
+                    <div className="space-y-8">
+                        <ImageUploader
+                            currentImageUrl={settings.servicesHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, servicesHeroImage: url })}
+                            folder="page-headers"
+                            label="Services Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Hero Content</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Page Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.servicesTitle || ''}
+                                        onChange={e => setSettings({ ...settings, servicesTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Page Description</label>
+                                    <RichTextEditor
+                                        content={settings.servicesDescription}
+                                        onChange={(html) => setSettings({ ...settings, servicesDescription: html })}
+                                        placeholder="Services hero description..."
+                                        minHeight="100px"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Engagement Models</h4>
+                            <div className="pl-4 border-l-2 border-neutral-800">
+                                <label className="block text-sm font-bold text-white mb-2">Section Title</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.engagementTitle || ''}
+                                    onChange={e => setSettings({ ...settings, engagementTitle: e.target.value })}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
+                            <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Services Bottom CTA</h4>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">CTA Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.servicesCtaTitle || ''}
+                                        onChange={e => setSettings({ ...settings, servicesCtaTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">CTA Button Text</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.servicesCtaBtnText || ''}
+                                        onChange={e => setSettings({ ...settings, servicesCtaBtnText: e.target.value })}
+                                    />
+                                </div>
+                                <div className="col-span-2">
+                                    <label className="block text-sm font-bold text-white mb-2">CTA Subtitle</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.servicesCtaSubtitle || ''}
+                                        onChange={e => setSettings({ ...settings, servicesCtaSubtitle: e.target.value })}
                                     />
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            )}
 
-                    {/* Trust Bar */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Trust Bar</h4>
-                        <div className="pl-4 border-l-2 border-neutral-800">
-                            <label className="block text-sm font-bold text-white mb-2">Trust Bar Text</label>
+            {/* 4. PORTFOLIO PAGE CONFIGURATION */}
+            {(section === 'all' || section === 'portfolio') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">📂 Portfolio Page Configuration</h3>
+                    <div className="space-y-6">
+                        <ImageUploader
+                            currentImageUrl={settings.caseStudiesHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, caseStudiesHeroImage: url })}
+                            folder="page-headers"
+                            label="Portfolio (Case Studies) Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* 5. COMPANY PROFILE CONFIGURATION */}
+            {(section === 'all' || section === 'company-profile') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🏢 Company Profile Configuration</h3>
+                    <div className="space-y-6">
+                        <ImageUploader
+                            currentImageUrl={settings.companyProfileHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, companyProfileHeroImage: url })}
+                            folder="page-headers"
+                            label="Company Profile Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+                        <div className="p-4 bg-neutral-800/30 rounded-lg border border-neutral-800">
+                            <FileUploader
+                                currentFileUrl={settings.companyProfilePdf}
+                                onFileUploaded={(url) => setSettings({ ...settings, companyProfilePdf: url })}
+                                folder="documents"
+                                label="Company Profile Document (PDF)"
+                                sizeHint="This file will be downloadable from the Company Profile page. Max 10MB."
+                                accept=".pdf"
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* 6. CONTACT PAGE CONFIGURATION */}
+            {(section === 'all' || section === 'contact') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">📞 Contact Page Configuration</h3>
+
+                    <div className="space-y-8">
+                        <ImageUploader
+                            currentImageUrl={settings.contactHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, contactHeroImage: url })}
+                            folder="page-headers"
+                            label="Contact Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+
+                        <div>
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Page Content</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Main Headline</label>
+                                    <RichTextEditor
+                                        content={settings.contactTitle}
+                                        onChange={(html) => setSettings({ ...settings, contactTitle: html })}
+                                        placeholder="Contact page headline"
+                                        minHeight="80px"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Introduction Text</label>
+                                    <RichTextEditor
+                                        content={settings.contactDescription}
+                                        onChange={(html) => setSettings({ ...settings, contactDescription: html })}
+                                        placeholder="Contact page intro..."
+                                        minHeight="100px"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Physical Address</label>
+                                    <RichTextEditor
+                                        content={settings.contactAddress}
+                                        onChange={(html) => setSettings({ ...settings, contactAddress: html })}
+                                        placeholder="Office address..."
+                                        minHeight="100px"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* 7. CAREERS PAGE CONFIGURATION */}
+            {(section === 'all' || section === 'careers') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">💼 Careers Page Configuration</h3>
+                    <div className="space-y-6">
+                        <ImageUploader
+                            currentImageUrl={settings.careersHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
+                            folder="page-headers"
+                            label="Careers Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* 8. GLOBAL SETTINGS (Nav, Footer, Socials) */}
+            {(section === 'all' || section === 'global') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🌍 Global Settings (Nav & Footer)</h3>
+
+                    {/* Navigation CTA */}
+                    <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
+                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.navCtaText || ''}
+                                    onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.navCtaLink || ''}
+                                    onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="space-y-6">
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
                             <RichTextEditor
-                                content={settings.trustBarText}
-                                onChange={(html) => setSettings({ ...settings, trustBarText: html })}
-                                placeholder="e.g., Trusted by 50+ global developers"
+                                content={settings.footerTagline}
+                                onChange={(html) => setSettings({ ...settings, footerTagline: html })}
+                                placeholder="Footer catchy phrase"
                                 minHeight="80px"
                             />
                         </div>
-                    </div>
 
-                    {/* Services Overview */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Services Overview Section</h4>
-                        <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Section Title</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.homeServicesTitle || ''}
-                                        onChange={e => setSettings({ ...settings, homeServicesTitle: e.target.value })}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Section Subtitle</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.homeServicesSubtitle || ''}
-                                        onChange={e => setSettings({ ...settings, homeServicesSubtitle: e.target.value })}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* About Summary */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">About Summary Section</h4>
-                        <div className="space-y-6 pl-4 border-l-2 border-neutral-800">
+                        <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-bold text-white mb-2">Section Title</label>
-                                <RichTextEditor
-                                    content={settings.aboutTitle}
-                                    onChange={(html) => setSettings({ ...settings, aboutTitle: html })}
-                                    placeholder="Section title"
-                                    minHeight="80px"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">About Description</label>
-                                <RichTextEditor
-                                    content={settings.aboutDescription}
-                                    onChange={(html) => setSettings({ ...settings, aboutDescription: html })}
-                                    placeholder="Why choose Sinbadnet..."
-                                    minHeight="150px"
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Process */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">"How We Work" Section</h4>
-                        <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Section Title</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.processTitle || ''}
-                                        onChange={e => setSettings({ ...settings, processTitle: e.target.value })}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Section Subtitle</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.processSubtitle || ''}
-                                        onChange={e => setSettings({ ...settings, processSubtitle: e.target.value })}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Portfolio Preview */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Portfolio Preview Section</h4>
-                        <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Portfolio Title</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.portfolioTitle || ''}
-                                        onChange={e => setSettings({ ...settings, portfolioTitle: e.target.value })}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Portfolio Description</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.portfolioDescription || ''}
-                                        onChange={e => setSettings({ ...settings, portfolioDescription: e.target.value })}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Global CTA */}
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Global Bottom CTA</h4>
-                        <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">CTA Title</label>
-                                <RichTextEditor
-                                    content={settings.ctaTitle}
-                                    onChange={(html) => setSettings({ ...settings, ctaTitle: html })}
-                                    minHeight="60px"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">CTA Subtitle</label>
-                                <RichTextEditor
-                                    content={settings.ctaSubtitle}
-                                    onChange={(html) => setSettings({ ...settings, ctaSubtitle: html })}
-                                    minHeight="60px"
-                                />
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Button Text</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.ctaBtnText || ''}
-                                        onChange={e => setSettings({ ...settings, ctaBtnText: e.target.value })}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Button Link</label>
-                                    <input
-                                        className={inputClasses}
-                                        value={settings.ctaBtnLink || ''}
-                                        onChange={e => setSettings({ ...settings, ctaBtnLink: e.target.value })}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* 2. ABOUT PAGE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">ℹ️ About Page Configuration</h3>
-                <div className="space-y-6">
-                    <ImageUploader
-                        currentImageUrl={settings.aboutHeroImage}
-                        onImageUploaded={(url) => setSettings({ ...settings, aboutHeroImage: url })}
-                        folder="page-headers"
-                        label="About Page Hero Image"
-                        sizeHint="Recommended: 1920x600px, Max 1MB"
-                    />
-                    <div className="p-4 bg-neutral-800/30 rounded-lg">
-                        <p className="text-neutral-400 text-sm">Note: The main content of the About page is currently static or shared with the Home page 'About Summary' section.</p>
-                    </div>
-                </div>
-            </div>
-
-            {/* 3. SERVICES PAGE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🛠️ Services Page Configuration</h3>
-
-                <div className="space-y-8">
-                    <ImageUploader
-                        currentImageUrl={settings.servicesHeroImage}
-                        onImageUploaded={(url) => setSettings({ ...settings, servicesHeroImage: url })}
-                        folder="page-headers"
-                        label="Services Page Hero Image"
-                        sizeHint="Recommended: 1920x600px, Max 1MB"
-                    />
-
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Hero Content</h4>
-                        <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Page Title</label>
+                                <label className="block text-sm font-bold text-white mb-2">Public Email</label>
                                 <input
+                                    type="email"
                                     className={inputClasses}
-                                    value={settings.servicesTitle || ''}
-                                    onChange={e => setSettings({ ...settings, servicesTitle: e.target.value })}
+                                    value={settings.footerEmail}
+                                    onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-bold text-white mb-2">Page Description</label>
-                                <RichTextEditor
-                                    content={settings.servicesDescription}
-                                    onChange={(html) => setSettings({ ...settings, servicesDescription: html })}
-                                    placeholder="Services hero description..."
-                                    minHeight="100px"
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Engagement Models</h4>
-                        <div className="pl-4 border-l-2 border-neutral-800">
-                            <label className="block text-sm font-bold text-white mb-2">Section Title</label>
-                            <input
-                                className={inputClasses}
-                                value={settings.engagementTitle || ''}
-                                onChange={e => setSettings({ ...settings, engagementTitle: e.target.value })}
-                            />
-                        </div>
-                    </div>
-
-                    <div className="p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
-                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Services Bottom CTA</h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">CTA Title</label>
+                                <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
                                 <input
+                                    type="tel"
                                     className={inputClasses}
-                                    value={settings.servicesCtaTitle || ''}
-                                    onChange={e => setSettings({ ...settings, servicesCtaTitle: e.target.value })}
+                                    value={settings.footerPhone}
+                                    onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
                                 />
                             </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-bold text-white mb-2">CTA Button Text</label>
+                                <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
                                 <input
+                                    type="url"
                                     className={inputClasses}
-                                    value={settings.servicesCtaBtnText || ''}
-                                    onChange={e => setSettings({ ...settings, servicesCtaBtnText: e.target.value })}
+                                    value={settings.footerLinkedIn || ''}
+                                    onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
+                                    placeholder="https://..."
                                 />
                             </div>
-                            <div className="col-span-2">
-                                <label className="block text-sm font-bold text-white mb-2">CTA Subtitle</label>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
                                 <input
+                                    type="url"
                                     className={inputClasses}
-                                    value={settings.servicesCtaSubtitle || ''}
-                                    onChange={e => setSettings({ ...settings, servicesCtaSubtitle: e.target.value })}
+                                    value={settings.footerTwitter || ''}
+                                    onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
+                                    placeholder="https://..."
                                 />
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            {/* 4. PORTFOLIO PAGE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">📂 Portfolio Page Configuration</h3>
-                <div className="space-y-6">
-                    <ImageUploader
-                        currentImageUrl={settings.caseStudiesHeroImage}
-                        onImageUploaded={(url) => setSettings({ ...settings, caseStudiesHeroImage: url })}
-                        folder="page-headers"
-                        label="Portfolio (Case Studies) Page Hero Image"
-                        sizeHint="Recommended: 1920x600px, Max 1MB"
-                    />
-                </div>
-            </div>
-
-            {/* 5. COMPANY PROFILE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🏢 Company Profile Configuration</h3>
-                <div className="space-y-6">
-                    <ImageUploader
-                        currentImageUrl={settings.companyProfileHeroImage}
-                        onImageUploaded={(url) => setSettings({ ...settings, companyProfileHeroImage: url })}
-                        folder="page-headers"
-                        label="Company Profile Page Hero Image"
-                        sizeHint="Recommended: 1920x600px, Max 1MB"
-                    />
-                </div>
-            </div>
-
-            {/* 6. CONTACT PAGE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">📞 Contact Page Configuration</h3>
-
-                <div className="space-y-8">
-                    <ImageUploader
-                        currentImageUrl={settings.contactHeroImage}
-                        onImageUploaded={(url) => setSettings({ ...settings, contactHeroImage: url })}
-                        folder="page-headers"
-                        label="Contact Page Hero Image"
-                        sizeHint="Recommended: 1920x600px, Max 1MB"
-                    />
-
-                    <div>
-                        <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Page Content</h4>
-                        <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Main Headline</label>
-                                <RichTextEditor
-                                    content={settings.contactTitle}
-                                    onChange={(html) => setSettings({ ...settings, contactTitle: html })}
-                                    placeholder="Contact page headline"
-                                    minHeight="80px"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Introduction Text</label>
-                                <RichTextEditor
-                                    content={settings.contactDescription}
-                                    onChange={(html) => setSettings({ ...settings, contactDescription: html })}
-                                    placeholder="Contact page intro..."
-                                    minHeight="100px"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Physical Address</label>
-                                <RichTextEditor
-                                    content={settings.contactAddress}
-                                    onChange={(html) => setSettings({ ...settings, contactAddress: html })}
-                                    placeholder="Office address..."
-                                    minHeight="100px"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* 7. CAREERS PAGE CONFIGURATION */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">💼 Careers Page Configuration</h3>
-                <div className="space-y-6">
-                    <ImageUploader
-                        currentImageUrl={settings.careersHeroImage}
-                        onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
-                        folder="page-headers"
-                        label="Careers Page Hero Image"
-                        sizeHint="Recommended: 1920x600px, Max 1MB"
-                    />
-                </div>
-            </div>
-
-            {/* 8. GLOBAL SETTINGS (Nav, Footer, Socials) */}
-            <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🌍 Global Settings (Nav & Footer)</h3>
-
-                {/* Navigation CTA */}
-                <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
-                    <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
-                    <div className="grid grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
-                            <input
-                                className={inputClasses}
-                                value={settings.navCtaText || ''}
-                                onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
-                            <input
-                                className={inputClasses}
-                                value={settings.navCtaLink || ''}
-                                onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
-                            />
-                        </div>
-                    </div>
-                </div>
-
-                <div className="space-y-6">
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
-                        <RichTextEditor
-                            content={settings.footerTagline}
-                            onChange={(html) => setSettings({ ...settings, footerTagline: html })}
-                            placeholder="Footer catchy phrase"
-                            minHeight="80px"
-                        />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">Public Email</label>
-                            <input
-                                type="email"
-                                className={inputClasses}
-                                value={settings.footerEmail}
-                                onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
-                            <input
-                                type="tel"
-                                className={inputClasses}
-                                value={settings.footerPhone}
-                                onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
-                            />
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
-                            <input
-                                type="url"
-                                className={inputClasses}
-                                value={settings.footerLinkedIn || ''}
-                                onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
-                                placeholder="https://..."
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
-                            <input
-                                type="url"
-                                className={inputClasses}
-                                value={settings.footerTwitter || ''}
-                                onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
-                                placeholder="https://..."
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
+            )}
 
             {/* Save Button */}
             <div className="sticky bottom-4 z-50">
