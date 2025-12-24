@@ -36,9 +36,9 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
 
                 {/* Partner Logos Grid */}
                 {partners && partners.length > 0 && (
-                    <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-75 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div className="flex flex-wrap justify-center items-center gap-x-16 gap-y-10">
                         {partners.map((partner) => (
-                            <div key={partner.id} className="relative h-12 w-32 md:h-16 md:w-40 transition-transform hover:scale-105">
+                            <div key={partner.id} className="relative h-20 w-40 md:h-24 md:w-52 transition-transform hover:scale-105">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                     src={partner.logo}
