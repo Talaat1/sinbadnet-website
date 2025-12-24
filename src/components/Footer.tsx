@@ -100,10 +100,10 @@ export default function Footer() {
                                 <Mail size={18} className="text-primary-500" />
                                 <div dangerouslySetInnerHTML={{ __html: settings?.footerEmail || 'hello@sinbadnet.com' }} />
                             </li>
-                            <li className="flex items-start gap-3 text-neutral-400 text-lg">
-                                <MapPin size={18} className="text-primary-500 mt-1" />
+                            <li className="flex items-start gap-4 text-neutral-400 text-lg">
+                                <MapPin size={20} className="text-primary-500 shrink-0 mt-1" />
                                 <div
-                                    className="whitespace-pre-line leading-snug rendered-html text-neutral-400"
+                                    className="whitespace-pre-line leading-relaxed rendered-html text-neutral-400"
                                     dangerouslySetInnerHTML={{ __html: settings?.contactAddress || 'Dubai Media City\nDubai, UAE' }}
                                 />
                             </li>

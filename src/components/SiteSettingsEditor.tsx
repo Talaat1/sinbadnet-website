@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { getSiteSettings, updateSiteSettings, SiteSettings } from '@/lib/siteSettings';
+import { useAuth } from '@/contexts/AuthContext';
 import { Save, Loader2 } from 'lucide-react';
 import ImageUploader from './ImageUploader';
 import FileUploader from './FileUploader';
@@ -15,6 +16,8 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
     const [settings, setSettings] = useState<SiteSettings | null>(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
+
+    const { user } = useAuth();
 
     useEffect(() => {
         loadSettings();
@@ -33,8 +36,21 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
         setSaving(true);
         try {
             await updateSiteSettings(settings);
+
+            // Log the action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    'UPDATE_SETTINGS',
+                    `Updated site settings for section: ${section}`,
+                    { section }
+                );
+            }
+
             alert('✅ Settings saved successfully!');
         } catch (err) {
+            console.error(err);
             alert('❌ Failed to save settings');
         } finally {
             setSaving(false);

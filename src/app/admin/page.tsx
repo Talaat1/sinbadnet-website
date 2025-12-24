@@ -46,7 +46,8 @@ import {
     Building2,
     Phone,
     Globe,
-    Monitor
+    Monitor,
+    Activity
 } from 'lucide-react';
 
 type TabType = 'dashboard' | 'home-settings' | 'about-settings' | 'services' | 'case-studies' | 'company-profile-settings' | 'careers' | 'contact-settings' | 'global-settings' | 'settings';
@@ -207,7 +208,18 @@ export default function AdminDashboard() {
                         ))}
                     </nav>
 
-                    <div className="p-4 border-t border-neutral-800 mt-auto">
+                    {/* Audit Logs (Super Admin Only) */}
+                    {user?.email === 'mat@sinbadnet.com' && (
+                        <button
+                            onClick={() => window.open('/admin/audit-logs', '_blank')}
+                            className="w-full flex items-center space-x-3 px-6 py-4 text-neutral-400 hover:bg-white/5 hover:text-white transition-colors border-l-4 border-transparent hover:border-red-500"
+                        >
+                            <Activity size={20} />
+                            <span className="font-medium">Audit Logs</span>
+                        </button>
+                    )}
+
+                    <div className="pt-8 mt-8 border-t border-white/5 px-6">
                         <div className="flex items-center space-x-3 px-4 py-3 text-neutral-400">
                             <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold text-xs">
                                 {user?.email?.[0].toUpperCase()}
