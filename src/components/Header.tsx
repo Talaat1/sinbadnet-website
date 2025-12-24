@@ -11,7 +11,13 @@ export default function Header() {
     const [ctaText, setCtaText] = useState('Request a Proposal');
     const [ctaLink, setCtaLink] = useState('/contact');
 
-    const [navLinks, setNavLinks] = useState(navigation);
+    interface NavItem {
+        name: string;
+        href: string;
+        target?: string;
+    }
+
+    const [navLinks, setNavLinks] = useState<NavItem[]>(navigation);
 
     useEffect(() => {
         const fetchSettings = async () => {
