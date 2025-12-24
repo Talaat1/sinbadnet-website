@@ -35,10 +35,11 @@ export default async function CaseStudiesPage() {
                 )}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Portfolio</h1>
-                        <p className="text-xl text-neutral-300 leading-relaxed font-medium">
-                            Real challenges. Real results. From scaling RPGs in the Gulf to managing crisis ops for major shooters.
-                        </p>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">{settings?.portfolioTitle || 'Portfolio'}</h1>
+                        <div
+                            className="text-xl text-neutral-300 leading-relaxed font-medium rendered-html"
+                            dangerouslySetInnerHTML={{ __html: settings?.portfolioDescription || 'Real challenges. Real results. From scaling RPGs in the Gulf to managing crisis ops for major shooters.' }}
+                        />
                     </div>
                 </div>
             </section>

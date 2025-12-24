@@ -658,6 +658,30 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                             label="Portfolio (Case Studies) Page Hero Image"
                             sizeHint="Recommended: 1920x600px, Max 1MB"
                         />
+
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Header Content</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Page Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.portfolioTitle || ''}
+                                        onChange={e => setSettings({ ...settings, portfolioTitle: e.target.value })}
+                                        placeholder="e.g. Portfolio"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Description</label>
+                                    <RichTextEditor
+                                        content={settings.portfolioDescription}
+                                        onChange={(html) => setSettings({ ...settings, portfolioDescription: html })}
+                                        placeholder="Page description..."
+                                        minHeight="100px"
+                                    />
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}
