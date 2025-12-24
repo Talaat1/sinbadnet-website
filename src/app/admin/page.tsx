@@ -112,6 +112,18 @@ export default function AdminDashboard() {
             } else {
                 await createService(service as Service);
             }
+
+            // Log Action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    service.id ? 'UPDATE_SERVICE' : 'CREATE_SERVICE',
+                    `${service.id ? 'Updated' : 'Created'} service: ${service.title}`,
+                    { id: service.id, title: service.title }
+                );
+            }
+
             setEditingService(null);
             fetchData();
         } catch (err) {
@@ -123,7 +135,20 @@ export default function AdminDashboard() {
     const handleDeleteService = async (id: string) => {
         if (!confirm('Are you sure you want to delete this service?')) return;
         try {
+            const serviceToDelete = services.find(s => s.id === id);
             await deleteService(id);
+
+            // Log Action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    'DELETE_SERVICE',
+                    `Deleted service: ${serviceToDelete?.title || id}`,
+                    { id }
+                );
+            }
+
             fetchData();
         } catch (err) {
             alert('Failed to delete');
@@ -138,6 +163,18 @@ export default function AdminDashboard() {
             } else {
                 await createCaseStudy(caseStudy as CaseStudy);
             }
+
+            // Log Action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    caseStudy.id ? 'UPDATE_CASE_STUDY' : 'CREATE_CASE_STUDY',
+                    `${caseStudy.id ? 'Updated' : 'Created'} case study: ${caseStudy.title}`,
+                    { id: caseStudy.id, title: caseStudy.title }
+                );
+            }
+
             setEditingCaseStudy(null);
             fetchData();
         } catch (err) {
@@ -149,7 +186,20 @@ export default function AdminDashboard() {
     const handleDeleteCaseStudy = async (id: string) => {
         if (!confirm('Are you sure you want to delete this case study?')) return;
         try {
+            const studyToDelete = caseStudies.find(c => c.id === id);
             await deleteCaseStudy(id);
+
+            // Log Action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    'DELETE_CASE_STUDY',
+                    `Deleted case study: ${studyToDelete?.title || id}`,
+                    { id }
+                );
+            }
+
             fetchData();
         } catch (err) {
             alert('Failed to delete');
@@ -164,6 +214,18 @@ export default function AdminDashboard() {
             } else {
                 await createVacancy(vacancy as Vacancy);
             }
+
+            // Log Action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    vacancy.id ? 'UPDATE_VACANCY' : 'CREATE_VACANCY',
+                    `${vacancy.id ? 'Updated' : 'Created'} vacancy: ${vacancy.title}`,
+                    { id: vacancy.id, title: vacancy.title }
+                );
+            }
+
             setEditingVacancy(null);
             fetchData();
         } catch (err) {
@@ -175,7 +237,20 @@ export default function AdminDashboard() {
     const handleDeleteVacancy = async (id: string) => {
         if (!confirm('Are you sure you want to delete this vacancy?')) return;
         try {
+            const vacancyToDelete = vacancies.find(v => v.id === id);
             await deleteVacancy(id);
+
+            // Log Action
+            if (user?.email) {
+                const { logAdminAction } = await import('@/lib/logging');
+                await logAdminAction(
+                    user.email,
+                    'DELETE_VACANCY',
+                    `Deleted vacancy: ${vacancyToDelete?.title || id}`,
+                    { id }
+                );
+            }
+
             fetchData();
         } catch (err) {
             alert('Failed to delete');
