@@ -70,42 +70,42 @@ export default async function ServiceDetailPage({ params }: Props) {
             </section>
 
             {/* Main Content */}
-            <section className="py-20 bg-white">
+            <section className="py-20 bg-white dark:bg-neutral-950 transition-colors">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
                         {/* Left Column: What We Do & Deliverables */}
                         <div className="lg:col-span-8">
-                            <h2 className="text-2xl font-bold text-neutral-900 mb-6">What We Do</h2>
+                            <h2 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6">What We Do</h2>
                             <div
-                                className="text-lg text-neutral-600 mb-12 leading-relaxed"
+                                className="text-lg text-neutral-600 dark:text-neutral-300 mb-12 leading-relaxed"
                                 dangerouslySetInnerHTML={{ __html: service.focus || '' }}
                             />
 
-                            <div className="bg-neutral-50 rounded-xl p-8 mb-12 border border-neutral-100">
-                                <h3 className="text-xl font-bold text-neutral-900 mb-6">Key Deliverables</h3>
+                            <div className="bg-neutral-50 dark:bg-neutral-900 rounded-xl p-8 mb-12 border border-neutral-100 dark:border-neutral-800">
+                                <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-6">Key Deliverables</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {service.deliverables?.map((item: string, idx: number) => (
                                         <div key={idx} className="flex items-start">
                                             <CheckCircle2 className="text-primary-600 mt-1 mr-3 flex-shrink-0" size={20} />
-                                            <div className="text-neutral-700 font-medium whitespace-nowrap" dangerouslySetInnerHTML={{ __html: item || '' }} />
+                                            <div className="text-neutral-700 dark:text-neutral-300 font-medium whitespace-nowrap" dangerouslySetInnerHTML={{ __html: item || '' }} />
                                         </div>
                                     ))}
                                 </div>
                             </div>
 
-                            <h2 className="text-2xl font-bold text-neutral-900 mb-8">How We Work</h2>
+                            <h2 className="text-2xl font-bold text-neutral-900 dark:text-white mb-8">How We Work</h2>
                             <div className="space-y-8">
                                 {service.process?.map((step: any, idx: number) => (
                                     <div key={idx} className="flex">
                                         <div className="flex-shrink-0 mr-6">
-                                            <div className="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-sm">
+                                            <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 flex items-center justify-center font-bold text-sm">
                                                 {idx + 1}
                                             </div>
                                         </div>
                                         <div>
-                                            <h4 className="text-lg font-bold text-neutral-900 mb-2" dangerouslySetInnerHTML={{ __html: step.title || '' }} />
-                                            <div className="text-neutral-600" dangerouslySetInnerHTML={{ __html: step.desc || '' }} />
+                                            <h4 className="text-lg font-bold text-neutral-900 dark:text-white mb-2" dangerouslySetInnerHTML={{ __html: step.title || '' }} />
+                                            <div className="text-neutral-600 dark:text-neutral-400" dangerouslySetInnerHTML={{ __html: step.desc || '' }} />
                                         </div>
                                     </div>
                                 ))}
