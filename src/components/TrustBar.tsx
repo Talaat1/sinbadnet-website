@@ -45,17 +45,22 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                     <>
                         {/* Mobile: Auto-scrolling Marquee */}
                         <div
-                            className="md:hidden relative w-full overflow-hidden"
+                            className={`md:hidden relative w-full ${isPaused ? 'overflow-x-auto' : 'overflow-hidden'}`}
                             onMouseEnter={() => setIsPaused(true)}
                             onMouseLeave={() => setIsPaused(false)}
                             onTouchStart={() => setIsPaused(true)}
                             onTouchEnd={() => setIsPaused(false)}
+                            style={{
+                                scrollbarWidth: 'thin',
+                                scrollbarColor: isPaused ? '#a3a3a3 transparent' : 'transparent transparent'
+                            }}
                         >
                             <div
-                                className={`flex gap-12 ${isPaused ? 'overflow-x-auto' : ''}`}
+                                className="flex gap-12"
                                 style={{
-                                    animation: isPaused ? 'none' : 'scroll-marquee 30s linear infinite',
-                                    width: 'fit-content'
+                                    width: 'fit-content',
+                                    animation: 'scroll-marquee 30s linear infinite',
+                                    animationPlayState: isPaused ? 'paused' : 'running'
                                 }}
                             >
                                 {/* Duplicate items for seamless infinite scroll */}
