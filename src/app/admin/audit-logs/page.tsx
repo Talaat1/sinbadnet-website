@@ -62,13 +62,37 @@ export default function AuditLogsPage() {
         try {
             console.log('Reverting action:', log.action, 'with data:', log.previousData);
 
+            // Helper to extract "before" values from granular format
+            const extractBeforeValues = (data: any) => {
+                const isNewFormat = Object.values(data).some((v: any) =>
+                    v && typeof v === 'object' && 'before' in v && 'after' in v
+                );
+
+                if (isNewFormat) {
+                    const beforeValues: Record<string, any> = {};
+                    Object.entries(data).forEach(([key, value]: [string, any]) => {
+                        if (value && typeof value === 'object' && 'before' in value) {
+                            beforeValues[key] = value.before;
+                        }
+                    });
+                    return beforeValues;
+                } else {
+                    // Old format: use as-is
+                    return data;
+                }
+            };
+
             if (log.action === 'UPDATE_SETTINGS') {
                 if (log.previousData) {
-                    await updateSiteSettings(log.previousData);
+                    const beforeValues = extractBeforeValues(log.previousData);
+                    await updateSiteSettings(beforeValues);
                 }
             }
             else if (log.action === 'UPDATE_SERVICE') {
-                if (log.previousData) await updateService(log.metadata.id, log.previousData);
+                if (log.previousData) {
+                    const beforeValues = extractBeforeValues(log.previousData);
+                    await updateService(log.metadata.id, beforeValues);
+                }
             }
             else if (log.action === 'CREATE_SERVICE') {
                 // Undo Create = Delete
@@ -76,15 +100,15 @@ export default function AuditLogsPage() {
             }
             else if (log.action === 'DELETE_SERVICE') {
                 // Undo Delete = Create (Restore)
-                // Note: creating a new doc gets a new ID, but we can try to force ID if we used setDoc, 
-                // but our createService uses addDoc. Ideally we recreate it. The ID will change effectively, 
-                // but the content is restored.
                 if (log.previousData) await createService(log.previousData);
             }
 
             // Case Studies
             else if (log.action === 'UPDATE_CASE_STUDY') {
-                if (log.previousData) await updateCaseStudy(log.metadata.id, log.previousData);
+                if (log.previousData) {
+                    const beforeValues = extractBeforeValues(log.previousData);
+                    await updateCaseStudy(log.metadata.id, beforeValues);
+                }
             }
             else if (log.action === 'CREATE_CASE_STUDY') {
                 if (log.metadata.id) await deleteCaseStudy(log.metadata.id);
@@ -95,7 +119,10 @@ export default function AuditLogsPage() {
 
             // Vacancies
             else if (log.action === 'UPDATE_VACANCY') {
-                if (log.previousData) await updateVacancy(log.metadata.id, log.previousData);
+                if (log.previousData) {
+                    const beforeValues = extractBeforeValues(log.previousData);
+                    await updateVacancy(log.metadata.id, beforeValues);
+                }
             }
             else if (log.action === 'CREATE_VACANCY') {
                 if (log.metadata.id) await deleteVacancy(log.metadata.id);
@@ -105,16 +132,13 @@ export default function AuditLogsPage() {
             }
 
             alert('✅ Change reverted successfully!');
-            // Ideally we'd log the "Undo" action itself, but let's keep it simple for now or self-log via the respective handlers if they were called via UI. 
-            // Here we called API directly, so it won't be logged unless we add logging here.
-            // Let's assume the Revert itself is its own record.
 
         } catch (err) {
             console.error('Revert failed:', err);
             alert('❌ Failed to revert changes.');
         } finally {
             setReverting(null);
-            fetchLogs(); // Refresh to show potential new logs (if we eventually log reverts) or just to ensure state
+            fetchLogs();
         }
     };
 
@@ -236,8 +260,8 @@ export default function AuditLogsPage() {
 
                                                                 const formatValue = (val: any) => {
                                                                     if (val === null || val === undefined) return '(empty)';
-                                                                    if (typeof val === 'string' && val.length > 40)
-                                                                        return val.substring(0, 40).replace(/<[^>]*>/g, '') + '...';
+                                                                    if (typeof val === 'string')
+                                                                        return val.replace(/<[^>]*>/g, ''); // Remove HTML, show full text
                                                                     if (typeof val === 'object')
                                                                         return `[${Array.isArray(val) ? val.length + ' items' : 'Object'}]`;
                                                                     return String(val);

@@ -36,19 +36,39 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
 
                 {/* Partner Logos Grid */}
                 {partners && partners.length > 0 && (
-                    <div className="flex flex-wrap justify-center items-center gap-x-16 gap-y-10">
-                        {partners.map((partner) => (
-                            <div key={partner.id} className="relative h-20 w-40 md:h-24 md:w-52 transition-transform hover:scale-105">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={partner.logo}
-                                    alt={partner.name}
-                                    title={partner.name}
-                                    className="w-full h-full object-contain"
-                                />
+                    <>
+                        {/* Mobile: Horizontal Scroll */}
+                        <div className="md:hidden overflow-x-auto scrollbar-hide">
+                            <div className="flex gap-12 px-4" style={{ width: 'max-content' }}>
+                                {partners.map((partner) => (
+                                    <div key={partner.id} className="relative h-16 w-32 flex-shrink-0 transition-transform hover:scale-105">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={partner.logo}
+                                            alt={partner.name}
+                                            title={partner.name}
+                                            className="w-full h-full object-contain"
+                                        />
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
+                        </div>
+
+                        {/* Desktop: Grid */}
+                        <div className="hidden md:flex flex-wrap justify-center items-center gap-x-16 gap-y-10">
+                            {partners.map((partner) => (
+                                <div key={partner.id} className="relative h-20 w-40 md:h-24 md:w-52 transition-transform hover:scale-105">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                        src={partner.logo}
+                                        alt={partner.name}
+                                        title={partner.name}
+                                        className="w-full h-full object-contain"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </>
                 )}
             </div>
         </div>
