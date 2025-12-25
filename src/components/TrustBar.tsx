@@ -1,3 +1,5 @@
+'use client';
+
 interface TrustBarProps {
     text?: string;
     partners?: { id: string; name: string; logo: string }[];
