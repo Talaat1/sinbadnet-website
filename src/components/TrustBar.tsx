@@ -45,22 +45,22 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                     <>
                         {/* Mobile: Auto-scrolling Marquee */}
                         <div
-                            className={`md:hidden relative w-full ${isPaused ? 'overflow-x-auto scrollbar-hide' : 'overflow-hidden'}`}
+                            className={`md:hidden relative w-full marquee-container ${isPaused ? 'overflow-x-auto' : 'overflow-hidden'}`}
                             onMouseEnter={() => setIsPaused(true)}
                             onMouseLeave={() => setIsPaused(false)}
                             onTouchStart={() => setIsPaused(true)}
                             onTouchEnd={() => setIsPaused(false)}
                         >
                             <div
-                                className="flex gap-12"
+                                className="flex gap-12 px-4"
                                 style={{
                                     width: 'fit-content',
                                     animation: 'scroll-marquee 30s linear infinite',
                                     animationPlayState: isPaused ? 'paused' : 'running'
                                 }}
                             >
-                                {/* Duplicate items for seamless infinite scroll */}
-                                {[...partners, ...partners].map((partner, idx) => (
+                                {/* Triple items for seamless infinite scroll */}
+                                {[...partners, ...partners, ...partners].map((partner, idx) => (
                                     <div
                                         key={`${partner.id}-${idx}`}
                                         className="relative h-16 w-32 flex-shrink-0 transition-transform hover:scale-105"
@@ -92,15 +92,24 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                             ))}
                         </div>
 
-                        {/* CSS for auto-scroll animation */}
+                        {/* CSS for auto-scroll animation and scrollbar hiding */}
                         <style jsx>{`
                             @keyframes scroll-marquee {
                                 0% {
                                     transform: translateX(0);
                                 }
                                 100% {
-                                    transform: translateX(-50%);
+                                    transform: translateX(calc(-100% / 3));
                                 }
+                            }
+
+                            .marquee-container {
+                                -ms-overflow-style: none;  /* IE and Edge */
+                                scrollbar-width: none;  /* Firefox */
+                            }
+
+                            .marquee-container::-webkit-scrollbar {
+                                display: none;  /* Chrome, Safari, Opera */
                             }
                         `}</style>
                     </>
