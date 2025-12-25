@@ -122,7 +122,7 @@ export default async function ContactPage() {
                                     type="submit"
                                     className="w-full py-5 bg-neutral-900 text-white font-bold rounded-xl hover:bg-primary-600 transition-all shadow-xl hover:scale-[1.01] active:scale-[0.99]"
                                 >
-                                    Request A Proposal
+                                    {settings.contactFormSubmitText || 'Request A Proposal'}
                                 </button>
                             </form>
                         </div>

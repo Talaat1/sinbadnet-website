@@ -137,6 +137,7 @@ export default async function Home() {
             <ProcessSteps
                 title={settings.processTitle}
                 subtitle={settings.processSubtitle}
+                steps={settings.processSteps}
             />
 
             {/* Case Studies */}

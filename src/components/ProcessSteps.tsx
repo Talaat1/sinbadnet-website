@@ -1,13 +1,16 @@
 interface ProcessStepsProps {
     title?: string;
     subtitle?: string;
+    steps?: { title: string; description: string }[];
 }
 
 export default function ProcessSteps({
     title = "How We Work",
-    subtitle = "A seamless extension of your publishing team."
+    subtitle = "A seamless extension of your publishing team.",
+    steps = []
 }: ProcessStepsProps) {
-    const steps = [
+    // Default fallback if no steps provided
+    const displaySteps = steps.length > 0 ? steps.map((s, i) => ({ ...s, number: `0${i + 1}` })) : [
         {
             number: '01',
             title: 'Discovery & Scope',
@@ -41,7 +44,7 @@ export default function ProcessSteps({
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    {steps.map((step) => (
+                    {displaySteps.map((step) => (
                         <div key={step.number} className="relative">
                             <div className="text-6xl font-black text-neutral-100 absolute -top-8 -left-2 select-none -z-10">
                                 {step.number}

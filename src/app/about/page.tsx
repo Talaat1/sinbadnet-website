@@ -35,9 +35,9 @@ export default async function AboutPage() {
                 )}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Building Bridges to MENA Gamers</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">{settings?.aboutHeroTitle || 'Building Bridges to MENA Gamers'}</h1>
                         <p className="text-xl text-neutral-300 leading-relaxed font-medium">
-                            Sinbadnet was founded to solve a simple problem: Global publishers wanted to enter the Middle East, but lacked the local expertise to do it right.
+                            {settings?.aboutHeroDescription || 'Sinbadnet was founded to solve a simple problem: Global publishers wanted to enter the Middle East, but lacked the local expertise to do it right.'}
                         </p>
                     </div>
                 </div>

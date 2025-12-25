@@ -22,6 +22,8 @@ export interface SiteSettings {
     aboutSupportItems: string[];
     aboutValuesTitle: string;
     aboutValues: { name: string; desc: string }[];
+    aboutHeroTitle: string;        // [NEW]
+    aboutHeroDescription: string;  // [NEW]
 
 
     // Footer
@@ -35,6 +37,7 @@ export interface SiteSettings {
     contactTitle: string;
     contactDescription: string;
     contactAddress: string;
+    contactFormSubmitText: string; // [NEW]
 
     // Home Page Services Section
     homeServicesTitle: string;
@@ -156,6 +159,8 @@ export function getDefaultSettings(): SiteSettings {
             { name: 'Ownership', desc: 'We treat your game like our own. If we see an issue, we flag it, even if it’s outside our scope.' },
             { name: 'Reliability', desc: 'No ghosting. No excuses. Consistent communication and reporting you can trust.' }
         ],
+        aboutHeroTitle: 'Building Bridges to MENA Gamers',
+        aboutHeroDescription: 'Sinbadnet was founded to solve a simple problem: Global publishers wanted to enter the Middle East, but lacked the local expertise to do it right.',
 
         footerTagline: 'Your trusted partner for game publishing in the MENA region.',
         footerEmail: 'contact@sinbadnet.com',
@@ -166,6 +171,7 @@ export function getDefaultSettings(): SiteSettings {
         contactTitle: "Let's Launch Your Game",
         contactDescription: "Tell us about your project. We'll build a custom proposal for your MENA strategy.",
         contactAddress: 'Dubai Media City, Building 2, Dubai, UAE',
+        contactFormSubmitText: 'Request A Proposal',
 
         // Home Page Services Section
         homeServicesTitle: 'Everything you need to launch in MENA',

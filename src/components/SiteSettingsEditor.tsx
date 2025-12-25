@@ -290,6 +290,58 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                         />
                                     </div>
                                 </div>
+
+                                {/* Dynamic Process Steps */}
+                                <div className="pt-4">
+                                    <label className="block text-sm font-bold text-white mb-4">Process Steps (Ordered)</label>
+                                    <div className="space-y-4">
+                                        {(settings.processSteps || []).map((step, index) => (
+                                            <div key={index} className="bg-neutral-800 p-4 rounded-lg space-y-3 border border-neutral-700">
+                                                <div className="flex justify-between items-center">
+                                                    <span className="text-xs font-bold text-neutral-400">Step {index + 1}</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            const newSteps = user?.email ? settings.processSteps?.filter((_, i) => i !== index) : settings.processSteps;
+                                                            setSettings({ ...settings, processSteps: newSteps || [] });
+                                                        }}
+                                                        className="text-red-500 hover:text-red-400 text-xs"
+                                                    >
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                                <input
+                                                    className={inputClasses}
+                                                    placeholder="Step Title (e.g. Discovery)"
+                                                    value={step.title}
+                                                    onChange={e => {
+                                                        const newSteps = [...(settings.processSteps || [])];
+                                                        newSteps[index] = { ...newSteps[index], title: e.target.value };
+                                                        setSettings({ ...settings, processSteps: newSteps });
+                                                    }}
+                                                />
+                                                <textarea
+                                                    className={inputClasses}
+                                                    placeholder="Step Description..."
+                                                    rows={3}
+                                                    value={step.description}
+                                                    onChange={e => {
+                                                        const newSteps = [...(settings.processSteps || [])];
+                                                        newSteps[index] = { ...newSteps[index], description: e.target.value };
+                                                        setSettings({ ...settings, processSteps: newSteps });
+                                                    }}
+                                                />
+                                            </div>
+                                        ))}
+                                        <button
+                                            type="button"
+                                            onClick={() => setSettings({ ...settings, processSteps: [...(settings.processSteps || []), { title: '', description: '' }] })}
+                                            className="w-full py-2 border-2 border-dashed border-neutral-700 text-neutral-400 rounded-lg hover:border-primary-500 hover:text-primary-500 transition-colors font-bold"
+                                        >
+                                            + Add Process Step
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -374,6 +426,30 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                             label="About Page Hero Image"
                             sizeHint="Recommended: 1920x600px, Max 1MB"
                         />
+
+                        {/* Hero Text */}
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Hero Text</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Main Headline</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutHeroTitle || ''}
+                                        onChange={e => setSettings({ ...settings, aboutHeroTitle: e.target.value })}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Subtitle</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutHeroDescription || ''}
+                                        onChange={e => setSettings({ ...settings, aboutHeroDescription: e.target.value })}
+                                        placeholder="Introduction text..."
+                                    />
+                                </div>
+                            </div>
+                        </div>
 
                         {/* Mission Section */}
                         <div className="pt-6 border-t border-neutral-800">
@@ -743,143 +819,160 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                     />
                                 </div>
 
-                                <div>
-                                    <label className="block text-sm font-bold text-white mb-2">Physical Address</label>
-                                    <RichTextEditor
-                                        content={settings.contactAddress}
-                                        onChange={(html) => setSettings({ ...settings, contactAddress: html })}
-                                        placeholder="Office address..."
-                                        minHeight="100px"
-                                    />
-                                </div>
+                                <RichTextEditor
+                                    content={settings.contactAddress}
+                                    onChange={(html) => setSettings({ ...settings, contactAddress: html })}
+                                    placeholder="Full physical address"
+                                    minHeight="80px"
+                                />
                             </div>
+
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Form Submit Button Text</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.contactFormSubmitText || ''}
+                                    onChange={e => setSettings({ ...settings, contactFormSubmitText: e.target.value })}
+                                    placeholder="e.g. Request A Proposal"
+                                />
+                            </div>
+                            placeholder="Office address..."
+                            minHeight="100px"
+                                    />
                         </div>
                     </div>
                 </div>
-            )}
+                    </div>
+                </div >
+            )
+}
 
-            {/* 7. CAREERS PAGE CONFIGURATION */}
-            {(section === 'all' || section === 'careers') && (
-                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">💼 Careers Page Configuration</h3>
-                    <div className="space-y-6">
-                        <ImageUploader
-                            currentImageUrl={settings.careersHeroImage}
-                            onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
-                            folder="page-headers"
-                            label="Careers Page Hero Image"
-                            sizeHint="Recommended: 1920x600px, Max 1MB"
+{/* 7. CAREERS PAGE CONFIGURATION */ }
+{
+    (section === 'all' || section === 'careers') && (
+        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+            <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">💼 Careers Page Configuration</h3>
+            <div className="space-y-6">
+                <ImageUploader
+                    currentImageUrl={settings.careersHeroImage}
+                    onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
+                    folder="page-headers"
+                    label="Careers Page Hero Image"
+                    sizeHint="Recommended: 1920x600px, Max 1MB"
+                />
+            </div>
+        </div>
+    )
+}
+
+{/* 8. GLOBAL SETTINGS (Nav, Footer, Socials) */ }
+{
+    (section === 'all' || section === 'global') && (
+        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+            <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🌍 Global Settings (Nav & Footer)</h3>
+
+            {/* Navigation CTA */}
+            <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
+                <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.navCtaText || ''}
+                            onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
+                        <input
+                            className={inputClasses}
+                            value={settings.navCtaLink || ''}
+                            onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
                         />
                     </div>
                 </div>
-            )}
+            </div>
 
-            {/* 8. GLOBAL SETTINGS (Nav, Footer, Socials) */}
-            {(section === 'all' || section === 'global') && (
-                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🌍 Global Settings (Nav & Footer)</h3>
+            <div className="space-y-6">
+                <div>
+                    <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
+                    <RichTextEditor
+                        content={settings.footerTagline}
+                        onChange={(html) => setSettings({ ...settings, footerTagline: html })}
+                        placeholder="Footer catchy phrase"
+                        minHeight="80px"
+                    />
+                </div>
 
-                    {/* Navigation CTA */}
-                    <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
-                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
-                                <input
-                                    className={inputClasses}
-                                    value={settings.navCtaText || ''}
-                                    onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
-                                <input
-                                    className={inputClasses}
-                                    value={settings.navCtaLink || ''}
-                                    onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
-                                />
-                            </div>
-                        </div>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Public Email</label>
+                        <input
+                            type="email"
+                            className={inputClasses}
+                            value={settings.footerEmail}
+                            onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
+                        />
                     </div>
-
-                    <div className="space-y-6">
-                        <div>
-                            <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
-                            <RichTextEditor
-                                content={settings.footerTagline}
-                                onChange={(html) => setSettings({ ...settings, footerTagline: html })}
-                                placeholder="Footer catchy phrase"
-                                minHeight="80px"
-                            />
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Public Email</label>
-                                <input
-                                    type="email"
-                                    className={inputClasses}
-                                    value={settings.footerEmail}
-                                    onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
-                                <input
-                                    type="tel"
-                                    className={inputClasses}
-                                    value={settings.footerPhone}
-                                    onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
-                                <input
-                                    type="url"
-                                    className={inputClasses}
-                                    value={settings.footerLinkedIn || ''}
-                                    onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
-                                    placeholder="https://..."
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
-                                <input
-                                    type="url"
-                                    className={inputClasses}
-                                    value={settings.footerTwitter || ''}
-                                    onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
-                                    placeholder="https://..."
-                                />
-                            </div>
-                        </div>
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
+                        <input
+                            type="tel"
+                            className={inputClasses}
+                            value={settings.footerPhone}
+                            onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
+                        />
                     </div>
                 </div>
-            )}
 
-            {/* Save Button */}
-            <div className="sticky bottom-4 z-50">
-                <button
-                    type="submit"
-                    disabled={saving}
-                    className="w-full py-4 bg-primary-600 hover:bg-primary-500 text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-colors hover:scale-[1.01] active:scale-[0.99]"
-                >
-                    {saving ? (
-                        <>
-                            <Loader2 className="animate-spin" size={20} />
-                            Saving Evolution...
-                        </>
-                    ) : (
-                        <>
-                            <Save size={22} />
-                            Save All Site Changes
-                        </>
-                    )}
-                </button>
+                <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
+                        <input
+                            type="url"
+                            className={inputClasses}
+                            value={settings.footerLinkedIn || ''}
+                            onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
+                            placeholder="https://..."
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
+                        <input
+                            type="url"
+                            className={inputClasses}
+                            value={settings.footerTwitter || ''}
+                            onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
+                            placeholder="https://..."
+                        />
+                    </div>
+                </div>
             </div>
-        </form>
+        </div>
+    )
+}
+
+{/* Save Button */ }
+<div className="sticky bottom-4 z-50">
+    <button
+        type="submit"
+        disabled={saving}
+        className="w-full py-4 bg-primary-600 hover:bg-primary-500 text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-colors hover:scale-[1.01] active:scale-[0.99]"
+    >
+        {saving ? (
+            <>
+                <Loader2 className="animate-spin" size={20} />
+                Saving Evolution...
+            </>
+        ) : (
+            <>
+                <Save size={22} />
+                Save All Site Changes
+            </>
+        )}
+    </button>
+</div>
+        </form >
     );
 }
