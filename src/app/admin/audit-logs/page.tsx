@@ -221,54 +221,130 @@ export default function AuditLogsPage() {
                                                     {log.previousData && (() => {
                                                         try {
                                                             const data = log.previousData;
-                                                            const keys = Object.keys(data).filter(k => !k.includes('At') && k !== 'id');
-                                                            const displayKeys = keys.slice(0, 3);
 
-                                                            return (
-                                                                <div className="mt-2 space-y-1">
-                                                                    {displayKeys.map(key => (
-                                                                        <div key={key} className="text-xs text-neutral-500">
-                                                                            <span className="text-neutral-400 font-medium">{key}:</span>{' '}
-                                                                            <span className="text-neutral-300">
-                                                                                {typeof data[key] === 'string' && data[key].length > 50
-                                                                                    ? data[key].substring(0, 50).replace(/<[^>]*>/g, '') + '...'
-                                                                                    : typeof data[key] === 'object'
-                                                                                        ? `[${Array.isArray(data[key]) ? data[key].length + ' items' : 'Object'}]`
-                                                                                        : String(data[key])}
-                                                                            </span>
-                                                                        </div>
-                                                                    ))}
-                                                                    {keys.length > 3 && (
-                                                                        <details className="mt-1">
-                                                                            <summary className="text-xs text-neutral-600 italic cursor-pointer hover:text-primary-400">
-                                                                                +{keys.length - 3} more fields (click to expand)
-                                                                            </summary>
-                                                                            <div className="mt-2 space-y-1 pl-2 border-l-2 border-neutral-800">
-                                                                                {keys.slice(3).map(key => (
-                                                                                    <div key={key} className="text-xs text-neutral-500">
-                                                                                        <span className="text-neutral-400 font-medium">{key}:</span>{' '}
-                                                                                        <span className="text-neutral-300">
-                                                                                            {typeof data[key] === 'string' && data[key].length > 50
-                                                                                                ? data[key].substring(0, 50).replace(/<[^>]*>/g, '') + '...'
-                                                                                                : typeof data[key] === 'object'
-                                                                                                    ? `[${Array.isArray(data[key]) ? data[key].length + ' items' : 'Object'}]`
-                                                                                                    : String(data[key])}
-                                                                                        </span>
-                                                                                    </div>
-                                                                                ))}
-                                                                            </div>
-                                                                        </details>
-                                                                    )}
-                                                                    <details className="mt-2 cursor-pointer text-xs text-neutral-500">
-                                                                        <summary className="hover:text-primary-400 transition-colors">
-                                                                            View Full JSON Snapshot
-                                                                        </summary>
-                                                                        <pre className="mt-2 p-3 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800 max-h-64 overflow-y-auto">
-                                                                            {JSON.stringify(log.previousData, null, 2)}
-                                                                        </pre>
-                                                                    </details>
-                                                                </div>
+                                                            // Check if this is the new format (before/after structure)
+                                                            const isBeforeAfterFormat = Object.values(data).some((v: any) =>
+                                                                v && typeof v === 'object' && 'before' in v && 'after' in v
                                                             );
+
+                                                            if (isBeforeAfterFormat) {
+                                                                // New format: Show before → after comparison
+                                                                const changes = Object.entries(data).filter(([_, value]) =>
+                                                                    value && typeof value === 'object' && 'before' in (value as any) && 'after' in (value as any)
+                                                                );
+                                                                const displayChanges = changes.slice(0, 3);
+
+                                                                const formatValue = (val: any) => {
+                                                                    if (val === null || val === undefined) return '(empty)';
+                                                                    if (typeof val === 'string' && val.length > 40)
+                                                                        return val.substring(0, 40).replace(/<[^>]*>/g, '') + '...';
+                                                                    if (typeof val === 'object')
+                                                                        return `[${Array.isArray(val) ? val.length + ' items' : 'Object'}]`;
+                                                                    return String(val);
+                                                                };
+
+                                                                return (
+                                                                    <div className="mt-2 space-y-2">
+                                                                        {displayChanges.map(([key, value]: [string, any]) => {
+                                                                            const before = value.before;
+                                                                            const after = value.after;
+
+                                                                            return (
+                                                                                <div key={key} className="text-xs bg-neutral-800/50 p-2 rounded border border-neutral-700">
+                                                                                    <div className="text-neutral-400 font-bold mb-1">{key}</div>
+                                                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                                                        <span className="text-red-400 line-through">{formatValue(before)}</span>
+                                                                                        <span className="text-neutral-600">→</span>
+                                                                                        <span className="text-green-400 font-medium">{formatValue(after)}</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            );
+                                                                        })}
+                                                                        {changes.length > 3 && (
+                                                                            <details className="mt-2">
+                                                                                <summary className="text-xs text-neutral-600 italic cursor-pointer hover:text-primary-400">
+                                                                                    +{changes.length - 3} more changes (click to expand)
+                                                                                </summary>
+                                                                                <div className="mt-2 space-y-2 pl-2 border-l-2 border-neutral-800">
+                                                                                    {changes.slice(3).map(([key, value]: [string, any]) => {
+                                                                                        const before = value.before;
+                                                                                        const after = value.after;
+
+                                                                                        return (
+                                                                                            <div key={key} className="text-xs bg-neutral-800/50 p-2 rounded border border-neutral-700">
+                                                                                                <div className="text-neutral-400 font-bold mb-1">{key}</div>
+                                                                                                <div className="flex items-center gap-2 flex-wrap">
+                                                                                                    <span className="text-red-400 line-through">{formatValue(before)}</span>
+                                                                                                    <span className="text-neutral-600">→</span>
+                                                                                                    <span className="text-green-400 font-medium">{formatValue(after)}</span>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        );
+                                                                                    })}
+                                                                                </div>
+                                                                            </details>
+                                                                        )}
+                                                                        <details className="mt-2 cursor-pointer text-xs text-neutral-500">
+                                                                            <summary className="hover:text-primary-400 transition-colors">
+                                                                                View Raw JSON
+                                                                            </summary>
+                                                                            <pre className="mt-2 p-3 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800 max-h-64 overflow-y-auto">
+                                                                                {JSON.stringify(log.previousData, null, 2)}
+                                                                            </pre>
+                                                                        </details>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                // Old format: Show previous data fields
+                                                                const keys = Object.keys(data).filter(k => !k.includes('At') && k !== 'id');
+                                                                const displayKeys = keys.slice(0, 3);
+
+                                                                return (
+                                                                    <div className="mt-2 space-y-1">
+                                                                        {displayKeys.map(key => (
+                                                                            <div key={key} className="text-xs text-neutral-500">
+                                                                                <span className="text-neutral-400 font-medium">{key}:</span>{' '}
+                                                                                <span className="text-neutral-300">
+                                                                                    {typeof data[key] === 'string' && data[key].length > 50
+                                                                                        ? data[key].substring(0, 50).replace(/<[^>]*>/g, '') + '...'
+                                                                                        : typeof data[key] === 'object'
+                                                                                            ? `[${Array.isArray(data[key]) ? data[key].length + ' items' : 'Object'}]`
+                                                                                            : String(data[key])}
+                                                                                </span>
+                                                                            </div>
+                                                                        ))}
+                                                                        {keys.length > 3 && (
+                                                                            <details className="mt-1">
+                                                                                <summary className="text-xs text-neutral-600 italic cursor-pointer hover:text-primary-400">
+                                                                                    +{keys.length - 3} more fields (click to expand)
+                                                                                </summary>
+                                                                                <div className="mt-2 space-y-1 pl-2 border-l-2 border-neutral-800">
+                                                                                    {keys.slice(3).map(key => (
+                                                                                        <div key={key} className="text-xs text-neutral-500">
+                                                                                            <span className="text-neutral-400 font-medium">{key}:</span>{' '}
+                                                                                            <span className="text-neutral-300">
+                                                                                                {typeof data[key] === 'string' && data[key].length > 50
+                                                                                                    ? data[key].substring(0, 50).replace(/<[^>]*>/g, '') + '...'
+                                                                                                    : typeof data[key] === 'object'
+                                                                                                        ? `[${Array.isArray(data[key]) ? data[key].length + ' items' : 'Object'}]`
+                                                                                                        : String(data[key])}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    ))}
+                                                                                </div>
+                                                                            </details>
+                                                                        )}
+                                                                        <details className="mt-2 cursor-pointer text-xs text-neutral-500">
+                                                                            <summary className="hover:text-primary-400 transition-colors">
+                                                                                View Full JSON Snapshot
+                                                                            </summary>
+                                                                            <pre className="mt-2 p-3 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800 max-h-64 overflow-y-auto">
+                                                                                {JSON.stringify(log.previousData, null, 2)}
+                                                                            </pre>
+                                                                        </details>
+                                                                    </div>
+                                                                );
+                                                            }
                                                         } catch (e) {
                                                             return <span className="text-xs text-neutral-600">Data snapshot available</span>;
                                                         }

@@ -33,28 +33,53 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
 
     const handleSave = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!settings) return;
+        if (!settings || !initialSettings) return;
 
         setSaving(true);
         try {
+            // Calculate what actually changed
+            const changes: Record<string, { before: any; after: any }> = {};
+            Object.keys(settings).forEach(key => {
+                if (JSON.stringify(settings[key as keyof SiteSettings]) !== JSON.stringify(initialSettings[key as keyof SiteSettings])) {
+                    changes[key] = {
+                        before: initialSettings[key as keyof SiteSettings],
+                        after: settings[key as keyof SiteSettings]
+                    };
+                }
+            });
+
+            // If nothing changed, don't save
+            if (Object.keys(changes).length === 0) {
+                alert('ℹ️ No changes detected');
+                setSaving(false);
+                return;
+            }
+
             await updateSiteSettings(settings);
 
-            // Log the action with Previous State for Undo
+            // Log the action with ONLY the changed fields
             if (user?.email) {
                 const { logAdminAction } = await import('@/lib/logging');
+
+                // Create a readable summary
+                const changedFields = Object.keys(changes);
+                const summary = changedFields.length === 1
+                    ? `Changed ${changedFields[0]}`
+                    : `Changed ${changedFields.length} fields: ${changedFields.slice(0, 3).join(', ')}${changedFields.length > 3 ? '...' : ''}`;
+
                 await logAdminAction(
                     user.email,
                     'UPDATE_SETTINGS',
-                    `Updated site settings for section: ${section}`,
-                    { section },
-                    initialSettings // <--- Pass the "Before" state
+                    summary,
+                    { section, changedFields: changedFields.length },
+                    changes // <--- Pass ONLY the changed fields with before/after
                 );
             }
 
             // Update initial settings to current after successful save
             setInitialSettings(JSON.parse(JSON.stringify(settings)));
 
-            alert('✅ Settings saved successfully!');
+            alert(`✅ Settings saved successfully! (${Object.keys(changes).length} field${Object.keys(changes).length > 1 ? 's' : ''} updated)`);
         } catch (err) {
             console.error(err);
             alert('❌ Failed to save settings');
