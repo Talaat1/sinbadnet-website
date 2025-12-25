@@ -82,6 +82,10 @@ export interface SiteSettings {
     companyProfileHeroImage?: string;
     companyProfilePdf?: string;
 
+    // Careers Page Specifics
+    careersHeroTitle: string;
+    careersHeroDescription: string;
+
     // Meta
     updatedAt?: any;
 }
@@ -208,5 +212,8 @@ export function getDefaultSettings(): SiteSettings {
         caseStudiesHeroImage: '/images/hero-case-studies.png',
         companyProfileHeroImage: '/images/hero-company-profile.png',
         companyProfilePdf: '',
+
+        careersHeroTitle: 'Join the Crew',
+        careersHeroDescription: 'We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.',
     };
 }

@@ -853,6 +853,29 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                             label="Careers Page Hero Image"
                             sizeHint="Recommended: 1920x600px, Max 1MB"
                         />
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Hero Text</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Main Headline</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.careersHeroTitle || ''}
+                                        onChange={e => setSettings({ ...settings, careersHeroTitle: e.target.value })}
+                                        placeholder="e.g. Join the Crew"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Description</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.careersHeroDescription || ''}
+                                        onChange={e => setSettings({ ...settings, careersHeroDescription: e.target.value })}
+                                        placeholder="Page intro text..."
+                                    />
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}

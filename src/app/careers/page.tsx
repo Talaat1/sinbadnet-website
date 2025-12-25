@@ -43,9 +43,9 @@ export default async function CareersPage() {
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                     <div className="max-w-3xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-6">Join the Crew</h1>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">{settings?.careersHeroTitle || 'Join the Crew'}</h1>
                         <p className="text-xl text-neutral-300 leading-relaxed font-medium">
-                            We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.
+                            {settings?.careersHeroDescription || 'We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.'}
                         </p>
                     </div>
                 </div>

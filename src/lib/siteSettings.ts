@@ -84,6 +84,10 @@ export interface SiteSettings {
     companyProfileHeroImage?: string;
     companyProfilePdf?: string;
 
+    // Careers Page Specifics
+    careersHeroTitle: string;       // [NEW]
+    careersHeroDescription: string; // [NEW]
+
     // Meta
     updatedAt?: any;
 }
@@ -218,6 +222,9 @@ export function getDefaultSettings(): SiteSettings {
         partners: [],
 
         careersHeroImage: '/images/hero-careers.png',
+        careersHeroTitle: 'Join the Crew',
+        careersHeroDescription: 'We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.',
+
         contactHeroImage: '/images/hero-contact.png',
         aboutHeroImage: '/images/hero-about.png',
         servicesHeroImage: '/images/hero-services.png',
