@@ -37,11 +37,18 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                 {/* Partner Logos Grid */}
                 {partners && partners.length > 0 && (
                     <>
-                        {/* Mobile: Horizontal Scroll */}
-                        <div className="md:hidden overflow-x-auto scrollbar-hide">
-                            <div className="flex gap-12 px-4" style={{ width: 'max-content' }}>
-                                {partners.map((partner) => (
-                                    <div key={partner.id} className="relative h-16 w-32 flex-shrink-0 transition-transform hover:scale-105">
+                        {/* Mobile: Auto-scrolling Marquee */}
+                        <div className="md:hidden relative overflow-hidden">
+                            <div
+                                className="flex gap-12 px-4 animate-scroll-marquee hover:pause-animation"
+                                style={{ width: 'max-content' }}
+                            >
+                                {/* Duplicate items for seamless infinite scroll */}
+                                {[...partners, ...partners].map((partner, idx) => (
+                                    <div
+                                        key={`${partner.id}-${idx}`}
+                                        className="relative h-16 w-32 flex-shrink-0 transition-transform hover:scale-105"
+                                    >
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
                                             src={partner.logo}
@@ -68,6 +75,46 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                                 </div>
                             ))}
                         </div>
+
+                        {/* CSS for auto-scroll animation */}
+                        <style jsx>{`
+                            @keyframes scroll-marquee {
+                                0% {
+                                    transform: translateX(0);
+                                }
+                                100% {
+                                    transform: translateX(-50%);
+                                }
+                            }
+
+                            .animate-scroll-marquee {
+                                animation: scroll-marquee 30s linear infinite;
+                            }
+
+                            .animate-scroll-marquee:hover {
+                                animation-play-state: paused;
+                            }
+
+                            /* Enable manual scroll on hover */
+                            .animate-scroll-marquee:hover {
+                                overflow-x: auto;
+                                scrollbar-width: thin;
+                                scrollbar-color: #a3a3a3 transparent;
+                            }
+
+                            .animate-scroll-marquee:hover::-webkit-scrollbar {
+                                height: 4px;
+                            }
+
+                            .animate-scroll-marquee:hover::-webkit-scrollbar-thumb {
+                                background-color: #a3a3a3;
+                                border-radius: 2px;
+                            }
+
+                            .animate-scroll-marquee:hover::-webkit-scrollbar-track {
+                                background: transparent;
+                            }
+                        `}</style>
                     </>
                 )}
             </div>
