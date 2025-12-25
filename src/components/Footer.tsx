@@ -131,8 +131,8 @@ export default function Footer() {
                         © {currentYear} Sinbadnet Global Publishing. All rights reserved.
                     </p>
                     <div className="flex space-x-8">
-                        <Link href="/privacy" className="text-neutral-600 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-                        <Link href="/terms" className="text-neutral-600 hover:text-white text-sm transition-colors">Terms of Service</Link>
+                        <Link href="/privacy-policy" className="text-neutral-600 hover:text-white text-sm transition-colors">Privacy Policy</Link>
+                        <Link href="/terms-of-service" className="text-neutral-600 hover:text-white text-sm transition-colors">Terms of Service</Link>
                     </div>
                 </div>
             </div>

@@ -5,7 +5,18 @@ import Image from 'next/image';
 
 export const metadata: Metadata = {
     title: 'Contact Us | Sinbadnet',
-    description: 'Get in touch with our team to discuss your MENA publishing needs.',
+    description: 'Get in touch with our team to discuss your MENA publishing needs and discover how we can help your game succeed.',
+    openGraph: {
+        title: 'Contact Us | Sinbadnet',
+        description: 'Get in touch with our team to discuss your MENA publishing needs.',
+        url: 'https://sinbadnet.com/contact',
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary',
+        title: 'Contact Us | Sinbadnet',
+        description: 'Get in touch with our team to discuss your MENA publishing needs.',
+    },
 };
 
 export const dynamic = 'force-dynamic';

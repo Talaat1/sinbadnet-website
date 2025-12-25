@@ -3,9 +3,22 @@ import { Award, Zap, Heart, Shield, Clock } from 'lucide-react';
 import { getSiteSettingsServer } from '@/lib/siteSettings.server';
 import Image from 'next/image';
 
-export const metadata = {
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
     title: 'About Us | Sinbadnet',
-    description: 'We are your game publishing partners in the MENA region.',
+    description: 'We are your game publishing partners in the MENA region, providing localization, marketing, community management, and QA services.',
+    openGraph: {
+        title: 'About Us | Sinbadnet',
+        description: 'We are your game publishing partners in the MENA region.',
+        url: 'https://sinbadnet.com/about',
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'About Us | Sinbadnet',
+        description: 'We are your game publishing partners in the MENA region.',
+    },
 };
 
 export const dynamic = 'force-dynamic';

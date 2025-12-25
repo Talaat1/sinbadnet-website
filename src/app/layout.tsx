@@ -11,9 +11,56 @@ const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 export const metadata: Metadata = {
     title: 'Sinbadnet | Game Publishing Services for MENA',
     description: 'We help game publishers win in MENA with localization, marketing, community management, and QA services.',
+    keywords: ['game publishing', 'MENA', 'localization', 'marketing', 'community management', 'QA', 'Middle East', 'gaming'],
+    authors: [{ name: 'Sinbadnet' }],
+    creator: 'Sinbadnet',
+    publisher: 'Sinbadnet',
+    metadataBase: new URL('https://sinbadnet.com'),
+    alternates: {
+        canonical: 'https://sinbadnet.com',
+    },
+    openGraph: {
+        type: 'website',
+        locale: 'en_US',
+        url: 'https://sinbadnet.com',
+        title: 'Sinbadnet | Game Publishing Services for MENA',
+        description: 'We help game publishers win in MENA with localization, marketing, community management, and QA services.',
+        siteName: 'Sinbadnet',
+        images: [
+            {
+                url: '/hero-bg.png',
+                width: 1200,
+                height: 630,
+                alt: 'Sinbadnet - Game Publishing Services for MENA',
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Sinbadnet | Game Publishing Services for MENA',
+        description: 'We help game publishers win in MENA with localization, marketing, community management, and QA services.',
+        images: ['/hero-bg.png'],
+    },
+    icons: {
+        icon: '/logo.png',
+        shortcut: '/logo.png',
+        apple: '/logo.png',
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+        },
+    },
 };
 
 import { ThemeProvider } from '@/components/ThemeProvider';
+import CookieConsent from '@/components/CookieConsent';
 
 // ... other imports ...
 
@@ -37,6 +84,7 @@ export default function RootLayout({
                         </LayoutWrapper>
                     </AuthProvider>
                 </ThemeProvider>
+                <CookieConsent />
             </body>
         </html>
     );

@@ -7,6 +7,7 @@ import CaseStudyCard from '@/components/CaseStudyCard';
 import CTASection from '@/components/CTASection';
 import TrustBar from '@/components/TrustBar';
 import ProcessSteps from '@/components/ProcessSteps';
+import { OrganizationJsonLd } from '@/components/JsonLd';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,7 @@ export default async function Home() {
 
     return (
         <>
+            <OrganizationJsonLd />
             {/* Hero Section */}
             <section className="relative bg-neutral-900 pt-32 pb-40 overflow-hidden min-h-[85vh] flex items-center">
 

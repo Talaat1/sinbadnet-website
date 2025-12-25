@@ -74,16 +74,18 @@ export default function Header() {
                         </Link>
                     </div>
 
-                    <div className="hidden md:flex items-center space-x-2">
+                    {/* Desktop Navigation */}
+                    <nav className="hidden md:flex items-center space-x-2" aria-label="Main navigation">
                         {navLinks.map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
+                                target={item.target}
+                                aria-current={pathname === item.href ? 'page' : undefined}
                                 className={`px-4 py-2 rounded-full transition-all duration-200 ${pathname === item.href
                                     ? 'bg-primary-600/10 text-primary-600 font-bold'
                                     : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 font-medium'
                                     }`}
-                                target={item.target}
                             >
                                 {item.name}
                             </Link>
@@ -95,7 +97,7 @@ export default function Header() {
                             {ctaText}
                         </Link>
                         <ThemeToggle />
-                    </div>
+                    </nav>
 
                     <div className="md:hidden flex items-center">
                         <button
