@@ -191,21 +191,56 @@ export default function AuditLogsPage() {
                                             </td>
                                             <td className="px-6 py-4">
                                                 <span className={`px-2 py-1 rounded text-xs font-bold uppercase tracking-wide ${log.action.includes('DELETE') ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-                                                        log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
-                                                            'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                                                    log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
+                                                        'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                                                     }`}>
                                                     {log.action}
                                                 </span>
                                             </td>
                                             <td className="px-6 py-4 text-sm text-neutral-300 max-w-md">
-                                                <p className="truncate font-medium">{log.details}</p>
+                                                <p className="font-medium mb-1">{log.details}</p>
                                                 {log.previousData && (
-                                                    <details className="mt-1 cursor-pointer text-xs text-neutral-500">
-                                                        <summary className="hover:text-primary-400 transition-colors">View Data Snapshot</summary>
-                                                        <pre className="mt-2 p-2 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800">
-                                                            {JSON.stringify(log.previousData, null, 2)}
-                                                        </pre>
-                                                    </details>
+                                                    <div className="mt-2 space-y-1">
+                                                        {(() => {
+                                                            try {
+                                                                const data = log.previousData;
+                                                                const keys = Object.keys(data).filter(k => !k.includes('At') && k !== 'id');
+                                                                const displayKeys = keys.slice(0, 3);
+
+                                                                return (
+                                                                    <>
+                                                                        {displayKeys.map(key => (
+                                                                            <div key={key} className="text-xs text-neutral-500">
+                                                                                <span className="text-neutral-400 font-medium">{key}:</span>{' '}
+                                                                                <span className="text-neutral-300">
+                                                                                    {typeof data[key] === 'string' && data[key].length > 50
+                                                                                        ? data[key].substring(0, 50) + '...'
+                                                                                        : typeof data[key] === 'object'
+                                                                                            ? JSON.stringify(data[key]).substring(0, 50) + '...'
+                                                                                            : String(data[key])}
+                                                                                </span>
+                                                                            </div>
+                                                                        ))}
+                                                                        {keys.length > 3 && (
+                                                                            <p className="text-xs text-neutral-600 italic">
+                                                                                +{keys.length - 3} more fields
+                                                                            </p>
+                                                                        )}
+                                                                    </>
+                                                                );
+                                                            } catch (e) {
+                                                                return <span className="text-xs text-neutral-600">Data snapshot available</span>;
+                                                            }
+                                                        })()}
+                                                        <details className="mt-2 cursor-pointer text-xs text-neutral-500">
+                                                            <summary className="hover:text-primary-400 transition-colors">
+                                                                View Full Data Snapshot
+                                                            </summary>
+                                                            <pre className="mt-2 p-3 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800 max-h-64 overflow-y-auto">
+                                                                {JSON.stringify(log.previousData, null, 2)}
+                                                            </pre>
+                                                        </details>
+                                                    </div>
                                                 )}
                                             </td>
                                             <td className="px-6 py-4 text-right">
