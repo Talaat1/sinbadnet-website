@@ -836,143 +836,133 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                     placeholder="e.g. Request A Proposal"
                                 />
                             </div>
-                            placeholder="Office address..."
-                            minHeight="100px"
-                                    />
                         </div>
                     </div>
                 </div>
-                    </div>
-                </div >
-            )
-}
+            )}
 
-{/* 7. CAREERS PAGE CONFIGURATION */ }
-{
-    (section === 'all' || section === 'careers') && (
-        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-            <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">💼 Careers Page Configuration</h3>
-            <div className="space-y-6">
-                <ImageUploader
-                    currentImageUrl={settings.careersHeroImage}
-                    onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
-                    folder="page-headers"
-                    label="Careers Page Hero Image"
-                    sizeHint="Recommended: 1920x600px, Max 1MB"
-                />
+            {/* 7. CAREERS PAGE CONFIGURATION */}
+            {(section === 'all' || section === 'careers') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">💼 Careers Page Configuration</h3>
+                    <div className="space-y-6">
+                        <ImageUploader
+                            currentImageUrl={settings.careersHeroImage}
+                            onImageUploaded={(url) => setSettings({ ...settings, careersHeroImage: url })}
+                            folder="page-headers"
+                            label="Careers Page Hero Image"
+                            sizeHint="Recommended: 1920x600px, Max 1MB"
+                        />
+                    </div>
+                </div>
+            )}
+
+            {/* 8. GLOBAL SETTINGS (Nav, Footer, Socials) */}
+            {(section === 'all' || section === 'global') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🌍 Global Settings (Nav & Footer)</h3>
+
+                    {/* Navigation CTA */}
+                    <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
+                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.navCtaText || ''}
+                                    onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
+                                <input
+                                    className={inputClasses}
+                                    value={settings.navCtaLink || ''}
+                                    onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="space-y-6">
+                        <div>
+                            <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
+                            <RichTextEditor
+                                content={settings.footerTagline}
+                                onChange={(html) => setSettings({ ...settings, footerTagline: html })}
+                                placeholder="Footer catchy phrase"
+                                minHeight="80px"
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Public Email</label>
+                                <input
+                                    type="email"
+                                    className={inputClasses}
+                                    value={settings.footerEmail}
+                                    onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
+                                <input
+                                    type="tel"
+                                    className={inputClasses}
+                                    value={settings.footerPhone}
+                                    onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
+                                <input
+                                    type="url"
+                                    className={inputClasses}
+                                    value={settings.footerLinkedIn || ''}
+                                    onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
+                                    placeholder="https://..."
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
+                                <input
+                                    type="url"
+                                    className={inputClasses}
+                                    value={settings.footerTwitter || ''}
+                                    onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
+                                    placeholder="https://..."
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Save Button */}
+            <div className="sticky bottom-4 z-50">
+                <button
+                    type="submit"
+                    disabled={saving}
+                    className="w-full py-4 bg-primary-600 hover:bg-primary-500 text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-colors hover:scale-[1.01] active:scale-[0.99]"
+                >
+                    {saving ? (
+                        <>
+                            <Loader2 className="animate-spin" size={20} />
+                            Saving Evolution...
+                        </>
+                    ) : (
+                        <>
+                            <Save size={22} />
+                            Save All Site Changes
+                        </>
+                    )}
+                </button>
             </div>
-        </div>
-    )
-}
-
-{/* 8. GLOBAL SETTINGS (Nav, Footer, Socials) */ }
-{
-    (section === 'all' || section === 'global') && (
-        <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
-            <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">🌍 Global Settings (Nav & Footer)</h3>
-
-            {/* Navigation CTA */}
-            <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
-                <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
-                        <input
-                            className={inputClasses}
-                            value={settings.navCtaText || ''}
-                            onChange={e => setSettings({ ...settings, navCtaText: e.target.value })}
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">Nav Button Link</label>
-                        <input
-                            className={inputClasses}
-                            value={settings.navCtaLink || ''}
-                            onChange={e => setSettings({ ...settings, navCtaLink: e.target.value })}
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div className="space-y-6">
-                <div>
-                    <label className="block text-sm font-bold text-white mb-2">Footer Tagline</label>
-                    <RichTextEditor
-                        content={settings.footerTagline}
-                        onChange={(html) => setSettings({ ...settings, footerTagline: html })}
-                        placeholder="Footer catchy phrase"
-                        minHeight="80px"
-                    />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">Public Email</label>
-                        <input
-                            type="email"
-                            className={inputClasses}
-                            value={settings.footerEmail}
-                            onChange={e => setSettings({ ...settings, footerEmail: e.target.value })}
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">Public Phone</label>
-                        <input
-                            type="tel"
-                            className={inputClasses}
-                            value={settings.footerPhone}
-                            onChange={e => setSettings({ ...settings, footerPhone: e.target.value })}
-                        />
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">LinkedIn URL</label>
-                        <input
-                            type="url"
-                            className={inputClasses}
-                            value={settings.footerLinkedIn || ''}
-                            onChange={e => setSettings({ ...settings, footerLinkedIn: e.target.value })}
-                            placeholder="https://..."
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-bold text-white mb-2">Twitter/X URL</label>
-                        <input
-                            type="url"
-                            className={inputClasses}
-                            value={settings.footerTwitter || ''}
-                            onChange={e => setSettings({ ...settings, footerTwitter: e.target.value })}
-                            placeholder="https://..."
-                        />
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
-
-{/* Save Button */ }
-<div className="sticky bottom-4 z-50">
-    <button
-        type="submit"
-        disabled={saving}
-        className="w-full py-4 bg-primary-600 hover:bg-primary-500 text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-colors hover:scale-[1.01] active:scale-[0.99]"
-    >
-        {saving ? (
-            <>
-                <Loader2 className="animate-spin" size={20} />
-                Saving Evolution...
-            </>
-        ) : (
-            <>
-                <Save size={22} />
-                Save All Site Changes
-            </>
-        )}
-    </button>
-</div>
-        </form >
+        </form>
     );
 }
