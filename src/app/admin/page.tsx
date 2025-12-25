@@ -108,22 +108,54 @@ export default function AdminDashboard() {
     const handleSaveService = async (service: Partial<Service>) => {
         try {
             if (service.id) {
+                // Find previous state
+                const previousService = services.find(s => s.id === service.id);
+
+                // Calculate changes (only for updates)
+                const changes: Record<string, { before: any; after: any }> = {};
+                if (previousService) {
+                    Object.keys(service).forEach(key => {
+                        if (JSON.stringify((service as any)[key]) !== JSON.stringify((previousService as any)[key])) {
+                            changes[key] = {
+                                before: (previousService as any)[key],
+                                after: (service as any)[key]
+                            };
+                        }
+                    });
+                }
+
                 await updateService(service.id, service);
+
+                // Log with granular changes
+                if (user?.email && Object.keys(changes).length > 0) {
+                    const { logAdminAction } = await import('@/lib/logging');
+                    const changedFields = Object.keys(changes);
+                    const summary = changedFields.length === 1
+                        ? `Changed ${changedFields[0]} in: ${service.title}`
+                        : `Changed ${changedFields.length} fields in: ${service.title}`;
+
+                    await logAdminAction(
+                        user.email,
+                        'UPDATE_SERVICE',
+                        summary,
+                        { id: service.id, title: service.title, fields: changedFields.length },
+                        changes
+                    );
+                }
             } else {
                 await createService(service as Service);
-            }
 
-            // Log Action
-            if (user?.email) {
-                const previousService = service.id ? services.find(s => s.id === service.id) : null;
-                const { logAdminAction } = await import('@/lib/logging');
-                await logAdminAction(
-                    user.email,
-                    service.id ? 'UPDATE_SERVICE' : 'CREATE_SERVICE',
-                    `${service.id ? 'Updated' : 'Created'} service: ${service.title}`,
-                    { id: service.id, title: service.title },
-                    previousService // <--- Previous State
-                );
+                // Log creation
+                if (user?.email) {
+                    const { logAdminAction } = await import('@/lib/logging');
+                    await logAdminAction(
+                        user.email,
+                        'CREATE_SERVICE',
+                        `Created service: ${service.title}`,
+                        { id: service.id, title: service.title },
+                        null
+                    );
+                }
             }
 
             setEditingService(null);
@@ -162,22 +194,54 @@ export default function AdminDashboard() {
     const handleSaveCaseStudy = async (caseStudy: Partial<CaseStudy>) => {
         try {
             if (caseStudy.id) {
+                // Find previous state
+                const previousCaseStudy = caseStudies.find(c => c.id === caseStudy.id);
+
+                // Calculate changes (only for updates)
+                const changes: Record<string, { before: any; after: any }> = {};
+                if (previousCaseStudy) {
+                    Object.keys(caseStudy).forEach(key => {
+                        if (JSON.stringify((caseStudy as any)[key]) !== JSON.stringify((previousCaseStudy as any)[key])) {
+                            changes[key] = {
+                                before: (previousCaseStudy as any)[key],
+                                after: (caseStudy as any)[key]
+                            };
+                        }
+                    });
+                }
+
                 await updateCaseStudy(caseStudy.id, caseStudy);
+
+                // Log with granular changes
+                if (user?.email && Object.keys(changes).length > 0) {
+                    const { logAdminAction } = await import('@/lib/logging');
+                    const changedFields = Object.keys(changes);
+                    const summary = changedFields.length === 1
+                        ? `Changed ${changedFields[0]} in: ${caseStudy.title}`
+                        : `Changed ${changedFields.length} fields in: ${caseStudy.title}`;
+
+                    await logAdminAction(
+                        user.email,
+                        'UPDATE_CASE_STUDY',
+                        summary,
+                        { id: caseStudy.id, title: caseStudy.title, fields: changedFields.length },
+                        changes
+                    );
+                }
             } else {
                 await createCaseStudy(caseStudy as CaseStudy);
-            }
 
-            // Log Action
-            if (user?.email) {
-                const previousCaseStudy = caseStudy.id ? caseStudies.find(c => c.id === caseStudy.id) : null;
-                const { logAdminAction } = await import('@/lib/logging');
-                await logAdminAction(
-                    user.email,
-                    caseStudy.id ? 'UPDATE_CASE_STUDY' : 'CREATE_CASE_STUDY',
-                    `${caseStudy.id ? 'Updated' : 'Created'} case study: ${caseStudy.title}`,
-                    { id: caseStudy.id, title: caseStudy.title },
-                    previousCaseStudy // <--- Previous State
-                );
+                // Log creation
+                if (user?.email) {
+                    const { logAdminAction } = await import('@/lib/logging');
+                    await logAdminAction(
+                        user.email,
+                        'CREATE_CASE_STUDY',
+                        `Created case study: ${caseStudy.title}`,
+                        { id: caseStudy.id, title: caseStudy.title },
+                        null
+                    );
+                }
             }
 
             setEditingCaseStudy(null);
@@ -216,22 +280,54 @@ export default function AdminDashboard() {
     const handleSaveVacancy = async (vacancy: Partial<Vacancy>) => {
         try {
             if (vacancy.id) {
+                // Find previous state
+                const previousVacancy = vacancies.find(v => v.id === vacancy.id);
+
+                // Calculate changes (only for updates)
+                const changes: Record<string, { before: any; after: any }> = {};
+                if (previousVacancy) {
+                    Object.keys(vacancy).forEach(key => {
+                        if (JSON.stringify((vacancy as any)[key]) !== JSON.stringify((previousVacancy as any)[key])) {
+                            changes[key] = {
+                                before: (previousVacancy as any)[key],
+                                after: (vacancy as any)[key]
+                            };
+                        }
+                    });
+                }
+
                 await updateVacancy(vacancy.id, vacancy);
+
+                // Log with granular changes
+                if (user?.email && Object.keys(changes).length > 0) {
+                    const { logAdminAction } = await import('@/lib/logging');
+                    const changedFields = Object.keys(changes);
+                    const summary = changedFields.length === 1
+                        ? `Changed ${changedFields[0]} in: ${vacancy.title}`
+                        : `Changed ${changedFields.length} fields in: ${vacancy.title}`;
+
+                    await logAdminAction(
+                        user.email,
+                        'UPDATE_VACANCY',
+                        summary,
+                        { id: vacancy.id, title: vacancy.title, fields: changedFields.length },
+                        changes
+                    );
+                }
             } else {
                 await createVacancy(vacancy as Vacancy);
-            }
 
-            // Log Action
-            if (user?.email) {
-                const previousVacancy = vacancy.id ? vacancies.find(v => v.id === vacancy.id) : null;
-                const { logAdminAction } = await import('@/lib/logging');
-                await logAdminAction(
-                    user.email,
-                    vacancy.id ? 'UPDATE_VACANCY' : 'CREATE_VACANCY',
-                    `${vacancy.id ? 'Updated' : 'Created'} vacancy: ${vacancy.title}`,
-                    { id: vacancy.id, title: vacancy.title },
-                    previousVacancy // <--- Previous State
-                );
+                // Log creation
+                if (user?.email) {
+                    const { logAdminAction } = await import('@/lib/logging');
+                    await logAdminAction(
+                        user.email,
+                        'CREATE_VACANCY',
+                        `Created vacancy: ${vacancy.title}`,
+                        { id: vacancy.id, title: vacancy.title },
+                        null
+                    );
+                }
             }
 
             setEditingVacancy(null);
