@@ -967,7 +967,7 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
             )}
 
             {/* Save Button */}
-            <div className="sticky bottom-4 z-50">
+            <div className="mt-8">
                 <button
                     type="submit"
                     disabled={saving}
