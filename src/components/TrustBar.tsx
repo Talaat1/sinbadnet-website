@@ -59,8 +59,8 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                                     animationPlayState: isPaused ? 'paused' : 'running'
                                 }}
                             >
-                                {/* Double items for seamless infinite scroll */}
-                                {[...partners, ...partners].map((partner, idx) => (
+                                {/* 4x duplication for seamless scroll even with fast manual scrolling */}
+                                {[...partners, ...partners, ...partners, ...partners].map((partner, idx) => (
                                     <div
                                         key={`${partner.id}-${idx}`}
                                         className="relative h-16 w-32 flex-shrink-0 transition-transform hover:scale-105"
