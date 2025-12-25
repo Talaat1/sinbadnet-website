@@ -28,14 +28,27 @@ export default function Header() {
                 if (settings.navCtaText) setCtaText(settings.navCtaText);
                 if (settings.navCtaLink) setCtaLink(settings.navCtaLink);
 
-                // Update navigation if PDF exists
-                if (settings.companyProfilePdf) {
-                    setNavLinks(prev => prev.map(item =>
-                        item.name === 'Company Profile'
-                            ? { ...item, href: settings.companyProfilePdf || '', target: '_blank' }
-                            : item
-                    ));
-                }
+                // Update navigation labels and links
+                setNavLinks(prev => prev.map(item => {
+                    let newItem = { ...item };
+
+                    // Override Label
+                    if (item.name === 'Home') newItem.name = settings.navLabelHome || 'Home';
+                    if (item.name === 'About') newItem.name = settings.navLabelAbout || 'About';
+                    if (item.name === 'Services') newItem.name = settings.navLabelServices || 'Services';
+                    if (item.name === 'Portfolio') newItem.name = settings.navLabelPortfolio || 'Portfolio';
+                    if (item.name === 'Company Profile') newItem.name = settings.navLabelCompanyProfile || 'Company Profile';
+                    if (item.name === 'Careers') newItem.name = settings.navLabelCareers || 'Careers';
+                    if (item.name === 'Contact') newItem.name = settings.navLabelContact || 'Contact';
+
+                    // Update PDF Link if exists
+                    if (settings.companyProfilePdf && (item.name === 'Company Profile' || item.name === (settings.navLabelCompanyProfile || 'Company Profile'))) {
+                        newItem.href = settings.companyProfilePdf;
+                        newItem.target = '_blank';
+                    }
+
+                    return newItem;
+                }));
             }
         };
         fetchSettings();

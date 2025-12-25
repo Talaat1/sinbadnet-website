@@ -86,6 +86,19 @@ export interface SiteSettings {
     careersHeroTitle: string;
     careersHeroDescription: string;
 
+    // Navigation Labels
+    navLabelHome: string;
+    navLabelAbout: string;
+    navLabelServices: string;
+    navLabelPortfolio: string;
+    navLabelCompanyProfile: string;
+    navLabelCareers: string;
+    navLabelContact: string;
+
+    // Company Profile Page Specifics
+    companyProfileTitle: string;
+    companyProfileDescription: string;
+
     // Meta
     updatedAt?: any;
 }
@@ -201,10 +214,18 @@ export function getDefaultSettings(): SiteSettings {
         // Navigation
         navCtaText: 'Request a Proposal',
         navCtaLink: '/contact',
+        navLabelHome: 'Home',
+        navLabelAbout: 'About',
+        navLabelServices: 'Services',
+        navLabelPortfolio: 'Portfolio',
+        navLabelCompanyProfile: 'Company Profile',
+        navLabelCareers: 'Careers',
+        navLabelContact: 'Contact',
 
         trustBarText: 'Trusted by leading game publishers worldwide',
         partners: [],
 
+        // Page Hero Images
         careersHeroImage: '/images/hero-careers.png',
         contactHeroImage: '/images/hero-contact.png',
         aboutHeroImage: '/images/hero-about.png',
@@ -213,7 +234,12 @@ export function getDefaultSettings(): SiteSettings {
         companyProfileHeroImage: '/images/hero-company-profile.png',
         companyProfilePdf: '',
 
+        // Careers Page Specifics
         careersHeroTitle: 'Join the Crew',
         careersHeroDescription: 'We are a team of gamers, localization experts, and community builders passionate about bringing the best games to the MENA region.',
+
+        // Company Profile Page Specifics
+        companyProfileTitle: 'Company Profile',
+        companyProfileDescription: 'You can download our complete company profile directly below.',
     };
 }

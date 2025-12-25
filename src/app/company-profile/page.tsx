@@ -20,10 +20,10 @@ export default async function CompanyProfilePage() {
                     <FileText size={64} className="text-primary-500" />
                 </div>
 
-                <h1 className="text-3xl font-bold mb-4">Company Profile</h1>
+                <h1 className="text-3xl font-bold mb-4">{settings?.companyProfileTitle || 'Company Profile'}</h1>
 
                 <p className="text-neutral-400 mb-8 leading-relaxed">
-                    You can download our complete company profile directly below.
+                    {settings?.companyProfileDescription || 'You can download our complete company profile directly below.'}
                 </p>
 
                 {settings?.companyProfilePdf ? (

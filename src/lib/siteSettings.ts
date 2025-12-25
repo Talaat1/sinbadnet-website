@@ -85,8 +85,21 @@ export interface SiteSettings {
     companyProfilePdf?: string;
 
     // Careers Page Specifics
-    careersHeroTitle: string;       // [NEW]
-    careersHeroDescription: string; // [NEW]
+    careersHeroTitle: string;
+    careersHeroDescription: string;
+
+    // Navigation Labels
+    navLabelHome: string;       // [NEW]
+    navLabelAbout: string;      // [NEW]
+    navLabelServices: string;   // [NEW]
+    navLabelPortfolio: string;  // [NEW]
+    navLabelCompanyProfile: string; // [NEW]
+    navLabelCareers: string;    // [NEW]
+    navLabelContact: string;    // [NEW]
+
+    // Company Profile Page Specifics
+    companyProfileTitle: string; // [NEW]
+    companyProfileDescription: string; // [NEW]
 
     // Meta
     updatedAt?: any;
@@ -217,6 +230,13 @@ export function getDefaultSettings(): SiteSettings {
         // Navigation
         navCtaText: 'Request a Proposal',
         navCtaLink: '/contact',
+        navLabelHome: 'Home',
+        navLabelAbout: 'About',
+        navLabelServices: 'Services',
+        navLabelPortfolio: 'Portfolio',
+        navLabelCompanyProfile: 'Company Profile',
+        navLabelCareers: 'Careers',
+        navLabelContact: 'Contact',
 
         trustBarText: 'Trusted by leading game publishers worldwide',
         partners: [],
@@ -231,5 +251,7 @@ export function getDefaultSettings(): SiteSettings {
         caseStudiesHeroImage: '/images/hero-case-studies.png',
         companyProfileHeroImage: '/images/hero-company-profile.png',
         companyProfilePdf: '',
+        companyProfileTitle: 'Company Profile',
+        companyProfileDescription: 'You can download our complete company profile directly below.',
     };
 }

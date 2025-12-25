@@ -769,6 +769,27 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                     <div className="space-y-6">
                         {/* Hero Image Removed as per request */}
                         <div className="p-4 bg-neutral-800/30 rounded-lg border border-neutral-800">
+                            <div className="mb-6 space-y-4">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Page Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.companyProfileTitle || ''}
+                                        onChange={e => setSettings({ ...settings, companyProfileTitle: e.target.value })}
+                                        placeholder="e.g. Company Profile"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Description</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.companyProfileDescription || ''}
+                                        onChange={e => setSettings({ ...settings, companyProfileDescription: e.target.value })}
+                                        placeholder="e.g. Download our profile below."
+                                    />
+                                </div>
+                            </div>
+
                             <FileUploader
                                 currentFileUrl={settings.companyProfilePdf}
                                 onFileUploaded={(url) => setSettings({ ...settings, companyProfilePdf: url })}
@@ -887,7 +908,39 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
 
                     {/* Navigation CTA */}
                     <div className="mb-8 p-4 bg-neutral-800/50 rounded-xl border border-neutral-700">
-                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Bar</h4>
+                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Menu Labels</h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">Home</label>
+                                <input className={inputClasses} value={settings.navLabelHome || 'Home'} onChange={e => setSettings({ ...settings, navLabelHome: e.target.value })} />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">About</label>
+                                <input className={inputClasses} value={settings.navLabelAbout || 'About'} onChange={e => setSettings({ ...settings, navLabelAbout: e.target.value })} />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">Services</label>
+                                <input className={inputClasses} value={settings.navLabelServices || 'Services'} onChange={e => setSettings({ ...settings, navLabelServices: e.target.value })} />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">Portfolio</label>
+                                <input className={inputClasses} value={settings.navLabelPortfolio || 'Portfolio'} onChange={e => setSettings({ ...settings, navLabelPortfolio: e.target.value })} />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">Company Profile</label>
+                                <input className={inputClasses} value={settings.navLabelCompanyProfile || 'Company Profile'} onChange={e => setSettings({ ...settings, navLabelCompanyProfile: e.target.value })} />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">Careers</label>
+                                <input className={inputClasses} value={settings.navLabelCareers || 'Careers'} onChange={e => setSettings({ ...settings, navLabelCareers: e.target.value })} />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold text-neutral-400 mb-1">Contact</label>
+                                <input className={inputClasses} value={settings.navLabelContact || 'Contact'} onChange={e => setSettings({ ...settings, navLabelContact: e.target.value })} />
+                            </div>
+                        </div>
+
+                        <h4 className="text-sm font-bold text-primary-400 mb-4 uppercase tracking-wider">Navigation Button</h4>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-bold text-white mb-2">Nav Button Text</label>
