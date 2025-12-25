@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navigation } from '@/lib/content';
 
 export default function Header() {
+    const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const [ctaText, setCtaText] = useState('Request a Proposal');
     const [ctaLink, setCtaLink] = useState('/contact');
@@ -76,7 +78,10 @@ export default function Header() {
                             <Link
                                 key={item.name}
                                 href={item.href}
-                                className="text-neutral-600 hover:text-primary-600 font-medium transition-colors"
+                                className={`transition-colors ${pathname === item.href
+                                        ? 'text-primary-600 font-bold'
+                                        : 'text-neutral-600 hover:text-primary-600 font-medium'
+                                    }`}
                                 target={item.target}
                             >
                                 {item.name}
@@ -110,7 +115,10 @@ export default function Header() {
                             <Link
                                 key={item.name}
                                 href={item.href}
-                                className="block px-3 py-3 text-base font-medium text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 rounded-md"
+                                className={`block px-3 py-3 text-base rounded-md ${pathname === item.href
+                                        ? 'text-primary-600 bg-primary-50 font-bold'
+                                        : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 font-medium'
+                                    }`}
                                 onClick={() => setIsOpen(false)}
                                 target={item.target}
                             >
