@@ -73,14 +73,14 @@ export default function Header() {
                         </Link>
                     </div>
 
-                    <div className="hidden md:flex items-center space-x-8">
+                    <div className="hidden md:flex items-center space-x-2">
                         {navLinks.map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
                                 className={`transition-colors ${pathname === item.href
-                                        ? 'text-primary-600 font-bold'
-                                        : 'text-neutral-600 hover:text-primary-600 font-medium'
+                                    ? 'text-primary-600 font-bold'
+                                    : 'text-neutral-600 hover:text-primary-600 font-medium'
                                     }`}
                                 target={item.target}
                             >
@@ -116,8 +116,8 @@ export default function Header() {
                                 key={item.name}
                                 href={item.href}
                                 className={`block px-3 py-3 text-base rounded-md ${pathname === item.href
-                                        ? 'text-primary-600 bg-primary-50 font-bold'
-                                        : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 font-medium'
+                                    ? 'text-primary-600 bg-primary-50 font-bold'
+                                    : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 font-medium'
                                     }`}
                                 onClick={() => setIsOpen(false)}
                                 target={item.target}
