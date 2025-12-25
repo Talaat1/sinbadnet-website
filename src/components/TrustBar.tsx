@@ -59,8 +59,8 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                                     animationPlayState: isPaused ? 'paused' : 'running'
                                 }}
                             >
-                                {/* Triple items for seamless infinite scroll */}
-                                {[...partners, ...partners, ...partners].map((partner, idx) => (
+                                {/* Double items for seamless infinite scroll */}
+                                {[...partners, ...partners].map((partner, idx) => (
                                     <div
                                         key={`${partner.id}-${idx}`}
                                         className="relative h-16 w-32 flex-shrink-0 transition-transform hover:scale-105"
@@ -99,7 +99,7 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                                     transform: translateX(0);
                                 }
                                 100% {
-                                    transform: translateX(calc(-100% / 3));
+                                    transform: translateX(-50%);
                                 }
                             }
 
