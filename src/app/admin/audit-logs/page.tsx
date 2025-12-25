@@ -165,7 +165,14 @@ export default function AuditLogsPage() {
 
                     <div className="bg-neutral-900 rounded-xl border border-neutral-800 overflow-hidden">
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left">
+                            <table className="w-full text-left table-fixed">
+                                <colgroup>
+                                    <col className="w-40" /> {/* Timestamp */}
+                                    <col className="w-48" /> {/* User */}
+                                    <col className="w-36" /> {/* Action */}
+                                    <col className="w-auto" /> {/* Details - flexible */}
+                                    <col className="w-24" /> {/* Undo - wider */}
+                                </colgroup>
                                 <thead className="bg-neutral-800/50 text-neutral-400 text-xs uppercase tracking-wider">
                                     <tr>
                                         <th className="px-6 py-4 font-semibold">Timestamp</th>
@@ -176,94 +183,119 @@ export default function AuditLogsPage() {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-neutral-800">
-                                    {logs.map((log) => (
-                                        <tr key={log.id} className="hover:bg-white/5 transition-colors group">
-                                            <td className="px-6 py-4 text-neutral-400 text-sm whitespace-nowrap">
-                                                {log.timestamp?.toDate().toLocaleString()}
-                                            </td>
-                                            <td className="px-6 py-4">
-                                                <div className="flex items-center gap-2">
-                                                    <div className="w-6 h-6 rounded-full bg-primary-900/50 text-primary-400 flex items-center justify-center text-xs font-bold ring-1 ring-primary-500/20">
-                                                        {log.userEmail[0].toUpperCase()}
-                                                    </div>
-                                                    <span className="text-sm font-medium">{log.userEmail}</span>
-                                                </div>
-                                            </td>
-                                            <td className="px-6 py-4">
-                                                <span className={`px-2 py-1 rounded text-xs font-bold uppercase tracking-wide ${log.action.includes('DELETE') ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
-                                                    log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
-                                                        'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                                                    }`}>
-                                                    {log.action}
-                                                </span>
-                                            </td>
-                                            <td className="px-6 py-4 text-sm text-neutral-300 max-w-md">
-                                                <p className="font-medium mb-1">{log.details}</p>
-                                                {log.previousData && (
-                                                    <div className="mt-2 space-y-1">
-                                                        {(() => {
-                                                            try {
-                                                                const data = log.previousData;
-                                                                const keys = Object.keys(data).filter(k => !k.includes('At') && k !== 'id');
-                                                                const displayKeys = keys.slice(0, 3);
+                                    {logs.map((log) => {
+                                        // Parse details if it's JSON string
+                                        let displayDetails = log.details;
+                                        try {
+                                            const parsed = JSON.parse(log.details);
+                                            if (typeof parsed === 'object') {
+                                                displayDetails = 'Updated multiple fields';
+                                            }
+                                        } catch {
+                                            // Not JSON, use as-is
+                                        }
 
-                                                                return (
-                                                                    <>
-                                                                        {displayKeys.map(key => (
-                                                                            <div key={key} className="text-xs text-neutral-500">
-                                                                                <span className="text-neutral-400 font-medium">{key}:</span>{' '}
-                                                                                <span className="text-neutral-300">
-                                                                                    {typeof data[key] === 'string' && data[key].length > 50
-                                                                                        ? data[key].substring(0, 50) + '...'
-                                                                                        : typeof data[key] === 'object'
-                                                                                            ? JSON.stringify(data[key]).substring(0, 50) + '...'
-                                                                                            : String(data[key])}
-                                                                                </span>
-                                                                            </div>
-                                                                        ))}
-                                                                        {keys.length > 3 && (
-                                                                            <p className="text-xs text-neutral-600 italic">
-                                                                                +{keys.length - 3} more fields
-                                                                            </p>
-                                                                        )}
-                                                                    </>
-                                                                );
-                                                            } catch (e) {
-                                                                return <span className="text-xs text-neutral-600">Data snapshot available</span>;
-                                                            }
-                                                        })()}
-                                                        <details className="mt-2 cursor-pointer text-xs text-neutral-500">
-                                                            <summary className="hover:text-primary-400 transition-colors">
-                                                                View Full Data Snapshot
-                                                            </summary>
-                                                            <pre className="mt-2 p-3 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800 max-h-64 overflow-y-auto">
-                                                                {JSON.stringify(log.previousData, null, 2)}
-                                                            </pre>
-                                                        </details>
+                                        return (
+                                            <tr key={log.id} className="hover:bg-white/5 transition-colors group">
+                                                <td className="px-6 py-4 text-neutral-400 text-sm whitespace-nowrap">
+                                                    {log.timestamp?.toDate().toLocaleString()}
+                                                </td>
+                                                <td className="px-6 py-4">
+                                                    <div className="flex items-center gap-2">
+                                                        <div className="w-6 h-6 rounded-full bg-primary-900/50 text-primary-400 flex items-center justify-center text-xs font-bold ring-1 ring-primary-500/20">
+                                                            {log.userEmail[0].toUpperCase()}
+                                                        </div>
+                                                        <span className="text-sm font-medium truncate">{log.userEmail}</span>
                                                     </div>
-                                                )}
-                                            </td>
-                                            <td className="px-6 py-4 text-right">
-                                                {(log.previousData || (log.action.includes('CREATE') && log.metadata?.id)) && (
-                                                    <button
-                                                        onClick={() => handleRevert(log)}
-                                                        disabled={reverting === log.id}
-                                                        className="p-2 text-neutral-500 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50"
-                                                        title="Undo this action"
-                                                    >
-                                                        {reverting === log.id ? (
-                                                            <Loader2 size={16} className="animate-spin" />
-                                                        ) : (
-                                                            <RotateCcw size={16} />
-                                                        )}
-                                                    </button>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ))}
+                                                </td>
+                                                <td className="px-6 py-4">
+                                                    <span className={`px-2 py-1 rounded text-xs font-bold uppercase tracking-wide whitespace-nowrap ${log.action.includes('DELETE') ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
+                                                        log.action.includes('CREATE') ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
+                                                            'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                                                        }`}>
+                                                        {log.action.replace(/_/g, ' ')}
+                                                    </span>
+                                                </td>
+                                                <td className="px-6 py-4 text-sm text-neutral-300">
+                                                    <p className="font-medium mb-1">{displayDetails}</p>
+                                                    {log.previousData && (() => {
+                                                        try {
+                                                            const data = log.previousData;
+                                                            const keys = Object.keys(data).filter(k => !k.includes('At') && k !== 'id');
+                                                            const displayKeys = keys.slice(0, 3);
+
+                                                            return (
+                                                                <div className="mt-2 space-y-1">
+                                                                    {displayKeys.map(key => (
+                                                                        <div key={key} className="text-xs text-neutral-500">
+                                                                            <span className="text-neutral-400 font-medium">{key}:</span>{' '}
+                                                                            <span className="text-neutral-300">
+                                                                                {typeof data[key] === 'string' && data[key].length > 50
+                                                                                    ? data[key].substring(0, 50).replace(/<[^>]*>/g, '') + '...'
+                                                                                    : typeof data[key] === 'object'
+                                                                                        ? `[${Array.isArray(data[key]) ? data[key].length + ' items' : 'Object'}]`
+                                                                                        : String(data[key])}
+                                                                            </span>
+                                                                        </div>
+                                                                    ))}
+                                                                    {keys.length > 3 && (
+                                                                        <details className="mt-1">
+                                                                            <summary className="text-xs text-neutral-600 italic cursor-pointer hover:text-primary-400">
+                                                                                +{keys.length - 3} more fields (click to expand)
+                                                                            </summary>
+                                                                            <div className="mt-2 space-y-1 pl-2 border-l-2 border-neutral-800">
+                                                                                {keys.slice(3).map(key => (
+                                                                                    <div key={key} className="text-xs text-neutral-500">
+                                                                                        <span className="text-neutral-400 font-medium">{key}:</span>{' '}
+                                                                                        <span className="text-neutral-300">
+                                                                                            {typeof data[key] === 'string' && data[key].length > 50
+                                                                                                ? data[key].substring(0, 50).replace(/<[^>]*>/g, '') + '...'
+                                                                                                : typeof data[key] === 'object'
+                                                                                                    ? `[${Array.isArray(data[key]) ? data[key].length + ' items' : 'Object'}]`
+                                                                                                    : String(data[key])}
+                                                                                        </span>
+                                                                                    </div>
+                                                                                ))}
+                                                                            </div>
+                                                                        </details>
+                                                                    )}
+                                                                    <details className="mt-2 cursor-pointer text-xs text-neutral-500">
+                                                                        <summary className="hover:text-primary-400 transition-colors">
+                                                                            View Full JSON Snapshot
+                                                                        </summary>
+                                                                        <pre className="mt-2 p-3 bg-black/50 rounded overflow-x-auto text-[10px] text-green-400 font-mono border border-neutral-800 max-h-64 overflow-y-auto">
+                                                                            {JSON.stringify(log.previousData, null, 2)}
+                                                                        </pre>
+                                                                    </details>
+                                                                </div>
+                                                            );
+                                                        } catch (e) {
+                                                            return <span className="text-xs text-neutral-600">Data snapshot available</span>;
+                                                        }
+                                                    })()}
+                                                </td>
+                                                <td className="px-6 py-4 text-right">
+                                                    {(log.previousData || (log.action.includes('CREATE') && log.metadata?.id)) && (
+                                                        <button
+                                                            onClick={() => handleRevert(log)}
+                                                            disabled={reverting === log.id}
+                                                            className="p-2 text-neutral-500 hover:text-white hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50"
+                                                            title="Undo this action"
+                                                        >
+                                                            {reverting === log.id ? (
+                                                                <Loader2 size={16} className="animate-spin" />
+                                                            ) : (
+                                                                <RotateCcw size={16} />
+                                                            )}
+                                                        </button>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
                                     {logs.length === 0 && (
                                         <tr>
-                                            <td colSpan={4} className="px-6 py-12 text-center text-neutral-500">
+                                            <td colSpan={5} className="px-6 py-12 text-center text-neutral-500">
                                                 No logs found.
                                             </td>
                                         </tr>
