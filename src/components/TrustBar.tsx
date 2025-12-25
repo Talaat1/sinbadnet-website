@@ -1,11 +1,15 @@
 'use client';
 
+import { useState } from 'react';
+
 interface TrustBarProps {
     text?: string;
     partners?: { id: string; name: string; logo: string }[];
 }
 
 export default function TrustBar({ text, partners }: TrustBarProps) {
+    const [isPaused, setIsPaused] = useState(false);
+
     // Fallback static items if no dynamic text/partners provided
     const items = [
         { title: "MENA-Native", desc: "On-ground teams in UAE & KSA" },
@@ -40,10 +44,18 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                 {partners && partners.length > 0 && (
                     <>
                         {/* Mobile: Auto-scrolling Marquee */}
-                        <div className="md:hidden relative overflow-hidden">
+                        <div
+                            className="md:hidden relative"
+                            onMouseEnter={() => setIsPaused(true)}
+                            onMouseLeave={() => setIsPaused(false)}
+                            onTouchStart={() => setIsPaused(true)}
+                        >
                             <div
-                                className="flex gap-12 px-4 animate-scroll-marquee hover:pause-animation"
-                                style={{ width: 'max-content' }}
+                                className={`flex gap-12 px-4 ${isPaused ? 'overflow-x-auto' : 'overflow-hidden'}`}
+                                style={{
+                                    width: 'max-content',
+                                    animation: isPaused ? 'none' : 'scroll-marquee 30s linear infinite'
+                                }}
                             >
                                 {/* Duplicate items for seamless infinite scroll */}
                                 {[...partners, ...partners].map((partner, idx) => (
@@ -87,34 +99,6 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                                 100% {
                                     transform: translateX(-50%);
                                 }
-                            }
-
-                            .animate-scroll-marquee {
-                                animation: scroll-marquee 30s linear infinite;
-                            }
-
-                            .animate-scroll-marquee:hover {
-                                animation-play-state: paused;
-                            }
-
-                            /* Enable manual scroll on hover */
-                            .animate-scroll-marquee:hover {
-                                overflow-x: auto;
-                                scrollbar-width: thin;
-                                scrollbar-color: #a3a3a3 transparent;
-                            }
-
-                            .animate-scroll-marquee:hover::-webkit-scrollbar {
-                                height: 4px;
-                            }
-
-                            .animate-scroll-marquee:hover::-webkit-scrollbar-thumb {
-                                background-color: #a3a3a3;
-                                border-radius: 2px;
-                            }
-
-                            .animate-scroll-marquee:hover::-webkit-scrollbar-track {
-                                background: transparent;
                             }
                         `}</style>
                     </>
