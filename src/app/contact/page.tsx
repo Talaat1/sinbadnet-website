@@ -45,7 +45,7 @@ export default async function ContactPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-white">
+            <section className="py-20 bg-white dark:bg-neutral-950 transition-colors">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
 
@@ -54,47 +54,47 @@ export default async function ContactPage() {
                             <form action="https://formspree.io/f/xlgrpovo" method="POST" className="space-y-8">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
-                                        <label htmlFor="name" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Name</label>
+                                        <label htmlFor="name" className="block text-sm font-bold text-neutral-900 dark:text-white mb-2 uppercase tracking-wider">Name</label>
                                         <input
                                             type="text"
                                             id="name"
                                             name="name"
                                             required
-                                            className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
+                                            className="w-full px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-800 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50 dark:bg-neutral-900 dark:text-white"
                                             placeholder="John Doe"
                                         />
                                     </div>
                                     <div>
-                                        <label htmlFor="company" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Company</label>
+                                        <label htmlFor="company" className="block text-sm font-bold text-neutral-900 dark:text-white mb-2 uppercase tracking-wider">Company</label>
                                         <input
                                             type="text"
                                             id="company"
                                             name="company"
                                             required
-                                            className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
+                                            className="w-full px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-800 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50 dark:bg-neutral-900 dark:text-white"
                                             placeholder="Studio Name"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label htmlFor="email" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Work Email</label>
+                                    <label htmlFor="email" className="block text-sm font-bold text-neutral-900 dark:text-white mb-2 uppercase tracking-wider">Work Email</label>
                                     <input
                                         type="email"
                                         id="email"
                                         name="email"
                                         required
-                                        className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
+                                        className="w-full px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-800 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50 dark:bg-neutral-900 dark:text-white"
                                         placeholder="john@studio.com"
                                     />
                                 </div>
 
                                 <div>
-                                    <label htmlFor="services" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Interested Services</label>
+                                    <label htmlFor="services" className="block text-sm font-bold text-neutral-900 dark:text-white mb-2 uppercase tracking-wider">Interested Services</label>
                                     <select
                                         id="services"
                                         name="services"
-                                        className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
+                                        className="w-full px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-800 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50 dark:bg-neutral-900 dark:text-white"
                                     >
                                         <option>Select a service...</option>
                                         <option>Full Publishing Support</option>
@@ -107,13 +107,13 @@ export default async function ContactPage() {
                                 </div>
 
                                 <div>
-                                    <label htmlFor="message" className="block text-sm font-bold text-neutral-900 mb-2 uppercase tracking-wider">Project Details</label>
+                                    <label htmlFor="message" className="block text-sm font-bold text-neutral-900 dark:text-white mb-2 uppercase tracking-wider">Project Details</label>
                                     <textarea
                                         id="message"
                                         name="message"
                                         rows={5}
                                         required
-                                        className="w-full px-5 py-4 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50"
+                                        className="w-full px-5 py-4 rounded-xl border border-neutral-200 dark:border-neutral-800 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all bg-neutral-50 dark:bg-neutral-900 dark:text-white"
                                         placeholder="Tell us about your game, timeline, and goals..."
                                     ></textarea>
                                 </div>

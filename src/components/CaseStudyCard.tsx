@@ -16,7 +16,7 @@ export default function CaseStudyCard({ slug, title, category, challenge, outcom
     return (
         <Link
             href="/case-studies"
-            className="bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all flex flex-col h-full block group"
+            className="bg-white dark:bg-neutral-950 rounded-xl overflow-hidden border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all flex flex-col h-full block group"
         >
             <div className="relative w-full min-h-[200px] max-h-[280px] bg-neutral-900 flex items-center justify-center overflow-hidden">
                 {image ? (
@@ -35,22 +35,22 @@ export default function CaseStudyCard({ slug, title, category, challenge, outcom
             </div>
 
             <div className="p-8 flex flex-col flex-grow">
-                <div className="text-xs font-bold text-primary-600 uppercase tracking-wider mb-3">
+                <div className="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3">
                     {category}
                 </div>
                 <h3
-                    className="text-xl font-bold text-neutral-900 mb-4 line-clamp-2 rendered-html"
+                    className="text-xl font-bold text-neutral-900 dark:text-white mb-4 line-clamp-2 rendered-html"
                     dangerouslySetInnerHTML={{ __html: title || '' }}
                 />
 
                 <div className="space-y-4 mb-8 flex-grow">
                     <div>
-                        <span className="text-xs text-neutral-500 font-bold uppercase block mb-1">Challenge</span>
-                        <div className="text-sm text-neutral-600 line-clamp-3" dangerouslySetInnerHTML={{ __html: challenge || '' }} />
+                        <span className="text-xs text-neutral-500 dark:text-neutral-500 font-bold uppercase block mb-1">Challenge</span>
+                        <div className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3" dangerouslySetInnerHTML={{ __html: challenge || '' }} />
                     </div>
                     <div>
-                        <span className="text-xs text-green-600 font-bold uppercase block mb-1">Outcome</span>
-                        <div className="text-sm text-neutral-900 font-medium" dangerouslySetInnerHTML={{ __html: outcome || '' }} />
+                        <span className="text-xs text-green-600 dark:text-green-400 font-bold uppercase block mb-1">Outcome</span>
+                        <div className="text-sm text-neutral-900 dark:text-white font-medium" dangerouslySetInnerHTML={{ __html: outcome || '' }} />
                     </div>
                 </div>
 

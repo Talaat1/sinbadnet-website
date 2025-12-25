@@ -53,7 +53,7 @@ export default async function Home() {
                                 dangerouslySetInnerHTML={{ __html: settings.heroCtaPrimary || '' }}
                             />
                             <Link
-                                href="/case-studies"
+                                href="/services"
                                 className="inline-flex justify-center items-center px-10 py-5 bg-white/10 backdrop-blur-md text-white font-bold border border-white/20 rounded-xl hover:bg-white/20 transition-all hover:scale-105 active:scale-95"
                                 dangerouslySetInnerHTML={{ __html: settings.heroCtaSecondary || '' }}
                             />
@@ -68,13 +68,13 @@ export default async function Home() {
             />
 
             {/* Services Overview */}
-            <section className="py-32 bg-neutral-50">
+            <section className="py-32 bg-neutral-50 dark:bg-neutral-900 transition-colors">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-20">
-                        <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6 tracking-tight">
+                        <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight">
                             {settings.homeServicesTitle || 'Everything you need to launch in MENA'}
                         </h2>
-                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto font-medium">
+                        <p className="text-xl text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto font-medium">
                             {settings.homeServicesSubtitle || "End-to-end publishing support tailored for the region's unique cultural landscape."}
                         </p>
                     </div>
@@ -141,12 +141,12 @@ export default async function Home() {
             />
 
             {/* Case Studies */}
-            <section className="py-32 bg-neutral-50">
+            <section className="py-32 bg-neutral-50 dark:bg-neutral-900 transition-colors">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-end mb-16">
                         <div>
                             <h2
-                                className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4 tracking-tight"
+                                className="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-4 tracking-tight"
                             >
                                 {settings.portfolioTitle || 'Success Stories'}
                             </h2>

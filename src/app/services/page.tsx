@@ -47,7 +47,7 @@ export default async function ServicesPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-neutral-50 min-h-screen">
+            <section className="py-20 bg-neutral-50 dark:bg-neutral-900 transition-colors min-h-screen">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {services.map((service) => (
@@ -62,17 +62,17 @@ export default async function ServicesPage() {
                         ))}
                     </div>
 
-                    <div className="mt-20 border-t border-neutral-200 pt-12">
-                        <h2 className="text-2xl font-bold mb-8">{settings?.engagementTitle || 'Engagement Models'}</h2>
+                    <div className="mt-20 border-t border-neutral-200 dark:border-neutral-800 pt-12">
+                        <h2 className="text-2xl font-bold mb-8 text-neutral-900 dark:text-white">{settings?.engagementTitle || 'Engagement Models'}</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {(settings?.engagementModels || [
                                 { title: 'Project-Based', description: 'Best for LQA passes, asset production, or specific launch campaigns. Defined scope and deliverables.' },
                                 { title: 'Retainer', description: 'Ideal for Community Management and ongoing Live-Ops marketing. Monthly dedicated hours.' },
                                 { title: 'Embedded Team', description: 'We build a dedicated remote team that integrates directly into your Slack and workflows.' }
                             ]).map((model, index) => (
-                                <div key={index} className="bg-white p-6 rounded-lg border border-neutral-200">
-                                    <h3 className="font-bold text-lg mb-2">{model.title}</h3>
-                                    <p className="text-neutral-600 text-sm">{model.description}</p>
+                                <div key={index} className="bg-white dark:bg-neutral-950 p-6 rounded-lg border border-neutral-200 dark:border-neutral-800">
+                                    <h3 className="font-bold text-lg mb-2 text-neutral-900 dark:text-white">{model.title}</h3>
+                                    <p className="text-neutral-600 dark:text-neutral-400 text-sm">{model.description}</p>
                                 </div>
                             ))}
                         </div>

@@ -13,19 +13,30 @@ export const metadata: Metadata = {
     description: 'We help game publishers win in MENA with localization, marketing, community management, and QA services.',
 };
 
+import { ThemeProvider } from '@/components/ThemeProvider';
+
+// ... other imports ...
+
 export default function RootLayout({
     children,
 }: {
     children: ReactNode;
 }) {
     return (
-        <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
-            <body className="flex flex-col min-h-screen bg-white">
-                <AuthProvider>
-                    <LayoutWrapper>
-                        {children}
-                    </LayoutWrapper>
-                </AuthProvider>
+        <html lang="en" className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
+            <body className="flex flex-col min-h-screen bg-white dark:bg-neutral-950 dark:text-white transition-colors duration-300">
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <AuthProvider>
+                        <LayoutWrapper>
+                            {children}
+                        </LayoutWrapper>
+                    </AuthProvider>
+                </ThemeProvider>
             </body>
         </html>
     );

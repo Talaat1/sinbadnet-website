@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navigation } from '@/lib/content';
+import { ThemeToggle } from './ThemeToggle';
 
 export default function Header() {
     const pathname = usePathname();
@@ -57,7 +58,7 @@ export default function Header() {
     }, []);
 
     return (
-        <header className="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-neutral-100 transition-all duration-300">
+        <header className="fixed w-full bg-white/95 dark:bg-neutral-950/95 backdrop-blur-sm z-50 border-b border-neutral-100 dark:border-neutral-800 transition-all duration-300">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     <div className="flex-shrink-0 flex items-center">
@@ -93,6 +94,7 @@ export default function Header() {
                         >
                             {ctaText}
                         </Link>
+                        <ThemeToggle />
                     </div>
 
                     <div className="md:hidden flex items-center">
@@ -109,7 +111,7 @@ export default function Header() {
 
             {/* Mobile Menu */}
             {isOpen && (
-                <div className="md:hidden bg-white border-t border-neutral-100 shadow-xl">
+                <div className="md:hidden bg-white dark:bg-neutral-950 border-t border-neutral-100 dark:border-neutral-800 shadow-xl">
                     <div className="px-4 pt-2 pb-6 space-y-2">
                         {navLinks.map((item) => (
                             <Link

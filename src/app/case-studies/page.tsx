@@ -44,7 +44,7 @@ export default async function CaseStudiesPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-neutral-50 min-h-screen">
+            <section className="py-20 bg-neutral-50 dark:bg-neutral-900 transition-colors min-h-screen">
                 <CaseStudyGrid initialCaseStudies={caseStudies} />
             </section>
 

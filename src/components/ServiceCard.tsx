@@ -22,14 +22,14 @@ export default function ServiceCard({ title, description, slug, iconName, bullet
     return (
         <Link
             href={`/services/${slug}`}
-            className="bg-white p-8 rounded-xl border border-neutral-200 hover:shadow-lg hover:border-primary-200 transition-all group h-full flex flex-col block"
+            className="bg-white dark:bg-neutral-950 p-8 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:shadow-lg hover:border-primary-200 dark:hover:border-primary-900 transition-all group h-full flex flex-col block"
         >
-            <div className="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-100 transition-colors">
-                <Icon className="text-primary-600" size={24} />
+            <div className="w-12 h-12 bg-primary-50 dark:bg-primary-900/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40 transition-colors">
+                <Icon className="text-primary-600 dark:text-primary-400" size={24} />
             </div>
 
-            <h3 className="text-xl font-bold text-neutral-900 mb-3" dangerouslySetInnerHTML={{ __html: title || '' }} />
-            <div className="text-neutral-600 mb-6 flex-grow" dangerouslySetInnerHTML={{ __html: description || '' }} />
+            <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-3" dangerouslySetInnerHTML={{ __html: title || '' }} />
+            <div className="text-neutral-600 dark:text-neutral-400 mb-6 flex-grow" dangerouslySetInnerHTML={{ __html: description || '' }} />
 
             <ul className="space-y-2 mb-8">
                 {bullets.map((bullet, idx) => (
