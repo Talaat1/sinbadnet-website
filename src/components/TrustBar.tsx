@@ -45,15 +45,11 @@ export default function TrustBar({ text, partners }: TrustBarProps) {
                     <>
                         {/* Mobile: Auto-scrolling Marquee */}
                         <div
-                            className={`md:hidden relative w-full ${isPaused ? 'overflow-x-auto' : 'overflow-hidden'}`}
+                            className={`md:hidden relative w-full ${isPaused ? 'overflow-x-auto scrollbar-hide' : 'overflow-hidden'}`}
                             onMouseEnter={() => setIsPaused(true)}
                             onMouseLeave={() => setIsPaused(false)}
                             onTouchStart={() => setIsPaused(true)}
                             onTouchEnd={() => setIsPaused(false)}
-                            style={{
-                                scrollbarWidth: 'thin',
-                                scrollbarColor: isPaused ? '#a3a3a3 transparent' : 'transparent transparent'
-                            }}
                         >
                             <div
                                 className="flex gap-12"
