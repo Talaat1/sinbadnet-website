@@ -157,7 +157,7 @@ export default async function Home() {
                             </p>
                         </div>
                         <Link href="/case-studies" className="hidden md:inline-flex items-center text-primary-600 font-bold hover:text-primary-700 text-lg group">
-                            View all portfolio <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                            View more <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                         </Link>
                     </div>
 
@@ -169,7 +169,7 @@ export default async function Home() {
 
                     <div className="mt-16 text-center md:hidden">
                         <Link href="/case-studies" className="text-primary-600 font-bold text-xl px-8 py-4 bg-white border border-neutral-200 rounded-xl inline-block shadow-sm">
-                            View all case studies
+                            View more
                         </Link>
                     </div>
                 </div>

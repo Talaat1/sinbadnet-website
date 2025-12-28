@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Service } from '@/lib/types';
 import { X, Save, Plus, Trash2 } from 'lucide-react';
 import RichTextEditor from './RichTextEditor';
+import ImageUploader from './ImageUploader';
 
 interface ServiceEditorProps {
     service: Partial<Service> | null;
@@ -111,6 +112,16 @@ export default function ServiceEditor({ service, onSave, onCancel }: ServiceEdit
                                         minHeight="80px"
                                     />
                                 </div>
+                            </div>
+                            <div className="mt-4">
+                                <label className="block text-sm font-bold text-white mb-2">Service Hero Image</label>
+                                <ImageUploader
+                                    currentImageUrl={formData.heroImage}
+                                    onImageUploaded={(url) => setFormData({ ...formData, heroImage: url })}
+                                    folder="services"
+                                    label="Upload Hero Image"
+                                    sizeHint="Recommended: 1920x600px, Max 1MB"
+                                />
                             </div>
                             <div className="mt-4">
                                 <label className="block text-sm font-bold text-white mb-2">Focus / Full Description</label>

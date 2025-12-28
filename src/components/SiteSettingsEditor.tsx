@@ -611,6 +611,42 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                 </div>
                             </div>
                         </div>
+
+                        {/* Partner Network Section */}
+                        <div className="pt-6 border-t border-neutral-800">
+                            <h4 className="text-lg font-bold text-primary-400 mb-4 uppercase tracking-wider">Partner Network CTA</h4>
+                            <div className="space-y-4 pl-4 border-l-2 border-neutral-800">
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Title</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutPartnerTitle || ''}
+                                        onChange={e => setSettings({ ...settings, aboutPartnerTitle: e.target.value })}
+                                        placeholder="Join our partner network"
+                                    />
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Button Text</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.aboutPartnerBtnText || ''}
+                                            onChange={e => setSettings({ ...settings, aboutPartnerBtnText: e.target.value })}
+                                            placeholder="Contact Sales"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-bold text-white mb-2">Button Link</label>
+                                        <input
+                                            className={inputClasses}
+                                            value={settings.aboutPartnerBtnLink || ''}
+                                            onChange={e => setSettings({ ...settings, aboutPartnerBtnLink: e.target.value })}
+                                            placeholder="/contact"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}

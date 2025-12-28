@@ -4,6 +4,7 @@ export interface Service {
     title: string;
     shortDescription: string;
     subtitle?: string;
+    heroImage?: string;
     focus?: string;
     deliverables?: string[];
     process?: { title: string; desc: string }[];

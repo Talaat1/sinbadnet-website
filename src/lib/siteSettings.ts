@@ -22,8 +22,11 @@ export interface SiteSettings {
     aboutSupportItems: string[];
     aboutValuesTitle: string;
     aboutValues: { name: string; desc: string }[];
-    aboutHeroTitle: string;        // [NEW]
-    aboutHeroDescription: string;  // [NEW]
+    aboutHeroTitle: string;
+    aboutHeroDescription: string;
+    aboutPartnerTitle?: string;
+    aboutPartnerBtnText?: string;
+    aboutPartnerBtnLink?: string;
 
 
     // Footer
@@ -178,6 +181,9 @@ export function getDefaultSettings(): SiteSettings {
         ],
         aboutHeroTitle: 'Building Bridges to MENA Gamers',
         aboutHeroDescription: 'Sinbadnet was founded to solve a simple problem: Global publishers wanted to enter the Middle East, but lacked the local expertise to do it right.',
+        aboutPartnerTitle: 'Join our partner network',
+        aboutPartnerBtnText: 'Contact Sales',
+        aboutPartnerBtnLink: '/contact',
 
         footerTagline: 'Your trusted partner for game publishing in the MENA region.',
         footerEmail: 'contact@sinbadnet.com',

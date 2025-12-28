@@ -39,10 +39,10 @@ export default async function ServiceDetailPage({ params }: Props) {
             {/* Hero */}
             <section className="relative bg-neutral-900 text-white pt-32 pb-24 overflow-hidden min-h-[400px] flex items-center">
                 {/* Background Image */}
-                {settings?.servicesHeroImage && (
+                {(service.heroImage || settings?.servicesHeroImage) && (
                     <div className="absolute inset-0 z-0">
                         <Image
-                            src={settings.servicesHeroImage}
+                            src={service.heroImage || settings?.servicesHeroImage || ''}
                             alt="Services Background"
                             fill
                             className="object-cover opacity-60"
