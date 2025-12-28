@@ -195,9 +195,9 @@ export function getDefaultSettings(): SiteSettings {
             { title: 'Retainer', description: 'Ideal for Community Management and ongoing Live-Ops marketing. Monthly dedicated hours.' },
             { title: 'Embedded Team', description: 'We build a dedicated remote team that integrates directly into your Slack and workflows.' }
         ],
-        servicesCtaTitle: 'Need a custom tailored plan?',
-        servicesCtaSubtitle: 'We can mix and match services to fit your budget and timeline.',
-        servicesCtaBtnText: 'Contact Us',
+        servicesCtaTitle: "Let's build the right plan for you.",
+        servicesCtaSubtitle: "Whether you're launching, expanding, or optimizing, we adapt our solutions to align with your budget, timeline, and infrastructure.",
+        servicesCtaBtnText: 'Get Your Custom Plan',
 
         // Process Section
         processTitle: 'How We Work',

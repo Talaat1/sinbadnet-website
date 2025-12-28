@@ -138,7 +138,11 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </div>
             </section>
 
-            <CTASection />
+            <CTASection
+                title={settings?.servicesCtaTitle}
+                subtitle={settings?.servicesCtaSubtitle}
+                primaryBtnText={settings?.servicesCtaBtnText}
+            />
         </>
     );
 }
