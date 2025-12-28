@@ -625,6 +625,15 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                         placeholder="Join our partner network"
                                     />
                                 </div>
+                                <div>
+                                    <label className="block text-sm font-bold text-white mb-2">Subtitle</label>
+                                    <input
+                                        className={inputClasses}
+                                        value={settings.aboutPartnerSubtitle || ''}
+                                        onChange={e => setSettings({ ...settings, aboutPartnerSubtitle: e.target.value })}
+                                        placeholder="We help global publishers navigate the region with confidence."
+                                    />
+                                </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-sm font-bold text-white mb-2">Button Text</label>

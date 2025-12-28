@@ -109,6 +109,7 @@ export default async function AboutPage() {
 
             <CTASection
                 title={settings.aboutPartnerTitle || "Join our partner network"}
+                subtitle={settings.aboutPartnerSubtitle}
                 primaryBtnText={settings.aboutPartnerBtnText || "Contact Sales"}
                 primaryBtnLink={settings.aboutPartnerBtnLink}
             />

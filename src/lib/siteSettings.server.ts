@@ -24,6 +24,7 @@ export interface SiteSettings {
     aboutHeroTitle: string;
     aboutHeroDescription: string;
     aboutPartnerTitle?: string;
+    aboutPartnerSubtitle?: string;
     aboutPartnerBtnText?: string;
     aboutPartnerBtnLink?: string;
 
@@ -166,6 +167,7 @@ export function getDefaultSettings(): SiteSettings {
         aboutHeroTitle: 'Building Bridges to MENA Gamers',
         aboutHeroDescription: 'Sinbadnet was founded to solve a simple problem: Global publishers wanted to enter the Middle East, but lacked the local expertise to do it right.',
         aboutPartnerTitle: 'Join our partner network',
+        aboutPartnerSubtitle: 'We help global publishers navigate the region with confidence.',
         aboutPartnerBtnText: 'Contact Sales',
         aboutPartnerBtnLink: '/contact',
 
