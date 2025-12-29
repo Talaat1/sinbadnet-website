@@ -88,7 +88,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     {service.deliverables?.map((item: string, idx: number) => (
                                         <div key={idx} className="flex items-start">
                                             <CheckCircle2 className="text-primary-600 mt-1 mr-3 flex-shrink-0" size={20} />
-                                            <div className="text-neutral-700 dark:text-neutral-300 font-medium whitespace-nowrap" dangerouslySetInnerHTML={{ __html: item || '' }} />
+                                            <div className="text-neutral-700 dark:text-neutral-300 font-medium" dangerouslySetInnerHTML={{ __html: item || '' }} />
                                         </div>
                                     ))}
                                 </div>
