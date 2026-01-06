@@ -143,6 +143,7 @@ export default async function Home() {
             />
 
             {/* Case Studies */}
+            {/* Case Studies - HIDDEN
             <section className="py-32 bg-neutral-50 dark:bg-neutral-900 transition-colors">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-end mb-16">
@@ -174,6 +175,7 @@ export default async function Home() {
                     </div>
                 </div>
             </section>
+            */}
 
             <CTASection
                 title={settings.ctaTitle}

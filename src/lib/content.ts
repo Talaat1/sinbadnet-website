@@ -79,7 +79,7 @@ export const navigation = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
-    { name: 'Portfolio', href: '/case-studies' },
+
     { name: 'Company Profile', href: '/company-profile' },
     { name: 'Contact', href: '/contact' },
     { name: 'Careers', href: '/careers' },

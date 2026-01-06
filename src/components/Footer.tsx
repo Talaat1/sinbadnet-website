@@ -87,7 +87,7 @@ export default function Footer() {
                                     Company Profile
                                 </Link>
                             </li>
-                            <li><Link href={getLink('Portfolio').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Case Studies</Link></li>
+
                             <li><Link href={getLink('Contact').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Contact</Link></li>
                             <li><Link href={getLink('Careers').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Careers</Link></li>
                         </ul>
