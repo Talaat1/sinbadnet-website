@@ -13,6 +13,16 @@ export const metadata = {
 export default async function CompanyProfilePage() {
     const settings = await getSiteSettingsServer();
 
+    // Ensure link starts with / if it's not an external URL (http/https)
+    // This fixes the issue where "file.pdf" breaks when accessed from "/company-profile"
+    const getPdfUrl = (url: string | undefined): string | undefined => {
+        if (!url) return undefined;
+        if (url.startsWith('http') || url.startsWith('/')) return url;
+        return `/${url}`;
+    };
+
+    const pdfUrl = getPdfUrl(settings?.companyProfilePdf);
+
     return (
         <div className="bg-neutral-950 min-h-screen flex flex-col items-center justify-center font-inter text-white selection:bg-primary-500/30 p-4">
             <div className="max-w-7xl w-full text-center">
@@ -23,10 +33,10 @@ export default async function CompanyProfilePage() {
                     </p>
                 </div>
 
-                {settings?.companyProfilePdf ? (
+                {pdfUrl ? (
                     <div className="w-full flex flex-col items-center gap-8">
                         <object
-                            data={settings.companyProfilePdf}
+                            data={pdfUrl}
                             type="application/pdf"
                             className="w-full h-[80vh] rounded-xl shadow-2xl border border-neutral-800 bg-neutral-900"
                             title="Company Profile"
@@ -34,7 +44,7 @@ export default async function CompanyProfilePage() {
                             <div className="flex flex-col items-center justify-center h-full text-neutral-400 p-8">
                                 <p className="mb-4">Unable to display PDF directly.</p>
                                 <a
-                                    href={settings.companyProfilePdf}
+                                    href={pdfUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-primary-500 hover:text-primary-400 underline"
@@ -44,7 +54,7 @@ export default async function CompanyProfilePage() {
                             </div>
                         </object>
                         <a
-                            href={settings.companyProfilePdf}
+                            href={pdfUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-3 bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-3 px-8 rounded-xl transition-all hover:scale-105 border border-neutral-700"
