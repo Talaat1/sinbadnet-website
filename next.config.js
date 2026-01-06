@@ -11,6 +11,21 @@ const nextConfig = {
     },
     async headers() {
         return [
+            // Relaxed headers for PDF files to allow embedding
+            {
+                source: '/:path*.pdf',
+                headers: [
+                    {
+                        key: 'X-Content-Type-Options',
+                        value: 'nosniff'
+                    },
+                    {
+                        key: 'Content-Type',
+                        value: 'application/pdf'
+                    }
+                ],
+            },
+            // Strict security headers for all other routes
             {
                 source: '/:path*',
                 headers: [
@@ -51,8 +66,8 @@ const nextConfig = {
                             "font-src 'self' https://fonts.gstatic.com",
                             "img-src 'self' data: https: blob:",
                             "connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://formspree.io https://www.google-analytics.com",
-                            "frame-src https://www.google.com",
-                            "object-src 'none'",
+                            "frame-src 'self' https://www.google.com",
+                            "object-src 'self'",
                             "base-uri 'self'",
                             "form-action 'self' https://formspree.io",
                             "frame-ancestors 'none'",
