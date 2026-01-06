@@ -25,11 +25,24 @@ export default async function CompanyProfilePage() {
 
                 {settings?.companyProfilePdf ? (
                     <div className="w-full flex flex-col items-center gap-8">
-                        <iframe
-                            src={settings.companyProfilePdf}
+                        <object
+                            data={settings.companyProfilePdf}
+                            type="application/pdf"
                             className="w-full h-[80vh] rounded-xl shadow-2xl border border-neutral-800 bg-neutral-900"
                             title="Company Profile"
-                        />
+                        >
+                            <div className="flex flex-col items-center justify-center h-full text-neutral-400 p-8">
+                                <p className="mb-4">Unable to display PDF directly.</p>
+                                <a
+                                    href={settings.companyProfilePdf}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-primary-500 hover:text-primary-400 underline"
+                                >
+                                    Click here to download it.
+                                </a>
+                            </div>
+                        </object>
                         <a
                             href={settings.companyProfilePdf}
                             target="_blank"
