@@ -24,6 +24,7 @@ export default function Footer() {
             const data = await getSiteSettings();
             setSettings(data);
 
+            /*
             if (data?.companyProfilePdf) {
                 setNavLinks(prev => prev.map(item =>
                     item.name === 'Company Profile'
@@ -31,6 +32,7 @@ export default function Footer() {
                         : item
                 ));
             }
+            */
         }
         load();
     }, []);

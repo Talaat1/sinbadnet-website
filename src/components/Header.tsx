@@ -45,10 +45,13 @@ export default function Header() {
                     if (item.name === 'Contact') newItem.name = settings.navLabelContact || 'Contact';
 
                     // Update PDF Link if exists
+                    /* 
+                    // Update PDF Link if exists - REMOVED to keep internal routing
                     if (settings.companyProfilePdf && (item.name === 'Company Profile' || item.name === (settings.navLabelCompanyProfile || 'Company Profile'))) {
                         newItem.href = settings.companyProfilePdf;
                         newItem.target = '_blank';
                     }
+                    */
 
                     return newItem;
                 }));

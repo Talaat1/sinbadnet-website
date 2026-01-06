@@ -15,30 +15,34 @@ export default async function CompanyProfilePage() {
 
     return (
         <div className="bg-neutral-950 min-h-screen flex flex-col items-center justify-center font-inter text-white selection:bg-primary-500/30 p-4">
-            <div className="max-w-xl w-full text-center">
-                <div className="inline-flex items-center justify-center p-6 bg-primary-600/10 rounded-full mb-8">
-                    <FileText size={64} className="text-primary-500" />
+            <div className="max-w-7xl w-full text-center">
+                <div className="mb-10">
+                    <h1 className="text-3xl md:text-5xl font-bold mb-4">{settings?.companyProfileTitle || 'Company Profile'}</h1>
+                    <p className="text-neutral-400 leading-relaxed max-w-2xl mx-auto">
+                        {settings?.companyProfileDescription || 'View our complete company profile below.'}
+                    </p>
                 </div>
 
-                <h1 className="text-3xl font-bold mb-4">{settings?.companyProfileTitle || 'Company Profile'}</h1>
-
-                <p className="text-neutral-400 mb-8 leading-relaxed">
-                    {settings?.companyProfileDescription || 'You can download our complete company profile directly below.'}
-                </p>
-
                 {settings?.companyProfilePdf ? (
-                    <a
-                        href={settings.companyProfilePdf}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 bg-primary-600 hover:bg-primary-500 text-white font-bold py-4 px-8 rounded-full text-lg transition-all hover:scale-105 shadow-lg shadow-primary-900/20"
-                    >
-                        <Download size={24} />
-                        Download PDF
-                    </a>
+                    <div className="w-full flex flex-col items-center gap-8">
+                        <iframe
+                            src={settings.companyProfilePdf}
+                            className="w-full h-[80vh] rounded-xl shadow-2xl border border-neutral-800 bg-neutral-900"
+                            title="Company Profile"
+                        />
+                        <a
+                            href={settings.companyProfilePdf}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-3 bg-neutral-800 hover:bg-neutral-700 text-white font-bold py-3 px-8 rounded-xl transition-all hover:scale-105 border border-neutral-700"
+                        >
+                            <Download size={20} />
+                            Download PDF Directly
+                        </a>
+                    </div>
                 ) : (
-                    <div className="p-6 bg-neutral-900 rounded-xl border border-neutral-800 text-neutral-400">
-                        <p>The profile is currently being updated. Please check back soon.</p>
+                    <div className="p-12 bg-neutral-900 rounded-xl border border-neutral-800 text-neutral-400 max-w-xl mx-auto">
+                        <p className="text-xl">The profile is currently being updated. Please check back soon.</p>
                     </div>
                 )}
             </div>
