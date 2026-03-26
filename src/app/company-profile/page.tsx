@@ -1,24 +1,41 @@
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
-import { Download } from 'lucide-react';
+'use client';
+
+import { getSiteSettings, getDefaultSettings, SiteSettings } from '@/lib/siteSettings';
+import { Download, Loader2 } from 'lucide-react';
 import Image from 'next/image';
-import Navbar from '@/components/Header'; // Re-using Header as Navbar since we removed the duplicate import error earlier, or actually this should be LayoutWrapper logic. 
-// Wait, this page is wrapped in LayoutWrapper automatically. I don't need to import Navbar/Footer here if I just render content.
-// But earlier I manually added them because I thought they were missing. 
-// Actually, let's keep it simple. This page is a fallback.
+import { useEffect, useState } from 'react';
 
-export const metadata = {
-    title: 'Company Profile | Sinbadnet',
-    description: 'Download our Company Profile.',
-};
+export default function CompanyProfilePage() {
+    const [loading, setLoading] = useState(true);
+    const [settings, setSettings] = useState<SiteSettings>(getDefaultSettings());
 
-export default async function CompanyProfilePage() {
-    const settings = await getSiteSettingsServer();
+    useEffect(() => {
+        async function loadData() {
+            try {
+                const setArgs = await getSiteSettings();
+                if (setArgs) setSettings(setArgs);
+            } catch (error) {
+                console.error("Failed to load company profile data", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadData();
+    }, []);
 
     // Array of slide images (1-14)
     const slides = Array.from({ length: 14 }, (_, i) => ({
         src: `/company-profile-slides/[SBN]_MENA_Gaming_Voyage_to_Success_2026_v2_Updated-${String(i + 1).padStart(2, '0')}.png`,
         alt: `Company Profile Slide ${i + 1}`
     }));
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-neutral-950">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
 
     return (
         <div className="bg-neutral-950 min-h-screen flex flex-col items-center py-20 font-inter text-white selection:bg-primary-500/30 px-4">

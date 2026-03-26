@@ -9,7 +9,7 @@ import FileUploader from './FileUploader';
 import RichTextEditor from './RichTextEditor';
 
 interface SiteSettingsEditorProps {
-    section?: 'home' | 'about' | 'services' | 'portfolio' | 'careers' | 'company-profile' | 'contact' | 'global' | 'all';
+    section?: 'home' | 'about' | 'services' | 'portfolio' | 'careers' | 'company-profile' | 'contact' | 'global' | 'visibility' | 'all';
 }
 
 export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEditorProps) {
@@ -100,8 +100,122 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
 
     const inputClasses = "w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-primary-500";
 
+    // Toggle switch component
+    const Toggle = ({ label, value, onChange }: { label: string, value: boolean, onChange: (val: boolean) => void }) => (
+        <label className="flex items-center cursor-pointer group">
+            <div className="relative">
+                <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={value}
+                    onChange={(e) => onChange(e.target.checked)}
+                />
+                <div className={`block w-12 h-7 rounded-full transition-colors ${value ? 'bg-primary-600' : 'bg-neutral-700 group-hover:bg-neutral-600'}`}></div>
+                <div className={`absolute left-1 top-1 bg-white w-5 h-5 rounded-full transition-transform duration-200 transform ${value ? 'translate-x-5' : ''}`}></div>
+            </div>
+            <div className="ml-3 text-sm font-bold text-neutral-300 group-hover:text-white transition-colors">{label}</div>
+        </label>
+    );
+
     return (
         <form onSubmit={handleSave} className="space-y-8">
+
+            {/* 0. SECTION VISIBILITY (NEW) */}
+            {(section === 'all' || section === 'visibility' || section === 'home') && (
+                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h3 className="text-xl font-bold mb-6 text-white border-b border-neutral-800 pb-4">👁️ Section Visibility</h3>
+                    <p className="text-sm text-neutral-500 mb-8">Toggle the visibility of sections on the website without changing code.</p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div className="space-y-4 bg-neutral-800/20 p-6 rounded-xl border border-neutral-800">
+                            <h4 className="text-xs font-black text-primary-400 uppercase tracking-widest mb-4">Home Page Sections</h4>
+                            <Toggle
+                                label="Hero Section"
+                                value={settings.visibility?.showHero !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showHero: val } })}
+                            />
+                            <Toggle
+                                label="Trust Bar"
+                                value={settings.visibility?.showTrustBar !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showTrustBar: val } })}
+                            />
+                            <Toggle
+                                label="Services Overview"
+                                value={settings.visibility?.showServices !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showServices: val } })}
+                            />
+                            <Toggle
+                                label="About Summary"
+                                value={settings.visibility?.showAbout !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showAbout: val } })}
+                            />
+                            <Toggle
+                                label="Process (How We Work)"
+                                value={settings.visibility?.showProcess !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showProcess: val } })}
+                            />
+                            <Toggle
+                                label="Case Studies (Home Section)"
+                                value={settings.visibility?.showPortfolio !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showPortfolio: val } })}
+                            />
+                            <Toggle
+                                label="Global CTA"
+                                value={settings.visibility?.showCta !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showCta: val } })}
+                            />
+                        </div>
+
+                        <div className="space-y-4 bg-neutral-800/20 p-6 rounded-xl border border-neutral-800">
+                            <h4 className="text-xs font-black text-primary-400 uppercase tracking-widest mb-4">Main Navigation Links</h4>
+                            <Toggle
+                                label="Home Link"
+                                value={settings.visibility?.showNavHome !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavHome: val } })}
+                            />
+                            <Toggle
+                                label="About Link"
+                                value={settings.visibility?.showNavAbout !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavAbout: val } })}
+                            />
+                            <Toggle
+                                label="Services Link"
+                                value={settings.visibility?.showNavServices !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavServices: val } })}
+                            />
+                            <Toggle
+                                label="Case Studies Link"
+                                value={settings.visibility?.showNavPortfolio !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavPortfolio: val } })}
+                            />
+                            <Toggle
+                                label="Company Profile Link"
+                                value={settings.visibility?.showNavCompanyProfile !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavCompanyProfile: val } })}
+                            />
+                            <Toggle
+                                label="Careers Link"
+                                value={settings.visibility?.showNavCareers !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavCareers: val } })}
+                            />
+                            <Toggle
+                                label="Contact Link"
+                                value={settings.visibility?.showNavContact !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavContact: val } })}
+                            />
+                        </div>
+
+                        <div className="space-y-4 bg-neutral-800/20 p-6 rounded-xl border border-neutral-800">
+                            <h4 className="text-xs font-black text-primary-400 uppercase tracking-widest mb-4">Footer Visibility</h4>
+                            <Toggle
+                                label="Footer Solutions List"
+                                value={settings.visibility?.showFooterSolutions !== false}
+                                onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showFooterSolutions: val } })}
+                            />
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* 1. HOME PAGE CONFIGURATION */}
             {(section === 'all' || section === 'home') && (

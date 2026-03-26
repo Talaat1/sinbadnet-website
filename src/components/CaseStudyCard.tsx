@@ -6,9 +6,9 @@ interface CaseStudyCardProps {
     slug: string;
     title: string;
     category: string;
-    challenge: string;
-    outcome: string;
-    role: string;
+    challenge?: string;
+    outcome?: string;
+    role?: string;
     image?: string;
 }
 

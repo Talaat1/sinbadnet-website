@@ -1,34 +1,43 @@
+'use client';
+
 import CTASection from '@/components/CTASection';
-import { Award, Zap, Heart, Shield, Clock } from 'lucide-react';
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import { Award, Zap, Heart, Shield, Clock, Loader2 } from 'lucide-react';
+import { getSiteSettings, getDefaultSettings, SiteSettings } from '@/lib/siteSettings';
+import Link from 'next/link';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
-import { Metadata } from 'next';
+export default function AboutPage() {
+    const [loading, setLoading] = useState(true);
+    const [settings, setSettings] = useState<SiteSettings>(getDefaultSettings());
 
-export const metadata: Metadata = {
-    title: 'About Us | Sinbadnet',
-    description: 'We are your game publishing partners in the MENA region, providing localization, marketing, community management, and QA services.',
-    openGraph: {
-        title: 'About Us | Sinbadnet',
-        description: 'We are your game publishing partners in the MENA region.',
-        url: 'https://sinbadnet.com/about',
-        type: 'website',
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'About Us | Sinbadnet',
-        description: 'We are your game publishing partners in the MENA region.',
-    },
-};
+    useEffect(() => {
+        async function loadData() {
+            try {
+                const setArgs = await getSiteSettings();
+                if (setArgs) setSettings(setArgs);
+            } catch (error) {
+                console.error("Failed to load about data", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadData();
+    }, []);
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
-
-export default async function AboutPage() {
-    const settings = await getSiteSettingsServer();
     // Icons for dynamic lists (cycling through them)
+    // Note: In a real app, you might want to map specific icons to specific items if possible, 
+    // or just use a generic list icon.
     const supportIcons = [Clock, Shield, Award, Zap];
     const valueIcons = [Award, Zap, Heart, Shield, Clock];
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-neutral-950">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
 
     return (
         <>

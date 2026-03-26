@@ -19,11 +19,25 @@ export interface CaseStudy {
     id?: string;
     slug: string;
     title: string;
+    shortDescription?: string; // Made optional as it was complained about
+    subtitle?: string;
+    heroImage?: string;
     category: string;
     challenge: string;
-    role: string;
-    outcome: string;
+    role?: string;
+    outcome?: string;
     image: string;
+
+    // Extended fields for detail page
+    overview?: string;
+    solution?: string;
+    tags?: string[];
+    gallery?: string[];
+    results?: { value: string; label: string }[];
+    client?: string;
+    services?: string[];
+    year?: string;
+
     createdAt?: any;
     updatedAt?: any;
 }

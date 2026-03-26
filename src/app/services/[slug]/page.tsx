@@ -1,14 +1,30 @@
 import { notFound } from 'next/navigation';
-import { getServiceBySlug } from '@/lib/firestore-admin';
+import { getServices, getServiceBySlug } from '@/lib/firestore'; // Use Client SDK for build-time fetching
+import { getSiteSettings } from '@/lib/siteSettings'; // Use Client SDK
 import CTASection from '@/components/CTASection';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
 import Image from 'next/image';
 
 interface Props {
     params: { slug: string };
+}
+
+// Helper to generate static paths at build time
+export async function generateStaticParams() {
+    try {
+        const services = await getServices();
+        console.log(`Found ${services.length} services for static generation.`);
+        return services.map((service) => ({
+            slug: service.slug,
+        }));
+    } catch (error) {
+        console.error("Error generating static params for services:", error);
+        // Return a safe fallback to prevent build failure "missing generateStaticParams" if empty array is the trigger (unlikely but possible)
+        // Or just return empty array which means no pages.
+        return [];
+    }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -21,13 +37,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const dynamic = 'force-static'; // Static export
+export const revalidate = false; // No revalidation for export
 
 export default async function ServiceDetailPage({ params }: Props) {
     const [service, settings] = await Promise.all([
         getServiceBySlug(params.slug),
-        getSiteSettingsServer()
+        getSiteSettings()
     ]);
 
     if (!service) {

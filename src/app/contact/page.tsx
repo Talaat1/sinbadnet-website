@@ -1,29 +1,35 @@
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { Metadata } from 'next';
+'use client';
+
+import { getSiteSettings, getDefaultSettings, SiteSettings } from '@/lib/siteSettings';
+import { Mail, MapPin, Phone, Loader2 } from 'lucide-react';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
-export const metadata: Metadata = {
-    title: 'Contact Us | Sinbadnet',
-    description: 'Get in touch with our team to discuss your MENA publishing needs and discover how we can help your game succeed.',
-    openGraph: {
-        title: 'Contact Us | Sinbadnet',
-        description: 'Get in touch with our team to discuss your MENA publishing needs.',
-        url: 'https://sinbadnet.com/contact',
-        type: 'website',
-    },
-    twitter: {
-        card: 'summary',
-        title: 'Contact Us | Sinbadnet',
-        description: 'Get in touch with our team to discuss your MENA publishing needs.',
-    },
-};
+export default function ContactPage() {
+    const [loading, setLoading] = useState(true);
+    const [settings, setSettings] = useState<SiteSettings>(getDefaultSettings());
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+    useEffect(() => {
+        async function loadData() {
+            try {
+                const setArgs = await getSiteSettings();
+                if (setArgs) setSettings(setArgs);
+            } catch (error) {
+                console.error("Failed to load contact data", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadData();
+    }, []);
 
-export default async function ContactPage() {
-    const settings = await getSiteSettingsServer();
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-neutral-950">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
 
     return (
         <>

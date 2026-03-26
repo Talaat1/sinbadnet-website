@@ -7,7 +7,7 @@ async function convertPdfToImages() {
     try {
         console.log('🚀 Converting PDF to images...\n');
 
-        const pdfPath = path.join(__dirname, 'public', 'SBN_Company_Profile_2026.pdf');
+        const pdfPath = path.join(__dirname, 'public', '[SBN]_MENA_Gaming_Voyage_to_Success_2026_v2_Updated.pdf');
         const outputDir = path.join(__dirname, 'public', 'company-profile-slides');
 
         console.log(`PDF Path: ${pdfPath}`);

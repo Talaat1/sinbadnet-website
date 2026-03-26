@@ -1,22 +1,46 @@
-import { getCaseStudies } from '@/lib/firestore-admin';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { getCaseStudies } from '@/lib/firestore'; // Client SDK
 import CaseStudyGrid from '@/components/CaseStudyGrid';
 import CTASection from '@/components/CTASection';
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import { getSiteSettings, getDefaultSettings, SiteSettings } from '@/lib/siteSettings'; // Client SDK
+import { CaseStudy } from '@/lib/types';
+import { Loader2 } from 'lucide-react';
 import Image from 'next/image';
 
-export const metadata = {
-    title: 'Portfolio | Sinbadnet',
-    description: 'See how we help global publishers succeed in the MENA market.',
-};
+export default function CaseStudiesPage() {
+    const [loading, setLoading] = useState(true);
+    const [caseStudies, setCaseStudies] = useState<CaseStudy[]>([]);
+    const [settings, setSettings] = useState<SiteSettings>(getDefaultSettings());
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+    useEffect(() => {
+        async function loadData() {
+            try {
+                const [cData, setArgs] = await Promise.all([
+                    getCaseStudies(),
+                    getSiteSettings()
+                ]);
 
-export default async function CaseStudiesPage() {
-    const [caseStudies, settings] = await Promise.all([
-        getCaseStudies(),
-        getSiteSettingsServer()
-    ]);
+                setCaseStudies(cData);
+                if (setArgs) setSettings(setArgs);
+            } catch (error) {
+                console.error("Failed to load portfolio data", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadData();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-neutral-950">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
+
     return (
         <>
             <section className="relative bg-neutral-900 text-white pt-32 pb-24 overflow-hidden min-h-[400px] flex items-center">

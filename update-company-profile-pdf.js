@@ -22,7 +22,7 @@ async function updateCompanyProfilePdf() {
         console.log('🚀 Updating Company Profile PDF path...\n');
 
         await db.collection('settings').doc('site-settings').set({
-            companyProfilePdf: '/SBN_Company_Profile_2026.pdf',
+            companyProfilePdf: '/[SBN]_MENA_Gaming_Voyage_to_Success_2026_v2_Updated.pdf',
             updatedAt: admin.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
 

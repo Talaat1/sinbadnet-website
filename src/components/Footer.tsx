@@ -24,15 +24,41 @@ export default function Footer() {
             const data = await getSiteSettings();
             setSettings(data);
 
-            /*
-            if (data?.companyProfilePdf) {
-                setNavLinks(prev => prev.map(item =>
-                    item.name === 'Company Profile'
-                        ? { ...item, href: data.companyProfilePdf || '', target: '_blank' }
-                        : item
-                ));
+            if (data) {
+                // Update navigation labels and links
+                setNavLinks(prev => {
+                    const filtered = prev.map(item => {
+                        let newItem = { ...item };
+
+                        // Override Label
+                        if (item.name === 'Home') newItem.name = data.navLabelHome || 'Home';
+                        if (item.name === 'About') newItem.name = data.navLabelAbout || 'About';
+                        if (item.name === 'Services') newItem.name = data.navLabelServices || 'Services';
+                        if (item.name === 'Portfolio') newItem.name = data.navLabelPortfolio || 'Portfolio';
+                        if (item.name === 'Company Profile') newItem.name = data.navLabelCompanyProfile || 'Company Profile';
+                        if (item.name === 'Careers') newItem.name = data.navLabelCareers || 'Careers';
+                        if (item.name === 'Contact') newItem.name = data.navLabelContact || 'Contact';
+
+                        return newItem;
+                    });
+
+                    // Filter based on visibility
+                    return filtered.filter(item => {
+                        if (!data.visibility) return true;
+
+                        // Check visibility flags
+                        if (item.href === '/' && data.visibility.showNavHome === false) return false;
+                        if (item.href === '/about' && data.visibility.showNavAbout === false) return false;
+                        if (item.href === '/services' && data.visibility.showNavServices === false) return false;
+                        if (item.href === '/case-studies' && data.visibility.showNavPortfolio === false) return false;
+                        if (item.href === '/company-profile' && data.visibility.showNavCompanyProfile === false) return false;
+                        if (item.href === '/careers' && data.visibility.showNavCareers === false) return false;
+                        if (item.href === '/contact' && data.visibility.showNavContact === false) return false;
+
+                        return true;
+                    });
+                });
             }
-            */
         }
         load();
     }, []);
@@ -66,32 +92,34 @@ export default function Footer() {
                         )}
                     </div>
 
-                    <div>
-                        <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500 mb-8">Solutions</h3>
-                        <ul className="space-y-4">
-                            <li><Link href="/services/localization-lqa" className="text-neutral-400 hover:text-white transition-colors text-lg">Localization & LQA</Link></li>
-                            <li><Link href="/services/marketing" className="text-neutral-400 hover:text-white transition-colors text-lg">Marketing & UA</Link></li>
-                            <li><Link href="/services/community-management" className="text-neutral-400 hover:text-white transition-colors text-lg">Community Management</Link></li>
-                            <li><Link href="/services/qa" className="text-neutral-400 hover:text-white transition-colors text-lg">Functional QA</Link></li>
-                        </ul>
-                    </div>
+                    {settings?.visibility?.showFooterSolutions !== false && (
+                        <div>
+                            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500 mb-8">Solutions</h3>
+                            <ul className="space-y-4">
+                                <li><Link href="/services/localization-lqa" className="text-neutral-400 hover:text-white transition-colors text-lg">Localization & LQA</Link></li>
+                                <li><Link href="/services/marketing" className="text-neutral-400 hover:text-white transition-colors text-lg">Marketing & UA</Link></li>
+                                <li><Link href="/services/community-management" className="text-neutral-400 hover:text-white transition-colors text-lg">Community Management</Link></li>
+                                <li><Link href="/services/qa" className="text-neutral-400 hover:text-white transition-colors text-lg">Functional QA</Link></li>
+                            </ul>
+                        </div>
+                    )}
 
                     <div>
                         <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-primary-500 mb-8">Company</h3>
                         <ul className="space-y-4">
-                            <li><Link href={getLink('About').href} className="text-neutral-400 hover:text-white transition-colors text-lg">About Us</Link></li>
-                            <li>
-                                <Link
-                                    href={getLink('Company Profile').href}
-                                    target={getLink('Company Profile').target}
-                                    className="text-neutral-400 hover:text-white transition-colors text-lg"
-                                >
-                                    Company Profile
-                                </Link>
-                            </li>
-
-                            <li><Link href={getLink('Contact').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Contact</Link></li>
-                            <li><Link href={getLink('Careers').href} className="text-neutral-400 hover:text-white transition-colors text-lg">Careers</Link></li>
+                            {navLinks.filter(link =>
+                                ['/about', '/company-profile', '/contact', '/careers'].includes(link.href)
+                            ).map((link) => (
+                                <li key={link.href}>
+                                    <Link
+                                        href={link.href}
+                                        target={link.target}
+                                        className="text-neutral-400 hover:text-white transition-colors text-lg"
+                                    >
+                                        {link.name}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 

@@ -9,13 +9,33 @@ import {
     query,
     orderBy,
     where,
-    Timestamp
+    Timestamp,
+    QueryDocumentSnapshot,
+    DocumentData
 } from 'firebase/firestore';
 import { db } from './firebase';
 
 import { Service, CaseStudy, Vacancy } from './types';
 
 export type { Service, CaseStudy, Vacancy };
+
+// Helper to sanitize Firestore timestamps for client components
+function mapDoc<T>(doc: QueryDocumentSnapshot<DocumentData>): T {
+    const data = doc.data();
+    const sanitized = { ...data };
+
+    // Convert Timestamps to ISO strings to be safe for React state
+    if (sanitized.createdAt?.toDate) sanitized.createdAt = sanitized.createdAt.toDate().toISOString();
+    if (sanitized.updatedAt?.toDate) sanitized.updatedAt = sanitized.updatedAt.toDate().toISOString();
+    
+    // Also check for other common timestamp fields if necessary, or recursive check
+    // For now, flat check is consistent with Admin SDK usage
+
+    return {
+        id: doc.id,
+        ...sanitized
+    } as T;
+}
 
 // ============ SERVICES ============
 
@@ -24,7 +44,7 @@ export async function getServices(): Promise<Service[]> {
         const servicesCol = collection(db, 'services');
         const q = query(servicesCol, orderBy('createdAt', 'desc'));
         const snapshot = await getDocs(q);
-        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Service));
+        return snapshot.docs.map(doc => mapDoc<Service>(doc));
     } catch (error) {
         console.error('Error fetching services:', error);
         return [];
@@ -43,7 +63,7 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
         }
 
         const doc = snapshot.docs[0];
-        return { id: doc.id, ...doc.data() } as Service;
+        return mapDoc<Service>(doc);
     } catch (error) {
         console.error('Error fetching service:', error);
         return null;
@@ -93,7 +113,7 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
         const csCol = collection(db, 'caseStudies');
         const q = query(csCol, orderBy('createdAt', 'desc'));
         const snapshot = await getDocs(q);
-        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as CaseStudy));
+        return snapshot.docs.map(doc => mapDoc<CaseStudy>(doc));
     } catch (error) {
         console.error('Error fetching case studies:', error);
         return [];
@@ -108,7 +128,7 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | null
 
         if (snapshot.empty) return null;
         const doc = snapshot.docs[0];
-        return { id: doc.id, ...doc.data() } as CaseStudy;
+        return mapDoc<CaseStudy>(doc);
     } catch (error) {
         console.error('Error fetching case study:', error);
         return null;
@@ -158,7 +178,7 @@ export async function getVacancies(): Promise<Vacancy[]> {
         const vacCol = collection(db, 'vacancies');
         const q = query(vacCol, orderBy('createdAt', 'desc'));
         const snapshot = await getDocs(q);
-        return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Vacancy));
+        return snapshot.docs.map(doc => mapDoc<Vacancy>(doc));
     } catch (error) {
         console.error('Error fetching vacancies:', error);
         return [];

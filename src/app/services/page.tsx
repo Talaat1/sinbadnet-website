@@ -1,24 +1,46 @@
+'use client';
+
 import Link from 'next/link';
-import { getServices } from '@/lib/firestore-admin';
+import { useEffect, useState } from 'react';
+import { getServices } from '@/lib/firestore'; // Client SDK
+import { getSiteSettings, getDefaultSettings, SiteSettings } from '@/lib/siteSettings'; // Client SDK
+import { Service } from '@/lib/types';
 import ServiceCard from '@/components/ServiceCard';
 import CTASection from '@/components/CTASection';
-import { ArrowLeft } from 'lucide-react';
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import { ArrowLeft, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 
-export const metadata = {
-    title: 'Services | Sinbadnet',
-    description: 'Comprehensive game publishing services for the localized MENA market.',
-};
+export default function ServicesPage() {
+    const [loading, setLoading] = useState(true);
+    const [services, setServices] = useState<Service[]>([]);
+    const [settings, setSettings] = useState<SiteSettings>(getDefaultSettings());
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+    useEffect(() => {
+        async function loadData() {
+            try {
+                const [sData, setArgs] = await Promise.all([
+                    getServices(),
+                    getSiteSettings()
+                ]);
 
-export default async function ServicesPage() {
-    const [services, settings] = await Promise.all([
-        getServices(),
-        getSiteSettingsServer()
-    ]);
+                setServices(sData);
+                if (setArgs) setSettings(setArgs);
+            } catch (error) {
+                console.error("Failed to load services data", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadData();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-neutral-950">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
 
     return (
         <>
@@ -73,7 +95,7 @@ export default async function ServicesPage() {
                                 <div key={index} className="bg-white dark:bg-neutral-950 p-6 rounded-lg border border-neutral-200 dark:border-neutral-800">
                                     <h3 className="font-bold text-lg mb-2 text-neutral-900 dark:text-white">{model.title}</h3>
                                     <p className="text-neutral-600 dark:text-neutral-400 text-sm">{model.description}</p>
-                                </div>
+                                    # </div>
                             ))}
                         </div>
                     </div>

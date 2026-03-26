@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
+import { getServices, getCaseStudies } from '@/lib/firestore'; // Client SDK for build time
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Use production domain or Vercel URL
@@ -60,8 +60,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
 
     try {
-        // Try to fetch dynamic content from Firebase
-        const { getServices, getCaseStudies } = await import('@/lib/firestore-admin');
         const [services, caseStudies] = await Promise.all([
             getServices(),
             getCaseStudies()
@@ -70,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // Dynamic service pages
         const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
             url: `${baseUrl}/services/${service.slug}`,
-            lastModified: service.updatedAt?.toDate() || new Date(),
+            lastModified: new Date(), // Client SDK returns string dates usually, might need parsing if strict
             changeFrequency: 'monthly',
             priority: 0.8,
         }));
@@ -78,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // Dynamic case study pages
         const caseStudyPages: MetadataRoute.Sitemap = caseStudies.map((study) => ({
             url: `${baseUrl}/case-studies/${study.slug}`,
-            lastModified: study.updatedAt?.toDate() || new Date(),
+            lastModified: new Date(),
             changeFrequency: 'monthly',
             priority: 0.7,
         }));

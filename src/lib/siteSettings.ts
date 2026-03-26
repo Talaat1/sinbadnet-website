@@ -56,6 +56,11 @@ export interface SiteSettings {
     servicesCtaSubtitle: string;
     servicesCtaBtnText: string;
 
+    // Case Studies Page
+    caseStudiesCtaTitle?: string;
+    caseStudiesCtaSubtitle?: string;
+    caseStudiesCtaBtnText?: string;
+
     // Process Section (How We Work)
     processTitle: string;
     processSubtitle: string;
@@ -107,6 +112,28 @@ export interface SiteSettings {
 
     // Meta
     updatedAt?: any;
+
+    // Section Visibility
+    visibility?: {
+        // Home Sections
+        showHero?: boolean;
+        showTrustBar?: boolean;
+        showServices?: boolean;
+        showAbout?: boolean;
+        showProcess?: boolean;
+        showPortfolio?: boolean;
+        showCta?: boolean;
+        // Navigation / Pages
+        showNavHome?: boolean;
+        showNavAbout?: boolean;
+        showNavServices?: boolean;
+        showNavPortfolio?: boolean;
+        showNavCompanyProfile?: boolean;
+        showNavCareers?: boolean;
+        showNavContact?: boolean;
+        // Footer Sections
+        showFooterSolutions?: boolean;
+    };
 }
 
 const SETTINGS_DOC_ID = 'site-settings';
@@ -261,5 +288,28 @@ export function getDefaultSettings(): SiteSettings {
         companyProfilePdf: '',
         companyProfileTitle: 'Company Profile',
         companyProfileDescription: 'You can download our complete company profile directly below.',
+
+        // Case Studies CTA
+        caseStudiesCtaTitle: "Ready to make an impact?",
+        caseStudiesCtaSubtitle: "Join our list of successful partners in the MENA region.",
+        caseStudiesCtaBtnText: "Start Your Project",
+
+        visibility: {
+            showHero: true,
+            showTrustBar: true,
+            showServices: true,
+            showAbout: true,
+            showProcess: true,
+            showPortfolio: true,
+            showCta: true,
+            showNavHome: true,
+            showNavAbout: true,
+            showNavServices: true,
+            showNavPortfolio: true,
+            showNavCompanyProfile: true,
+            showNavCareers: true,
+            showNavContact: true,
+            showFooterSolutions: true,
+        },
     };
 }

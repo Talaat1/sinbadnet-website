@@ -1,27 +1,45 @@
-import { getVacancies } from '@/lib/firestore-admin';
+'use client';
+
+import { getVacancies } from '@/lib/firestore'; // Client SDK
 import CTASection from '@/components/CTASection';
-import { Briefcase, MapPin, Clock } from 'lucide-react';
+import { Briefcase, MapPin, Clock, Loader2 } from 'lucide-react';
 import Link from 'next/link';
-import { Metadata } from 'next';
-
-import { getSiteSettingsServer } from '@/lib/siteSettings.server';
+import { getSiteSettings, getDefaultSettings, SiteSettings } from '@/lib/siteSettings'; // Client SDK
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { Vacancy } from '@/lib/types';
 
-export const metadata: Metadata = {
-    title: 'Careers | Sinbadnet',
-    description: 'Join our team and help us build bridges to MENA gamers.',
-};
+export default function CareersPage() {
+    const [loading, setLoading] = useState(true);
+    const [vacancies, setVacancies] = useState<Vacancy[]>([]);
+    const [settings, setSettings] = useState<SiteSettings>(getDefaultSettings());
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+    useEffect(() => {
+        async function loadData() {
+            try {
+                const [vData, setArgs] = await Promise.all([
+                    getVacancies(),
+                    getSiteSettings()
+                ]);
 
-export default async function CareersPage() {
-    const [vacancies, settings] = await Promise.all([
-        getVacancies(),
-        getSiteSettingsServer()
-    ]);
+                setVacancies(vData);
+                if (setArgs) setSettings(setArgs);
+            } catch (error) {
+                console.error("Failed to load careers data", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadData();
+    }, []);
 
-    // Group by department if desired, but for now a simple list is good
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-neutral-950">
+                <Loader2 className="animate-spin text-primary-500" size={48} />
+            </div>
+        );
+    }
 
     return (
         <>

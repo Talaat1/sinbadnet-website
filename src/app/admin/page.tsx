@@ -50,7 +50,7 @@ import {
     Activity
 } from 'lucide-react';
 
-type TabType = 'dashboard' | 'home-settings' | 'about-settings' | 'services' | 'case-studies' | 'company-profile-settings' | 'careers' | 'contact-settings' | 'global-settings' | 'settings';
+type TabType = 'dashboard' | 'home-settings' | 'about-settings' | 'services' | 'case-studies' | 'company-profile-settings' | 'careers' | 'contact-settings' | 'global-settings' | 'visibility' | 'settings';
 
 export default function AdminDashboard() {
     const { user, signOut } = useAuth();
@@ -101,6 +101,7 @@ export default function AdminDashboard() {
         { id: 'careers' as TabType, icon: Users, label: 'Careers' },
         { id: 'contact-settings' as TabType, icon: Phone, label: 'Contact' },
         { id: 'global-settings' as TabType, icon: Globe, label: 'Global Settings' },
+        { id: 'visibility' as TabType, icon: Activity, label: 'Section Visibility' },
         { id: 'settings' as TabType, icon: Settings, label: 'Account' },
     ];
 
@@ -709,6 +710,7 @@ export default function AdminDashboard() {
                             {activeTab === 'company-profile-settings' && <SiteSettingsEditor section="company-profile" />}
                             {activeTab === 'contact-settings' && <SiteSettingsEditor section="contact" />}
                             {activeTab === 'global-settings' && <SiteSettingsEditor section="global" />}
+                            {activeTab === 'visibility' && <SiteSettingsEditor section="visibility" />}
 
                             {/* Account Settings Tab */}
                             {activeTab === 'settings' && (

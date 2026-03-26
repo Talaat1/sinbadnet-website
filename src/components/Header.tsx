@@ -21,40 +21,56 @@ export default function Header() {
     }
 
     const [navLinks, setNavLinks] = useState<NavItem[]>(navigation);
+    const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
         const fetchSettings = async () => {
-            // Dynamic import to avoid server-side issues if any, though this is a client component
-            const { getSiteSettings } = await import('@/lib/siteSettings');
-            const settings = await getSiteSettings();
-            if (settings) {
-                if (settings.navCtaText) setCtaText(settings.navCtaText);
-                if (settings.navCtaLink) setCtaLink(settings.navCtaLink);
+            try {
+                // Dynamic import to avoid server-side issues if any, though this is a client component
+                const { getSiteSettings } = await import('@/lib/siteSettings');
+                const settings = await getSiteSettings();
+                if (settings) {
+                    if (settings.navCtaText) setCtaText(settings.navCtaText);
+                    if (settings.navCtaLink) setCtaLink(settings.navCtaLink);
 
-                // Update navigation labels and links
-                setNavLinks(prev => prev.map(item => {
-                    let newItem = { ...item };
+                    // Update navigation labels and links
+                    setNavLinks(prev => {
+                        const filtered = prev.map(item => {
+                            let newItem = { ...item };
 
-                    // Override Label
-                    if (item.name === 'Home') newItem.name = settings.navLabelHome || 'Home';
-                    if (item.name === 'About') newItem.name = settings.navLabelAbout || 'About';
-                    if (item.name === 'Services') newItem.name = settings.navLabelServices || 'Services';
-                    if (item.name === 'Portfolio') newItem.name = settings.navLabelPortfolio || 'Portfolio';
-                    if (item.name === 'Company Profile') newItem.name = settings.navLabelCompanyProfile || 'Company Profile';
-                    if (item.name === 'Careers') newItem.name = settings.navLabelCareers || 'Careers';
-                    if (item.name === 'Contact') newItem.name = settings.navLabelContact || 'Contact';
+                            // Override Label
+                            if (item.name === 'Home') newItem.name = settings.navLabelHome || 'Home';
+                            if (item.name === 'About') newItem.name = settings.navLabelAbout || 'About';
+                            if (item.name === 'Services') newItem.name = settings.navLabelServices || 'Services';
+                            if (item.name === 'Portfolio') newItem.name = settings.navLabelPortfolio || 'Portfolio';
+                            if (item.name === 'Company Profile') newItem.name = settings.navLabelCompanyProfile || 'Company Profile';
+                            if (item.name === 'Careers') newItem.name = settings.navLabelCareers || 'Careers';
+                            if (item.name === 'Contact') newItem.name = settings.navLabelContact || 'Contact';
 
-                    // Update PDF Link if exists
-                    /* 
-                    // Update PDF Link if exists - REMOVED to keep internal routing
-                    if (settings.companyProfilePdf && (item.name === 'Company Profile' || item.name === (settings.navLabelCompanyProfile || 'Company Profile'))) {
-                        newItem.href = settings.companyProfilePdf;
-                        newItem.target = '_blank';
-                    }
-                    */
+                            return newItem;
+                        });
 
-                    return newItem;
-                }));
+                        // Filter based on visibility
+                        return filtered.filter(item => {
+                            if (!settings.visibility) return true;
+
+                            // Check visibility flags
+                            if (item.href === '/' && settings.visibility.showNavHome === false) return false;
+                            if (item.href === '/about' && settings.visibility.showNavAbout === false) return false;
+                            if (item.href === '/services' && settings.visibility.showNavServices === false) return false;
+                            if (item.href === '/case-studies' && settings.visibility.showNavPortfolio === false) return false;
+                            if (item.href === '/company-profile' && settings.visibility.showNavCompanyProfile === false) return false;
+                            if (item.href === '/careers' && settings.visibility.showNavCareers === false) return false;
+                            if (item.href === '/contact' && settings.visibility.showNavContact === false) return false;
+
+                            return true;
+                        });
+                    });
+                }
+            } catch (error) {
+                console.error("Failed to load header settings", error);
+            } finally {
+                setIsLoaded(true);
             }
         };
         fetchSettings();
@@ -78,7 +94,7 @@ export default function Header() {
                     </div>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center space-x-2" aria-label="Main navigation">
+                    <nav className={`hidden md:flex items-center space-x-2 ${!isLoaded ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`} aria-label="Main navigation">
                         {navLinks.map((item) => (
                             <Link
                                 key={item.name}
@@ -117,7 +133,7 @@ export default function Header() {
             {/* Mobile Menu */}
             {isOpen && (
                 <div className="md:hidden bg-white dark:bg-neutral-950 border-t border-neutral-100 dark:border-neutral-800 shadow-xl">
-                    <div className="px-4 pt-2 pb-6 space-y-2">
+                    <div className={`px-4 pt-2 pb-6 space-y-2 ${!isLoaded ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}>
                         {navLinks.map((item) => (
                             <Link
                                 key={item.name}

@@ -61,6 +61,7 @@ export const metadata: Metadata = {
 
 import { ThemeProvider } from '@/components/ThemeProvider';
 import CookieConsent from '@/components/CookieConsent';
+import Script from 'next/script';
 
 // ... other imports ...
 
@@ -85,6 +86,19 @@ export default function RootLayout({
                     </AuthProvider>
                 </ThemeProvider>
                 <CookieConsent />
+                {/* Google Analytics (gtag.js) */}
+                <Script
+                    src="https://www.googletagmanager.com/gtag/js?id=G-D8CK3J7R2D"
+                    strategy="afterInteractive"
+                />
+                <Script id="google-analytics" strategy="afterInteractive">
+                    {`
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+                        gtag('config', 'G-D8CK3J7R2D');
+                    `}
+                </Script>
             </body>
         </html>
     );
