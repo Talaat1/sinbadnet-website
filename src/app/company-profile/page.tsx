@@ -23,9 +23,9 @@ export default function CompanyProfilePage() {
         loadData();
     }, []);
 
-    // Array of slide images (1-14)
-    const slides = Array.from({ length: 14 }, (_, i) => ({
-        src: `/company-profile-slides/[SBN]_MENA_Gaming_Voyage_to_Success_2026_v2_Updated-${String(i + 1).padStart(2, '0')}.png`,
+    // Array of slide images (1-15)
+    const slides = Array.from({ length: 15 }, (_, i) => ({
+        src: `/company-profile-slides/SBN_Company_Profile_2026_v6_page_${i + 1}.png`,
         alt: `Company Profile Slide ${i + 1}`
     }));
 

@@ -7,11 +7,11 @@ async function convertPdfToImages() {
     try {
         console.log('🚀 Converting PDF to images...\n');
 
-        const pdfPath = path.join(__dirname, 'public', '[SBN]_MENA_Gaming_Voyage_to_Success_2026_v2_Updated.pdf');
-        const outputDir = path.join(__dirname, 'public', 'company-profile-slides');
+        const pdfPath = 'public/SBN_Company_Profile_2026_v6.pdf';
+        const outputDir = 'public/company-profile-slides';
 
-        console.log(`PDF Path: ${pdfPath}`);
-        console.log(`Output Dir: ${outputDir}`);
+        console.log(`PDF Path (relative): ${pdfPath}`);
+        console.log(`Output Dir (relative): ${outputDir}`);
 
         // Create output directory if it doesn't exist - use sync to ensure it exists before pdfToPng
         if (!fs.existsSync(outputDir)) {
@@ -23,9 +23,8 @@ async function convertPdfToImages() {
         const pngPages = await pdfToPng(pdfPath, {
             disableFontFace: false,
             useSystemFonts: false,
-            viewportScale: 2.0, // Higher quality
             outputFolder: outputDir,
-            outputFileMask: 'slide',
+            outputFileMask: 'SBN_Profile_v6',
             pdfFilePassword: '',
             strictPagesToProcess: false,
             verbosityLevel: 0

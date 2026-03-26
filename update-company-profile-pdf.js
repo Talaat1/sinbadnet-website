@@ -22,12 +22,12 @@ async function updateCompanyProfilePdf() {
         console.log('🚀 Updating Company Profile PDF path...\n');
 
         await db.collection('settings').doc('site-settings').set({
-            companyProfilePdf: '/[SBN]_MENA_Gaming_Voyage_to_Success_2026_v2_Updated.pdf',
+            companyProfilePdf: '/SBN_Company_Profile_2026_v6.pdf',
             updatedAt: admin.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
 
         console.log('✅ Company Profile PDF path updated successfully!');
-        console.log('   Set to: /SBN_Company_Profile_2026.pdf\n');
+        console.log('   Set to: /SBN_Company_Profile_2026_v6.pdf\n');
 
         process.exit(0);
     } catch (error) {
