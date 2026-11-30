@@ -1,5 +1,6 @@
 'use client';
 
+import { caseStudiesPublished } from '@/lib/caseStudiesVisibility';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -44,6 +45,7 @@ export default function Footer() {
 
                     // Filter based on visibility
                     return filtered.filter(item => {
+                        if (item.href === '/case-studies' && !caseStudiesPublished) return false;
                         if (!data.visibility) return true;
 
                         // Check visibility flags

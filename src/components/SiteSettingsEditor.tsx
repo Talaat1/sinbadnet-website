@@ -184,7 +184,7 @@ export default function SiteSettingsEditor({ section = 'all' }: SiteSettingsEdit
                                 onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavServices: val } })}
                             />
                             <Toggle
-                                label="Case Studies Link"
+                                label="Case Studies Pages (requires a new site deployment)"
                                 value={settings.visibility?.showNavPortfolio !== false}
                                 onChange={(val) => setSettings({ ...settings, visibility: { ...settings.visibility, showNavPortfolio: val } })}
                             />

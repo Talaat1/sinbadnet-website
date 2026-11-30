@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    alternates: { canonical: '/terms-of-service' },
     title: 'Terms of Service | Sinbadnet',
     description: 'Terms and conditions for using Sinbadnet\'s website and services.',
 };

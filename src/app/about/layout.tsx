@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    alternates: { canonical: '/about' },
     title: 'About Us | Sinbadnet',
     description: 'We are your game publishing partners in the MENA region, providing localization, marketing, community management, and QA services.',
     openGraph: {

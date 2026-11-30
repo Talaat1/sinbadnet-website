@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getServices, getServiceBySlug } from '@/lib/firestore'; // Use Client SDK for build-time fetching
-import { getSiteSettings } from '@/lib/siteSettings'; // Use Client SDK
+import { getBuildServices, getBuildDetailSettings } from '@/lib/publicStaticContent';
 import CTASection from '@/components/CTASection';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -11,20 +10,12 @@ interface Props {
     params: { slug: string };
 }
 
-// Helper to generate static paths at build time
 export async function generateStaticParams() {
-    try {
-        const services = await getServices();
-        console.log(`Found ${services.length} services for static generation.`);
-        return services.map((service) => ({
-            slug: service.slug,
-        }));
-    } catch (error) {
-        console.error("Error generating static params for services:", error);
-        // Return a safe fallback to prevent build failure "missing generateStaticParams" if empty array is the trigger (unlikely but possible)
-        // Or just return empty array which means no pages.
-        return [];
-    }
+    return (await getBuildServices()).map((entry) => ({ slug: entry.slug }));
+}
+
+async function getServiceBySlug(slug: string) {
+    return (await getBuildServices()).find((entry) => entry.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -33,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return {
         title: `${service.title} | Sinbadnet`,
+        alternates: { canonical: `/services/${encodeURIComponent(service.slug)}` },
         description: service.subtitle || service.shortDescription,
     };
 }
@@ -43,7 +35,7 @@ export const revalidate = false; // No revalidation for export
 export default async function ServiceDetailPage({ params }: Props) {
     const [service, settings] = await Promise.all([
         getServiceBySlug(params.slug),
-        getSiteSettings()
+        getBuildDetailSettings()
     ]);
 
     if (!service) {

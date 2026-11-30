@@ -1,5 +1,6 @@
 "use client";
 
+import { caseStudiesPublished } from '@/lib/caseStudiesVisibility';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -52,7 +53,8 @@ export default function Header() {
 
                         // Filter based on visibility
                         return filtered.filter(item => {
-                            if (!settings.visibility) return true;
+                            if (item.href === '/case-studies' && !caseStudiesPublished) return false;
+                        if (!settings.visibility) return true;
 
                             // Check visibility flags
                             if (item.href === '/' && settings.visibility.showNavHome === false) return false;

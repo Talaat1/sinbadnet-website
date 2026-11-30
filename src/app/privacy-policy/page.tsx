@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    alternates: { canonical: '/privacy-policy' },
     title: 'Privacy Policy | Sinbadnet',
     description: 'Our privacy policy explains how Sinbadnet collects, uses, and protects your personal information.',
 };

@@ -1,9 +1,9 @@
 export const dynamic = 'force-static';
 export const revalidate = false;
 
+import { caseStudiesPublished } from '@/lib/caseStudiesVisibility';
 import { notFound } from 'next/navigation';
-import { getCaseStudies, getCaseStudyBySlug } from '@/lib/firestore'; // Client SDK
-import { getSiteSettings } from '@/lib/siteSettings'; // Client SDK
+import { getBuildCaseStudies, getBuildDetailSettings } from '@/lib/publicStaticContent';
 import CTASection from '@/components/CTASection';
 import { ArrowLeft, Calendar, FileText, Globe, Trophy } from 'lucide-react';
 import Link from 'next/link';
@@ -14,22 +14,16 @@ interface Props {
     params: { slug: string };
 }
 
-// Helper to generate static paths at build time
 export async function generateStaticParams() {
-    try {
-        const studies = await getCaseStudies();
+    // Next static export requires a build-time param even when the section is off.
+    // This placeholder renders a 404 and is removed from the final export.
+    if (!caseStudiesPublished) return [{ slug: "__unpublished__" }];
+    return (await getBuildCaseStudies()).map((entry) => ({ slug: entry.slug }));
+}
 
-        if (studies.length === 0) {
-            return [{ slug: 'example-case-study' }];
-        }
-
-        return studies.map((study) => ({
-            slug: study.slug,
-        }));
-    } catch (error) {
-        console.error("Error generating static params for case studies:", error);
-        return [{ slug: 'example-case-study' }];
-    }
+async function getCaseStudyBySlug(slug: string) {
+    if (!caseStudiesPublished) return undefined;
+    return (await getBuildCaseStudies()).find((entry) => entry.slug === slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -38,14 +32,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return {
         title: `${study.title} | Sinbadnet Case Study`,
+        alternates: { canonical: `/case-studies/${encodeURIComponent(study.slug)}` },
         description: study.subtitle || study.shortDescription,
     };
 }
 
 export default async function CaseStudyDetailPage({ params }: Props) {
+    if (!caseStudiesPublished) notFound();
     const [study, settings] = await Promise.all([
         getCaseStudyBySlug(params.slug),
-        getSiteSettings()
+        getBuildDetailSettings()
     ]);
 
     if (!study) {

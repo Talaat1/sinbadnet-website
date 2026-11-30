@@ -16,9 +16,6 @@ export const metadata: Metadata = {
     creator: 'Sinbadnet',
     publisher: 'Sinbadnet',
     metadataBase: new URL('https://sinbadnet.com'),
-    alternates: {
-        canonical: 'https://sinbadnet.com',
-    },
     openGraph: {
         type: 'website',
         locale: 'en_US',
